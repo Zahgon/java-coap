@@ -27,26 +27,28 @@ import java.net.InetSocketAddress;
 public interface CoapSerializer {
 
     CoapSerializer UDP = new CoapSerializer() {
+
         @Override
         public void serialize(OutputStream outputStream, CoapPacket coapPacket) {
-            com.mbed.coap.packet.CoapSerializer.serialize(coapPacket, outputStream);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CoapPacket deserialize(InputStream inputStream, InetSocketAddress sourceAddress) throws CoapException {
-            return com.mbed.coap.packet.CoapSerializer.deserialize(sourceAddress, inputStream);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
     CoapSerializer TCP = new CoapSerializer() {
+
         @Override
         public void serialize(OutputStream outputStream, CoapPacket coapPacket) throws CoapException, IOException {
-            CoapTcpPacketSerializer.writeTo(outputStream, coapPacket);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public CoapPacket deserialize(InputStream inputStream, InetSocketAddress sourceAddress) throws CoapException, IOException {
-            return CoapTcpPacketSerializer.deserialize(sourceAddress, inputStream);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 

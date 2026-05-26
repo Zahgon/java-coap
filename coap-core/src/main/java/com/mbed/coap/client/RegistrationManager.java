@@ -34,25 +34,32 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public final class RegistrationManager {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(RegistrationManager.class);
+
     private final Duration minRetryDelay;
+
     private final Duration maxRetryDelay;
+
     private final URI registrationUri;
+
     private final CoapClient client;
+
     private final ScheduledExecutorService scheduledExecutor;
+
     private final String registrationLinks;
+
     private final String epName;
+
     private volatile Optional<String> registrationLocation = Optional.empty();
+
     private volatile Duration lastRetryDelay = Duration.ZERO;
 
     @SuppressWarnings("PMD.ConstructorCallsOverridableMethod")
-    public RegistrationManager(CoapServer server, URI registrationUri, String registrationLinks, ScheduledExecutorService scheduledExecutor,
-            Duration minRetryDelay, Duration maxRetryDelay) {
-
+    public RegistrationManager(CoapServer server, URI registrationUri, String registrationLinks, ScheduledExecutorService scheduledExecutor, Duration minRetryDelay, Duration maxRetryDelay) {
         if (minRetryDelay.compareTo(maxRetryDelay) > 0) {
             throw new IllegalArgumentException();
         }
-
         this.epName = epNameFrom(registrationUri);
         this.client = CoapClient.create(new InetSocketAddress(registrationUri.getHost(), registrationUri.getPort()), server);
         this.scheduledExecutor = scheduledExecutor;
@@ -63,11 +70,7 @@ public final class RegistrationManager {
     }
 
     private String epNameFrom(URI registrationUri) {
-        return Stream.of(registrationUri.getQuery().split("&"))
-                .filter(s -> s.startsWith("ep="))
-                .map(s -> s.substring(3))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Missing 'ep' parameter"));
+        return Stream.of(registrationUri.getQuery().split("&")).filter(s -> s.startsWith("ep=")).map(s -> s.substring(3)).findFirst().orElseThrow(() -> new IllegalArgumentException("Missing 'ep' parameter"));
     }
 
     public RegistrationManager(CoapServer server, URI registrationUri, String registrationLinks, ScheduledExecutorService scheduledExecutor) {
@@ -75,22 +78,7 @@ public final class RegistrationManager {
     }
 
     public CompletableFuture<Void> register() {
-        return client.send(post(registrationUri.getPath())
-                        .query(registrationUri.getQuery())
-                        .payload(registrationLinks, MediaTypes.CT_APPLICATION_LINK__FORMAT)
-                )
-                .thenAccept(resp -> {
-                    if (resp.getCode().equals(Code.C201_CREATED)) {
-                        registrationSuccess(resp.options().getLocationPath(), resp.options().getMaxAgeValue());
-                    } else {
-                        registrationFailed(String.format("%s '%s'", resp.getCode().codeToString(), resp.getPayload().toUtf8String()));
-                    }
-                })
-                .exceptionally(ex -> {
-                    LOGGER.error(ex.getMessage(), ex);
-                    registrationFailed(ex.getMessage());
-                    return null;
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void registrationSuccess(String locationPath, long maxAge) {
@@ -105,21 +93,18 @@ public final class RegistrationManager {
     }
 
     private void updateRegistration() {
-        client.send(post(registrationLocation.get()))
-                .thenAccept(resp -> {
-                    if (resp.getCode().equals(Code.C201_CREATED) || resp.getCode().equals(Code.C204_CHANGED)) {
-                        LOGGER.info("[EP:{}] Updated, lifetime: {}s", epName, resp.options().getMaxAgeValue());
-                        scheduleUpdate(resp.options().getMaxAgeValue());
-                    } else {
-                        updateFailed(resp.getCode().codeToString() + " " + resp.getPayload().toUtf8String());
-                    }
-                })
-                .exceptionally(ex -> {
-                    LOGGER.error(ex.getMessage(), ex);
-                    updateFailed(ex.getMessage());
-                    return null;
-                });
-
+        client.send(post(registrationLocation.get())).thenAccept(resp -> {
+            if (resp.getCode().equals(Code.C201_CREATED) || resp.getCode().equals(Code.C204_CHANGED)) {
+                LOGGER.info("[EP:{}] Updated, lifetime: {}s", epName, resp.options().getMaxAgeValue());
+                scheduleUpdate(resp.options().getMaxAgeValue());
+            } else {
+                updateFailed(resp.getCode().codeToString() + " " + resp.getPayload().toUtf8String());
+            }
+        }).exceptionally(ex -> {
+            LOGGER.error(ex.getMessage(), ex);
+            updateFailed(ex.getMessage());
+            return null;
+        });
     }
 
     private void updateFailed(String errMessage) {
@@ -129,35 +114,18 @@ public final class RegistrationManager {
     }
 
     void registrationFailed(String errMessage) {
-        lastRetryDelay = nextDelay(lastRetryDelay);
-        registrationLocation = Optional.empty();
-        scheduledExecutor.schedule((Runnable) this::register, lastRetryDelay.getSeconds(), TimeUnit.SECONDS);
-        LOGGER.warn("[EP:{}] Registration failed, re-try in {}s. ({})", epName, lastRetryDelay.getSeconds(), errMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public void removeRegistration() {
-        registrationLocation.ifPresent(loc -> {
-            client.send(delete(loc));
-            registrationLocation = Optional.empty();
-        });
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRegistered() {
-        return registrationLocation.isPresent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Duration nextDelay(Duration lastDelay) {
-        Duration newDelay = lastDelay.multipliedBy(2);
-
-        if (newDelay.compareTo(minRetryDelay) < 0) {
-            return minRetryDelay;
-        }
-        if (newDelay.compareTo(maxRetryDelay) > 0) {
-            return maxRetryDelay;
-        }
-        return newDelay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

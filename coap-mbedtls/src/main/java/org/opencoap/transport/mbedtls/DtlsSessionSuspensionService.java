@@ -24,12 +24,9 @@ import com.mbed.coap.utils.Service;
 import java.util.concurrent.CompletableFuture;
 
 public class DtlsSessionSuspensionService implements Service<CoapRequest, CoapResponse> {
+
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request) {
-        if (!request.getTransContext(NON_CONFIRMABLE)) {
-            return CoapResponse.badRequest().toFuture();
-        }
-
-        return CoapResponse.ok().addContext(TransportContext.of(DTLS_SESSION_SUSPENSION_HINT, true)).toFuture();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

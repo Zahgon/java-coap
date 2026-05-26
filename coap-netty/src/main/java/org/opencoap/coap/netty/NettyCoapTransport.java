@@ -35,9 +35,13 @@ import java.util.function.Function;
 public class NettyCoapTransport implements CoapTransport {
 
     private Channel channel;
+
     private final Bootstrap bootstrap;
+
     private final Function<DatagramPacket, TransportContext> contextResolver;
+
     private final BiFunction<CoapPacket, ChannelHandlerContext, DatagramPacket> coapToDatagramConverter;
+
     private CompletableFuture<CoapPacket> receivePromise = new CompletableFuture<>();
 
     public NettyCoapTransport(Bootstrap bootstrap, Function<DatagramPacket, TransportContext> contextResolver) {
@@ -52,16 +56,7 @@ public class NettyCoapTransport implements CoapTransport {
 
     @Override
     public void start() {
-        if (bootstrap.config().remoteAddress() != null) {
-            init(bootstrap.connect().syncUninterruptibly().channel());
-        } else {
-            init(bootstrap.bind().syncUninterruptibly().channel());
-
-            // for random port update bootstrap with actual port but only if SO_REUSEPORT is enabled
-            if (bindToRandomPort() && reusePortIsEnabled()) {
-                bootstrap.localAddress(channel.localAddress());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Boolean reusePortIsEnabled() {
@@ -73,49 +68,38 @@ public class NettyCoapTransport implements CoapTransport {
     }
 
     void init(Channel channel) {
-        this.channel = channel;
-        this.channel.pipeline()
-                .addLast("coap-codec", new CoapCodec(contextResolver, coapToDatagramConverter))
-                .addLast("coap-inbound", new CoapInbound());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        channel.close();
-        channel.closeFuture().syncUninterruptibly();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Boolean> sendPacket(CoapPacket packet) {
-        ChannelPromise channelPromise = channel.newPromise();
-        channel.writeAndFlush(packet, channelPromise);
-
-        return toCompletableFuture(channelPromise).thenApply(__ -> true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<CoapPacket> receive() {
-        receivePromise = new CompletableFuture<>();
-        return receivePromise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getLocalSocketAddress() {
-        return (InetSocketAddress) channel.localAddress();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Channel getChannel() {
-        return channel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class CoapInbound extends ChannelInboundHandlerAdapter {
 
         @Override
         public void channelRead(ChannelHandlerContext ctx, Object msg) {
-            if (!receivePromise.complete((CoapPacket) msg)) {
-                ctx.fireChannelRead(msg);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

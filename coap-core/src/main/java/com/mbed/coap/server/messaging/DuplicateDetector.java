@@ -29,11 +29,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class DuplicateDetector implements Filter.SimpleFilter<CoapPacket, CoapPacket> {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(DuplicateDetector.class);
+
     private static final CoapPacket EMPTY_COAP_PACKET = new CoapPacket(null);
+
     private static final CoapPacket NULL_COAP_PACKET = new CoapPacket(null);
 
     private final PutOnlyMap<CoapRequestId, CoapPacket> requestMap;
+
     private final DuplicatedCoapMessageCallback duplicatedCoapMessageCallback;
 
     public DuplicateDetector(PutOnlyMap<CoapRequestId, CoapPacket> cache, DuplicatedCoapMessageCallback duplicatedCoapMessageCallback) {
@@ -43,35 +47,11 @@ public class DuplicateDetector implements Filter.SimpleFilter<CoapPacket, CoapPa
 
     @Override
     public CompletableFuture<CoapPacket> apply(CoapPacket request, Service<CoapPacket, CoapPacket> service) {
-        CoapPacket duplResp = getResponseForRepeatedRequest(request);
-
-        if (duplResp != null) {
-            duplicatedCoapMessageCallback.duplicated(request);
-            if (duplResp == DuplicateDetector.EMPTY_COAP_PACKET) { // NOPMD
-                LOGGER.debug("CoAP request repeated, no response available [{}]", request);
-                return failedFuture(new CancellationException());
-            } else if (duplResp == DuplicateDetector.NULL_COAP_PACKET) { // NOPMD
-                LOGGER.debug("CoAP request repeated, null response available [{}]", request);
-                return completedFuture(null);
-            } else {
-                LOGGER.debug("CoAP request repeated, resending response [{}]", request);
-                return completedFuture(duplResp);
-            }
-        }
-
-        return service.apply(request).thenApply(response -> {
-            if (response != null) {
-                putResponse(request, response);
-            } else {
-                putResponse(request, NULL_COAP_PACKET);
-            }
-            return response;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapPacket getResponseForRepeatedRequest(CoapPacket request) {
         CoapRequestId requestId = new CoapRequestId(request.getMessageId(), request.getRemoteAddress());
-
         return requestMap.putIfAbsent(requestId, EMPTY_COAP_PACKET);
     }
 
@@ -79,5 +59,4 @@ public class DuplicateDetector implements Filter.SimpleFilter<CoapPacket, CoapPa
         CoapRequestId requestId = new CoapRequestId(request.getMessageId(), request.getRemoteAddress());
         requestMap.put(requestId, response);
     }
-
 }

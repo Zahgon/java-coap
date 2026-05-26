@@ -15,7 +15,6 @@
  */
 package com.mbed.coap.transmission;
 
-
 import static com.mbed.coap.utils.Validations.require;
 import com.mbed.coap.CoapConstants;
 import java.time.Duration;
@@ -34,41 +33,22 @@ public interface RetransmissionBackOff {
     Duration next(int attempt);
 
     static RetransmissionBackOff ofFixed(Duration interval, int maxAttempts) {
-        return attempt -> {
-            require(attempt > 0);
-            if (attempt > maxAttempts + 1) {
-                return Duration.ZERO;
-            }
-            return interval;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RetransmissionBackOff ofFixed(Duration interval) {
-        return ofFixed(interval, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RetransmissionBackOff ofExponential(Duration first, int maxAttempts) {
-        return ofExponential(first, maxAttempts, CoapConstants.ACK_RANDOM_FACTOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RetransmissionBackOff ofExponential(Duration first, int maxAttempts, float randomFactor) {
-        require(randomFactor >= 1);
-        require(maxAttempts >= 0);
-        final Random rnd = new Random();
-        long firstMs = first.toMillis();
-
-        return attempt -> {
-            require(attempt > 0);
-            if (attempt > maxAttempts + 1) {
-                return Duration.ZERO;
-            }
-
-            float rndFactor = 1 + (randomFactor - 1) * rnd.nextFloat();
-            return Duration.ofMillis((long) (firstMs * rndFactor * (1L << (attempt - 1))));
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RetransmissionBackOff ofDefault() {
-        return ofExponential(CoapConstants.ACK_TIMEOUT, CoapConstants.MAX_RETRANSMIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

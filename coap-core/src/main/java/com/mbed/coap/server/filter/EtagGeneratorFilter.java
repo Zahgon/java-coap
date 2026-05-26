@@ -38,16 +38,10 @@ public class EtagGeneratorFilter implements Filter.SimpleFilter<CoapRequest, Coa
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        return service
-                .apply(request)
-                .thenApply(this::updateEtag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapResponse updateEtag(CoapResponse resp) {
-        return resp.withOptions(o ->
-                o.ifNull(HeaderOptions::getEtagArray, __ ->
-                        o.etag(etagGenerator.apply(resp.getPayload()))
-                )
-        );
+        return resp.withOptions(o -> o.ifNull(HeaderOptions::getEtagArray, __ -> o.etag(etagGenerator.apply(resp.getPayload()))));
     }
 }

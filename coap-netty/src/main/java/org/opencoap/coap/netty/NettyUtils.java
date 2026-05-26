@@ -22,20 +22,6 @@ import java.util.concurrent.CompletableFuture;
 public class NettyUtils {
 
     public static <T> CompletableFuture<T> toCompletableFuture(Promise<T> nettyPromise) {
-
-        if (nettyPromise.isSuccess()) {
-            return completedFuture(nettyPromise.getNow());
-        }
-
-        CompletableFuture<T> promise = new CompletableFuture<>();
-        nettyPromise.addListener(future -> {
-            if (future.cause() != null) {
-                promise.completeExceptionally(future.cause());
-            } else {
-                promise.complete(nettyPromise.getNow());
-            }
-        });
-
-        return promise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

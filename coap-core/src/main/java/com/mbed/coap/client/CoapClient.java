@@ -38,18 +38,21 @@ import java.util.function.Function;
 public class CoapClient implements Closeable {
 
     private final InetSocketAddress destination;
+
     protected final Service<CoapRequest, CoapResponse> clientService;
+
     private final Closeable closeable;
+
     private final Function<CoapResponse, Boolean> resolvePingResponse;
+
     static final Function<CoapResponse, Boolean> defaultResolvePingResponse = resp -> resp.getCode() == null;
 
     public static CoapClient create(InetSocketAddress target, CoapServer server) {
-        return create(target, server, defaultResolvePingResponse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapClient create(InetSocketAddress target, CoapServer server, Function<CoapResponse, Boolean> resolvePingResponse) {
-        require(server.isRunning());
-        return new CoapClient(target, server.clientService(), server::stop, resolvePingResponse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     CoapClient(InetSocketAddress destination, Service<CoapRequest, CoapResponse> clientService, Closeable closeable, Function<CoapResponse, Boolean> resolvePingResponse) {
@@ -60,19 +63,19 @@ public class CoapClient implements Closeable {
     }
 
     public CompletableFuture<CoapResponse> send(CoapRequest request) {
-        return send(request.modify());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompletableFuture<CoapResponse> send(CoapRequest.Builder request) {
-        return clientService.apply(request.address(destination).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse sendSync(CoapRequest request) throws CoapException {
-        return await(send(request));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse sendSync(CoapRequest.Builder request) throws CoapException {
-        return sendSync(request.build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static CoapResponse await(CompletableFuture<CoapResponse> future) throws CoapException {
@@ -84,8 +87,7 @@ public class CoapClient implements Closeable {
     }
 
     public CompletableFuture<Boolean> ping() throws CoapException {
-        return clientService.apply(CoapRequest.ping(destination, TransportContext.EMPTY))
-                .thenApply(resolvePingResponse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,7 +95,6 @@ public class CoapClient implements Closeable {
      */
     @Override
     public void close() throws IOException {
-        closeable.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

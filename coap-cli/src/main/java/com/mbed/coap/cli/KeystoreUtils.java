@@ -32,44 +32,18 @@ public class KeystoreUtils {
     }
 
     public static char[] secret() {
-        return "".toCharArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static KeyStore loadKeystore(String keystoreFile) {
-        KeyStore ks = null;
-        if (keystoreFile != null) {
-            try (FileInputStream f = new FileInputStream(keystoreFile)) {
-                ks = KeyStore.getInstance("JKS");
-                ks.load(f, secret());
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }
-        return ks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String findKeyAlias(KeyStore ks) throws KeyStoreException {
-        ArrayList<String> aliases = Collections.list(ks.aliases());
-
-        for (String alias : aliases) {
-            if (ks.isKeyEntry(alias) && !"ca".equals(alias)) {
-                return alias;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<X509Certificate> readCAs(KeyStore ks) throws KeyStoreException {
-        List<X509Certificate> certs = new LinkedList<>();
-        Enumeration<String> aliases = ks.aliases();
-        while (aliases.hasMoreElements()) {
-            String alias = aliases.nextElement();
-            if (!ks.isKeyEntry(alias)) {
-                certs.add((X509Certificate) ks.getCertificate(alias));
-            }
-        }
-
-        return certs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

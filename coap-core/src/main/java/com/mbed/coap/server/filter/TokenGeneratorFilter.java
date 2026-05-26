@@ -31,14 +31,11 @@ public class TokenGeneratorFilter implements Filter.SimpleFilter<CoapRequest, Co
     final Supplier<Opaque> tokenGenerator;
 
     private static final Random random = new Random();
-    public static final TokenGeneratorFilter RANDOM = new TokenGeneratorFilter(() ->
-            Opaque.variableUInt(random.nextLong())
-    );
+
+    public static final TokenGeneratorFilter RANDOM = new TokenGeneratorFilter(() -> Opaque.variableUInt(random.nextLong()));
 
     public static TokenGeneratorFilter sequential(long startToken) {
-        final AtomicLong current = new AtomicLong(startToken);
-
-        return new TokenGeneratorFilter(() -> Opaque.variableUInt(current.incrementAndGet()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TokenGeneratorFilter(Supplier<Opaque> tokenGenerator) {
@@ -47,10 +44,6 @@ public class TokenGeneratorFilter implements Filter.SimpleFilter<CoapRequest, Co
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        if (!request.isPing() && request.getToken().isEmpty()) {
-            return service.apply(request.modify().token(tokenGenerator.get()).build());
-        }
-
-        return service.apply(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

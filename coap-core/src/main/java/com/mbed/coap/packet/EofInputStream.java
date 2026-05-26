@@ -24,6 +24,7 @@ import java.io.InputStream;
  * InputStream decorator that throws EOFException if data in not available.
  */
 class EofInputStream extends InputStream {
+
     private final InputStream inputStream;
 
     private EofInputStream(InputStream inputStream) {
@@ -32,32 +33,20 @@ class EofInputStream extends InputStream {
 
     @Override
     public int read(byte[] b, int off, int len) throws IOException {
-        int ret = inputStream.read(b, off, len);
-        if (ret == -1) {
-            throw new EOFException();
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int read() throws IOException {
-        int val = inputStream.read();
-        if (val < 0) {
-            throw new EOFException();
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int available() throws IOException {
-        return inputStream.available();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static EofInputStream wrap(InputStream inputStream) {
-        if (inputStream instanceof EofInputStream) {
-            return (EofInputStream) inputStream;
-        } else {
-            return new EofInputStream(inputStream);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

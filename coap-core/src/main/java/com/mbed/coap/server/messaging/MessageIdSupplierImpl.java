@@ -33,6 +33,6 @@ public final class MessageIdSupplierImpl implements MessageIdSupplier {
 
     @Override
     public int getNextMID() {
-        return 0xFFFF & (globalMid.incrementAndGet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

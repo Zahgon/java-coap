@@ -33,7 +33,6 @@ public interface MessageIdSupplier {
     int getNextMID();
 
     default CoapPacket update(CoapPacket packet) {
-        packet.setMessageId(getNextMID());
-        return packet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

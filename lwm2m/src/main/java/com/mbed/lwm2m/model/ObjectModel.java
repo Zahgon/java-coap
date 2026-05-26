@@ -25,21 +25,23 @@ public class ObjectModel {
 
     @SerializedName("object-id")
     private String objectID;
+
     @SerializedName("object-name")
     private String objectName;
+
     private String description;
+
     private Instances instances;
+
     private List<ResourceModel> resources;
+
     private Map<String, ResourceModel> resourceMap;
-    
+
     private ObjectModel() {
         resourceMap = new ConcurrentHashMap<>();
     }
-    
-    public ObjectModel(
-            String objectID, String objectName, String description,
-            Instances instances, List<ResourceModel> resources) 
-    {
+
+    public ObjectModel(String objectID, String objectName, String description, Instances instances, List<ResourceModel> resources) {
         this();
         this.objectID = objectID;
         this.objectName = objectName;
@@ -50,45 +52,35 @@ public class ObjectModel {
     }
 
     public String getObjectID() {
-        return objectID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getObjectName() {
-        return objectName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Instances getInstances() {
-        return instances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ResourceModel> getResources() {
-        return Collections.unmodifiableList(resources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    public ResourceModel getResourceModel (String id) throws NotFoundException {
-        ResourceModel result = resourceMap.get(id);
-        if (result == null) {
-            throw new NotFoundException(id);
-        }
-        
-        return result;
+
+    public ResourceModel getResourceModel(String id) throws NotFoundException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "ObjectModel [objectID=" + objectID + ", objectName="
-                + objectName + ", description=" + description + ", instances="
-                + instances + ", resources=" + resources + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     final void buildResourceMap() {
-        for (ResourceModel resource: resources) {
-            resourceMap.put(resource.getResourceID(), resource);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

@@ -24,9 +24,10 @@ import java.util.concurrent.atomic.AtomicInteger;
     Helper class for running blocking operation for transport reading.
  */
 public class ExecutorHelpers {
+
     private static final AtomicInteger POOL_NUMBER = new AtomicInteger(0);
 
     public static ExecutorService newSingleThreadExecutor(String namePrefix) {
-        return Executors.newSingleThreadExecutor(r -> new Thread(r, namePrefix + "-" + POOL_NUMBER.incrementAndGet()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

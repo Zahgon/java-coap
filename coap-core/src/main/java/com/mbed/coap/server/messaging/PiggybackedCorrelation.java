@@ -23,6 +23,7 @@ import java.util.Objects;
 class PiggybackedCorrelation {
 
     private final int messageId;
+
     protected InetSocketAddress address;
 
     public PiggybackedCorrelation(CoapPacket packet) {
@@ -32,30 +33,16 @@ class PiggybackedCorrelation {
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 67 * hash + this.messageId;
-        hash = 67 * hash + (this.address != null ? this.address.hashCode() : 0);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final PiggybackedCorrelation other = (PiggybackedCorrelation) obj;
-        if (this.messageId != other.messageId) {
-            return false;
-        }
-        return Objects.equals(this.address, other.address);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return messageId + "#" + address.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

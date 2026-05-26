@@ -32,16 +32,22 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class CoapServer {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(CoapServer.class);
+
     private final AtomicBoolean isRunning = new AtomicBoolean(false);
+
     private final CoapTransport transport;
+
     private final Consumer<CoapPacket> dispatcher;
+
     private final Service<CoapRequest, CoapResponse> outboundService;
+
     private final Service<SeparateResponse, Boolean> outboundResponseService;
+
     private final Runnable stopAll;
 
-    public CoapServer(CoapTransport transport, Consumer<CoapPacket> dispatcher, Service<CoapRequest, CoapResponse> outboundService,
-            Service<SeparateResponse, Boolean> outboundResponseService, Runnable stopAll) {
+    public CoapServer(CoapTransport transport, Consumer<CoapPacket> dispatcher, Service<CoapRequest, CoapResponse> outboundService, Service<SeparateResponse, Boolean> outboundResponseService, Runnable stopAll) {
         this.transport = transport;
         this.dispatcher = dispatcher;
         this.outboundService = outboundService;
@@ -50,7 +56,7 @@ public class CoapServer {
     }
 
     public static CoapServerBuilder builder() {
-        return new CoapServerBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,11 +67,7 @@ public class CoapServer {
      * @throws IllegalStateException if server is already running
      */
     public CoapServer start() throws IOException, IllegalStateException {
-        assume(!isRunning.getAndSet(true), "CoapServer is running");
-        transport.start();
-
-        transport.receive().whenComplete(this::handle);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void handle(CoapPacket packet, Throwable error) {
@@ -92,15 +94,7 @@ public class CoapServer {
      * Stops CoAP server
      */
     public final void stop() {
-        if (!isRunning.getAndSet(false)) {
-            return;
-        }
-
-        LOGGER.trace("Stopping CoAP server..");
-        stopAll.run();
-        transport.stop();
-
-        LOGGER.debug("CoAP Server stopped");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,9 +103,8 @@ public class CoapServer {
      * @return true if running
      */
     public boolean isRunning() {
-        return isRunning.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Returns socket address that this server is binding on
@@ -119,19 +112,18 @@ public class CoapServer {
      * @return socket address
      */
     public InetSocketAddress getLocalSocketAddress() {
-        return transport.getLocalSocketAddress();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public final Service<CoapRequest, CoapResponse> clientService() {
-        return outboundService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Service<SeparateResponse, Boolean> outboundResponseService() {
-        return outboundResponseService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     CoapTransport getTransport() {
-        return LoggingCoapTransport.unwrap(transport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

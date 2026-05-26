@@ -27,58 +27,33 @@ public class FutureHelpers {
 
     // Remove when migrated to java 11+
     public static <T> CompletableFuture<T> failedFuture(Exception ex) {
-        Objects.requireNonNull(ex);
-        CompletableFuture<T> future = new CompletableFuture<>();
-        future.completeExceptionally(ex);
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Function<Throwable, Void> log(Logger logger) {
-        return ex -> {
-            logger.warn(ex.getMessage());
-            return null;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> Function<Throwable, T> logError(Logger logger) {
-        return ex -> {
-            logger.error(ex.getMessage(), ex);
-            return null;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Function<Throwable, Void> logErrorIgnoreCancelled(Logger logger) {
-        return ex -> {
-            if (ex.getCause() instanceof CancellationException) {
-                logger.debug(ex.getMessage());
-            } else {
-                logger.error(ex.getMessage(), ex);
-            }
-            return null;
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> void become(CompletableFuture<T> promise, CompletionStage<T> future) {
-        future.whenComplete((v, err) -> {
-            if (err != null) {
-                promise.completeExceptionally(err);
-            } else {
-                promise.complete(v);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T wrapExceptions(WrapSupplier<T> f) {
-        try {
-            return f.invoke();
-        } catch (Exception e) {
-            throw new CompletionException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @FunctionalInterface
     public interface WrapSupplier<T> {
-        @SuppressWarnings({"PMD.SignatureDeclareThrowsException"})
+
+        @SuppressWarnings({ "PMD.SignatureDeclareThrowsException" })
         T invoke() throws Exception;
     }
 }

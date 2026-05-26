@@ -27,8 +27,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 class ObservationHandler implements Service<SeparateResponse, Boolean> {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ObservationHandler.class.getName());
+
     private final NotificationsReceiver notificationsReceiver;
+
     private final ObservationsStore obsRelations;
 
     ObservationHandler(NotificationsReceiver notificationsReceiver, ObservationsStore obsStore) {
@@ -42,7 +45,7 @@ class ObservationHandler implements Service<SeparateResponse, Boolean> {
 
     @Override
     public CompletableFuture<Boolean> apply(SeparateResponse observationResp) {
-        return completedFuture(notify(observationResp));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean notify(SeparateResponse observationResp) {
@@ -56,16 +59,10 @@ class ObservationHandler implements Service<SeparateResponse, Boolean> {
             terminate(observationResp);
             return true;
         }
-
         LOGGER.trace("[{}] Notification", observationResp.getPeerAddress());
-
         if (!uriPath.isPresent()) {
             LOGGER.info("[{}] No observer for token: {}, sending reset", observationResp.getPeerAddress(), observationResp.getToken().toHex());
         }
-
-        return uriPath
-                .map(it -> notificationsReceiver.onObservation(it, observationResp))
-                .orElse(false);
+        return uriPath.map(it -> notificationsReceiver.onObservation(it, observationResp)).orElse(false);
     }
-
 }

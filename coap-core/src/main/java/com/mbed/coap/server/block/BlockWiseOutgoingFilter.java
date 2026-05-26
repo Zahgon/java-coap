@@ -26,7 +26,9 @@ import com.mbed.coap.utils.Service;
 import java.util.concurrent.CompletableFuture;
 
 public class BlockWiseOutgoingFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private final CapabilitiesResolver capabilities;
+
     private final int maxIncomingBlockTransferSize;
 
     public BlockWiseOutgoingFilter(CapabilitiesResolver capabilities, int maxIncomingBlockTransferSize) {
@@ -34,23 +36,8 @@ public class BlockWiseOutgoingFilter implements Filter.SimpleFilter<CoapRequest,
         this.maxIncomingBlockTransferSize = maxIncomingBlockTransferSize;
     }
 
-
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-
-        try {
-            BlockWiseCallback blockCallback = new BlockWiseCallback(
-                    service,
-                    capabilities.getOrDefault(request.getPeerAddress()),
-                    request,
-                    maxIncomingBlockTransferSize
-            );
-
-            return service.apply(blockCallback.request)
-                    .thenCompose(blockCallback::receive);
-
-        } catch (CoapException e) {
-            return failedFuture(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,23 +18,26 @@ package com.mbed.lwm2m.model;
 import com.google.gson.annotations.SerializedName;
 
 public class ResourceModel implements ResourceValidator {
-    
+
     @SerializedName("resource-id")
     private final String resourceID;
+
     @SerializedName("resource-name")
     private final String resourceName;
+
     private final String operations;
+
     private final Instances instances;
+
     private final Type type;
+
     private final String range;
+
     private final String description;
-    
+
     private ResourceValidator validator;
-    
-    public ResourceModel(
-            String resourceID, String resourceName, String operations, 
-            Instances instances, Type type, String range, String description) 
-    {
+
+    public ResourceModel(String resourceID, String resourceName, String operations, Instances instances, Type type, String range, String description) {
         this.resourceID = resourceID;
         this.resourceName = resourceName;
         this.operations = operations;
@@ -45,104 +48,92 @@ public class ResourceModel implements ResourceValidator {
     }
 
     public String getResourceID() {
-        return resourceID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResourceName() {
-        return resourceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOperations() {
-        return operations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isReadable() {
-        return operations.indexOf('R') != -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isWriteable() {
-        return operations.indexOf('W') != -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isExecutable() {
-        return operations.indexOf('E') != -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Instances getInstances() {
-        return instances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRange() {
-        return range;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
-    public boolean isValid (byte[] value) {
-        return getValidator().isValid(value);    
+    public boolean isValid(byte[] value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
-    public boolean isValid (int value) {
-        return getValidator().isValid(value);    
+    public boolean isValid(int value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
-    public boolean isValid (String value) {
-        return getValidator().isValid(value);
+    public boolean isValid(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @SuppressWarnings("PMD.AvoidSynchronizedAtMethodLevel")
     private synchronized ResourceValidator getValidator() {
         if (validator == null) {
-            switch (type) {
+            switch(type) {
                 case STRING:
                     validator = StringResourceValidator.createResourceValidator(range);
                     break;
-                    
                 case INTEGER:
                     validator = IntegerResourceValidator.createResourceValidator(range);
                     break;
-                
                 case FLOAT:
                     break;
-                
                 case BOOLEAN:
                     validator = IntegerResourceValidator.createResourceValidator("[0,1]");
                     break;
-                
                 case OPAQUE:
                     validator = OpaqueResourceValidator.createResourceValidator(range);
                     break;
-                
                 case TIME:
                     validator = IntegerResourceValidator.createResourceValidator("[0-]");
                     break;
-                    
                 case EXECUTABLE:
                     validator = new DefaultResourceValidator(false);
                     break;
-                    
                 default:
             }
         }
-        
         return validator;
     }
 
     @Override
     public String toString() {
-        return "ResourceModel [resourceID=" + resourceID + ", resourceName="
-                + resourceName + ", operations=" + operations + ", instances="
-                + instances + ", type=" + type + ", range=" + range
-                + ", description=" + description + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

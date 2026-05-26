@@ -21,17 +21,16 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @FunctionalInterface
 public interface RequestTagSupplier {
+
     RequestTagSupplier NULL = () -> null;
 
     Opaque next();
 
     static RequestTagSupplier createSequential() {
-        return createSequential(new Random().nextInt(0xFFFF));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RequestTagSupplier createSequential(int init) {
-        final AtomicInteger current = new AtomicInteger(init);
-
-        return () -> Opaque.variableUInt(current.incrementAndGet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

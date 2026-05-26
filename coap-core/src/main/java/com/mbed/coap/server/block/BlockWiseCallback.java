@@ -35,18 +35,26 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 final class BlockWiseCallback {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(BlockWiseCallback.class);
+
     private static final int MAX_BLOCK_RESOURCE_CHANGE = 3;
 
     private CoapResponse response;
-    CoapRequest request;
-    private final Opaque requestPayload;
-    private int resourceChanged;
-    private final int numberOfBertBlocks;
-    private final Capabilities csm;
-    private final int maxIncomingBlockTransferSize;
-    private final Service<CoapRequest, CoapResponse> sendService;
 
+    CoapRequest request;
+
+    private final Opaque requestPayload;
+
+    private int resourceChanged;
+
+    private final int numberOfBertBlocks;
+
+    private final Capabilities csm;
+
+    private final int maxIncomingBlockTransferSize;
+
+    private final Service<CoapRequest, CoapResponse> sendService;
 
     BlockWiseCallback(Service<CoapRequest, CoapResponse> sendService, Capabilities csm, CoapRequest request, int maxIncomingBlockTransferSize) throws CoapException {
         this.request = request;
@@ -54,12 +62,10 @@ final class BlockWiseCallback {
         this.csm = csm;
         this.maxIncomingBlockTransferSize = maxIncomingBlockTransferSize;
         this.sendService = sendService;
-
         if (request.getMethod() != null && csm.useBlockTransfer(requestPayload)) {
             //request that needs to use blocks
             this.request = BlockWiseTransfer.createFirstBlock(request, csm);
             numberOfBertBlocks = csm.getBlockSize().numberOfBlocksPerMessage(csm.getMaxOutboundPayloadSize());
-
         } else {
             LOGGER.trace("makeRequest no block: {}", request);
             int maxPayloadSize = csm.getMaxOutboundPayloadSize();
@@ -75,44 +81,22 @@ final class BlockWiseCallback {
     }
 
     CompletableFuture<CoapResponse> receive(CoapResponse response) {
-        LOGGER.trace("BlockWiseCallback.call(): {}", response);
-
-        if (response.getCode() == Code.C413_REQUEST_ENTITY_TOO_LARGE) {
-            if (response.options().getBlock1Req() != null) {
-                return restartBlockRequest(response.options().getBlock1Req().getBlockSize());
-            } else {
-                return completedFuture(response);
-            }
-        }
-
-        CompletableFuture<CoapResponse> maybeFuture = handleIfBlock1(response);
-        if (maybeFuture != null) {
-            return maybeFuture;
-        }
-
-        if (response.options().getBlock2Res() != null) {
-            return receiveBlock2(response);
-        } else {
-            return completedFuture(response);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CompletableFuture<CoapResponse> handleIfBlock1(CoapResponse response) {
         if (request.options().getBlock1Req() == null || response.options().getBlock1Req() == null) {
             return null;
         }
-
         if (!request.options().getBlock1Req().hasMore()) {
             return null;
         }
-
         if (response.getCode() != Code.C231_CONTINUE) {
             // if server report code other than 231_CONTINUE - abort transfer
             // see https://tools.ietf.org/html/draft-ietf-core-block-19#section-2.9
             LOGGER.warn("Error in block transfer: response=" + response);
             return completedFuture(response);
         }
-
         BlockOption responseBlock = response.options().getBlock1Req();
         int maxBlockPayload = csm.getMaxOutboundPayloadSize();
         BlockOption origReqBlock = request.options().getBlock1Req();
@@ -123,7 +107,6 @@ final class BlockWiseCallback {
         } else {
             responseBlock = BlockWiseCallback.nextBertBlock(responseBlock, requestPayload.size(), numberOfBertBlocks, maxBlockPayload);
         }
-
         request.options().setBlock1Req(responseBlock);
         // reset size headers for all blocks except first
         // see https://tools.ietf.org/html/draft-ietf-core-block-18#section-4 , Implementation notes
@@ -136,42 +119,32 @@ final class BlockWiseCallback {
 
     private CompletableFuture<CoapResponse> receiveBlock2(CoapResponse blResponse) {
         LOGGER.trace("Received CoAP block [{}]", blResponse.options().getBlock2Res());
-
         if (response != null && !response.getCode().isError() && blResponse.getCode().isError()) {
             return completedFuture(blResponse);
         }
-
         String errMsg = verifyBlockResponse(request.options().getBlock2Res(), blResponse);
         if (errMsg != null) {
             return failedFuture(new CoapBlockException(errMsg));
         }
-
         if (response == null) {
             response = blResponse;
         } else {
-            this.response = CoapResponse.of(blResponse.getCode(), response.getPayload().concat(blResponse.getPayload()), response.options())
-                    .withOptions(o -> o.block2Res(blResponse.options().getBlock2Res()));
+            this.response = CoapResponse.of(blResponse.getCode(), response.getPayload().concat(blResponse.getPayload()), response.options()).withOptions(o -> o.block2Res(blResponse.options().getBlock2Res()));
         }
-
         if (hasResourceChanged(blResponse)) {
             return restartBlockTransfer(blResponse);
         }
-
         if (response.getPayload().size() > maxIncomingBlockTransferSize) {
             return failedFuture(new CoapBlockTooLargeEntityException("Received too large entity for request, max allowed " + maxIncomingBlockTransferSize + ", received " + response.getPayload().size()));
         }
-
         BlockOption respBlockOption = blResponse.options().getBlock2Res();
-
         if (!respBlockOption.hasMore()) {
             //isCompleted = true;
             return completedFuture(response);
         } else {
             //isCompleted = false;
             //CoapPacket request = new CoapPacket(Method.GET, MessageType.Confirmable, requestUri, destination);
-
             int receivedBlocksCount = blResponse.getPayload().size() / respBlockOption.getBlockSize().getSize();
-
             request.options().setBlock2Res(new BlockOption(respBlockOption.getNr() + receivedBlocksCount, respBlockOption.getBlockSize(), false));
             request.options().setBlock1Req(null);
             LOGGER.trace("BlockWiseCallback.call() make next b2: {}", request);
@@ -186,7 +159,6 @@ final class BlockWiseCallback {
             LOGGER.warn(msg + " [req: " + request.toString() + ", resp: " + blResponse + "]");
             return msg;
         }
-
         if (!BlockWiseTransfer.isBlockPacketValid(blResponse.getPayload(), responseBlock)) {
             return "Intermediate block size mismatch with block option " + responseBlock + " and payload size " + blResponse.getPayload().size();
         }
@@ -216,10 +188,8 @@ final class BlockWiseCallback {
     private CompletableFuture<CoapResponse> restartBlockRequest(BlockSize newSize) {
         BlockOption block1Req = new BlockOption(0, newSize, true);
         request.options().setBlock1Req(block1Req);
-
         Opaque blockPayload = BlockWiseTransfer.createBlockPart(block1Req, requestPayload, block1Req.getSize());
         request = request.withPayload(blockPayload);
-
         return makeRequest();
     }
 
@@ -227,17 +197,7 @@ final class BlockWiseCallback {
         return sendService.apply(request).thenCompose(this::receive);
     }
 
-
     static BlockOption nextBertBlock(BlockOption blockOption, int fullPayloadSize, int lastBlocksCountPerMessage, int maxPayloadSizePerBlock) {
-
-        int nextBlockNumber = blockOption.getNr() + (blockOption.isBert() ? lastBlocksCountPerMessage : 1);
-        int nextPayloadPos = nextBlockNumber * blockOption.getSize();
-        int leftPayload = fullPayloadSize - nextPayloadPos;
-
-        boolean newHasMore = blockOption.isBert()
-                ? leftPayload > maxPayloadSizePerBlock
-                : leftPayload > blockOption.getSize();
-
-        return new BlockOption(nextBlockNumber, blockOption.getBlockSize(), newHasMore);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,107 +28,68 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class DefaultDuplicateDetectorCache implements PutOnlyMap<CoapRequestId, CoapPacket> {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(DefaultDuplicateDetectorCache.class);
+
     private static final int DEFAULT_DUPLICATE_DETECTOR_CLEAN_INTERVAL_MILLIS = 10000;
+
     private static final int DEFAULT_DUPLICATE_DETECTOR_WARNING_INTERVAL_MILLIS = 10000;
+
     private static final int DEFAULT_DUPLICATE_DETECTOR_DETECTION_TIME_MILLIS = 30000;
 
     private final Lock REDUCE_LOCK = new ReentrantLock();
+
     private final ConcurrentHashMap<CoapRequestId, CoapPacket> underlying;
+
     private final long maxSize;
+
     private final long overSizeMargin;
+
     private final long warnIntervalMillis;
+
     private long nextWarnMessage;
+
     private final long duplicateDetectionTimeMillis;
+
     private final String cacheName;
+
     private final ScheduledFuture<?> cleanWorkerFut;
 
-    public DefaultDuplicateDetectorCache(String cacheName,
-            long maxSize,
-            long duplicateDetectionTimeMillis,
-            long cleanIntervalMillis,
-            long warnIntervalMillis,
-            ScheduledExecutorService scheduledExecutor) {
+    public DefaultDuplicateDetectorCache(String cacheName, long maxSize, long duplicateDetectionTimeMillis, long cleanIntervalMillis, long warnIntervalMillis, ScheduledExecutorService scheduledExecutor) {
         this.cacheName = cacheName;
         this.duplicateDetectionTimeMillis = duplicateDetectionTimeMillis;
         this.maxSize = maxSize;
         this.warnIntervalMillis = warnIntervalMillis;
-        this.overSizeMargin = maxSize / 100; //1%
+        //1%
+        this.overSizeMargin = maxSize / 100;
         underlying = new ConcurrentHashMap<>();
-
         cleanWorkerFut = scheduledExecutor.scheduleWithFixedDelay(this::clean, cleanIntervalMillis, cleanIntervalMillis, TimeUnit.MILLISECONDS);
     }
 
     public DefaultDuplicateDetectorCache(String cacheName, long duplicateDetectionTimeMillis, ScheduledExecutorService scheduledExecutor) {
-        this(
-                cacheName,
-                duplicateDetectionTimeMillis,
-                DEFAULT_DUPLICATE_DETECTOR_DETECTION_TIME_MILLIS,
-                DEFAULT_DUPLICATE_DETECTOR_CLEAN_INTERVAL_MILLIS,
-                DEFAULT_DUPLICATE_DETECTOR_WARNING_INTERVAL_MILLIS,
-                scheduledExecutor
-        );
+        this(cacheName, duplicateDetectionTimeMillis, DEFAULT_DUPLICATE_DETECTOR_DETECTION_TIME_MILLIS, DEFAULT_DUPLICATE_DETECTOR_CLEAN_INTERVAL_MILLIS, DEFAULT_DUPLICATE_DETECTOR_WARNING_INTERVAL_MILLIS, scheduledExecutor);
     }
 
     @Override
     public void stop() {
-        cleanWorkerFut.cancel(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CoapPacket putIfAbsent(CoapRequestId key, CoapPacket value) {
-        CoapPacket result = underlying.putIfAbsent(key, value);
-        // Cleanup only if new entry was added to map.
-        if (result == null) {
-            cleanupBulk();
-        }
-        return result;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void put(CoapRequestId key, CoapPacket value) {
-        underlying.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void clean() {
-        int removedItems = 0;
-        Iterator<CoapRequestId> it = underlying.keySet().iterator();
-        final long currentTimeMillis = System.currentTimeMillis();
-        while (it.hasNext()) {
-            if (currentTimeMillis - it.next().getCreatedTimestampMillis() > duplicateDetectionTimeMillis) {
-                it.remove();
-                removedItems++;
-            }
-        }
-        if (LOGGER.isTraceEnabled() && removedItems > 0) {
-            LOGGER.trace("CoAP request duplicate list, non valid items removed: " + removedItems + " ");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void cleanupBulk() {
-        if (underlying.size() > maxSize + overSizeMargin && REDUCE_LOCK.tryLock()) {
-            try {
-                //reduce map size in bulk
-                Iterator<CoapRequestId> it = underlying.keySet().iterator();
-                try {
-                    for (int i = 0; i <= overSizeMargin && it.hasNext(); i++) {
-                        it.next();
-                        it.remove();
-                        //requestList.remove(it.next());
-                    }
-                } catch (Exception e) {
-                    LOGGER.error(e.getMessage(), e);
-                }
-
-                if (nextWarnMessage < System.currentTimeMillis()) {
-                    LOGGER.warn(cacheName + " has reached max size (" + maxSize + "), reduced by " + overSizeMargin);
-                    nextWarnMessage = System.currentTimeMillis() + warnIntervalMillis;
-                }
-            } finally {
-                REDUCE_LOCK.unlock();
-            }
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

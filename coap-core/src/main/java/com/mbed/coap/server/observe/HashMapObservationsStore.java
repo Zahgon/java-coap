@@ -23,28 +23,29 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class HashMapObservationsStore implements ObservationsStore {
+
     private final Map<Opaque, String> obsMap = new ConcurrentHashMap<>();
 
     @Override
     public void add(CoapRequest obsReq) {
-        obsMap.put(obsReq.getToken(), obsReq.options().getUriPath());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<String> resolveUriPath(SeparateResponse obs) {
-        return Optional.ofNullable(obsMap.get(obs.getToken()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(SeparateResponse obs) {
-        obsMap.remove(obs.getToken());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean contains(Opaque token) {
-        return obsMap.containsKey(token);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return obsMap.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

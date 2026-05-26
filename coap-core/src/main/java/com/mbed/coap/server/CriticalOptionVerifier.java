@@ -40,9 +40,6 @@ class CriticalOptionVerifier implements Filter.SimpleFilter<CoapRequest, CoapRes
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        if (request.options().containsUnrecognisedCriticalOption(recognizedCustomOptions)) {
-            return coapResponse(Code.C402_BAD_OPTION).toFuture();
-        }
-        return service.apply(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

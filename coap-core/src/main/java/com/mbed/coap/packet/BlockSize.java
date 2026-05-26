@@ -15,11 +15,19 @@
  */
 package com.mbed.coap.packet;
 
-
 public enum BlockSize {
 
-    S_16(4, false), S_32(5, false), S_64(6, false), S_128(7, false), S_256(8, false), S_512(9, false), S_1024(10, false), S_1024_BERT(10, true);
+    S_16(4, false),
+    S_32(5, false),
+    S_64(6, false),
+    S_128(7, false),
+    S_256(8, false),
+    S_512(9, false),
+    S_1024(10, false),
+    S_1024_BERT(10, true);
+
     byte szx;
+
     boolean bert;
 
     BlockSize(int szx, boolean bert) {
@@ -28,28 +36,22 @@ public enum BlockSize {
     }
 
     public int getSize() {
-        return 1 << (szx + 4);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int numberOfBlocksPerMessage(int totalSize) {
-        return bert ? totalSize / getSize() : 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public static BlockSize fromRawSzx(byte rawSzx) {
-        return values()[rawSzx];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte toRawSzx() {
-        if (bert) {
-            return 7;
-        } else {
-            return szx;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBert() {
-        return bert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -25,8 +25,11 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class CongestionControlFilter<DEST, REQ, RES> implements Filter.SimpleFilter<REQ, RES> {
+
     private final int maxWaitingRequests;
+
     private final Function<REQ, DEST> destinationFunc;
+
     private final ConcurrentMap<DEST, SequentialTaskRunner<RES>> interactions = new ConcurrentHashMap<>();
 
     public CongestionControlFilter(int maxWaitingRequests, Function<REQ, DEST> destinationFunc) {
@@ -36,13 +39,7 @@ public class CongestionControlFilter<DEST, REQ, RES> implements Filter.SimpleFil
 
     @Override
     public CompletableFuture<RES> apply(REQ request, Service<REQ, RES> service) {
-        DEST dest = destinationFunc.apply(request);
-
-        CompletableFuture<RES> respFuture = add(dest, () -> service.apply(request));
-
-        respFuture.thenRun(() -> removeIfEmpty(dest));
-        return respFuture;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void removeIfEmpty(DEST dest) {

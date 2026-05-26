@@ -23,21 +23,10 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-
 public class LinkFormatBuilder {
 
     public static String toString(Collection<LinkFormat> links) {
-        StringBuilder sb = new StringBuilder();
-        for (LinkFormat lf : links) {
-            lf.buildToString(sb);
-            sb.append(',');
-        }
-        //remove last unnecessary comma
-        if (sb.length() > 2) {
-            sb.deleteCharAt(sb.length() - 1);
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,8 +37,7 @@ public class LinkFormatBuilder {
      * @throws ParseException when link is malformed
      */
     public static LinkFormat[] parseList(String linkValueList) throws ParseException {
-        List<LinkFormat> linkFormats = parseLinkAsList(linkValueList);
-        return linkFormats.toArray(new LinkFormat[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,12 +48,7 @@ public class LinkFormatBuilder {
      * @throws ParseException when link is malformed
      */
     public static List<LinkFormat> parseLinkAsList(String linkValueList) throws ParseException {
-        List<LinkFormat> linkHeaderList = new LinkedList<>();
-        for (String ln : linkValueList.split(",")) {
-            LinkFormat lf = parse(ln);
-            linkHeaderList.add(lf);
-        }
-        return linkHeaderList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,42 +59,11 @@ public class LinkFormatBuilder {
      * @throws ParseException when link is malformed
      */
     public static LinkFormat parse(String ln) throws ParseException {
-        String[] subLn = ln.split(";");
-        if (subLn[0].indexOf('<') < 0 || subLn[0].indexOf('>') < 0) {
-            throw new ParseException("Can not parse URI-Reference", 0);
-        }
-        LinkFormat lf = new LinkFormat();
-        try {
-            lf.setUri(subLn[0].substring(subLn[0].indexOf('<') + 1, subLn[0].indexOf('>')));
-        } catch (StringIndexOutOfBoundsException ex) {
-            throw new ParseException("Can not parse URI-Reference", 0);
-        }
-
-        for (int i = 1; i < subLn.length; i++) {
-            int divider = subLn[i].indexOf('=');
-            if (divider >= 0) {
-                LinkFormat.parseParam(lf, subLn[i].substring(0, divider), subLn[i].substring(divider + 1));
-            } else {
-                LinkFormat.parseParam(lf, subLn[i], null);
-            }
-
-        }
-        return lf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static List<LinkFormat> filter(List<LinkFormat> list, Map<String, String> queryFilter) {
-        if (queryFilter == null || queryFilter.isEmpty()) {
-            return list;
-        }
-
-        List<LinkFormat> filteredList = new ArrayList<>();
-        for (LinkFormat lf : list) {
-            if (isAccepted(queryFilter, lf)) {
-                filteredList.add(lf);
-            }
-        }
-
-        return filteredList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isAccepted(Map<String, String> queryFilter, LinkFormat lf) {
@@ -126,8 +78,7 @@ public class LinkFormatBuilder {
     }
 
     private static boolean filter(String key, LinkFormat lf, String val) {
-        if (key.equals(LinkFormat.LINK_RELATIONS) || key.equals(LinkFormat.LINK_REV) || key.equals(LinkFormat.LINK_RESOURCE_TYPE)
-                || key.equals(LinkFormat.LINK_INTERFACE_DESCRIPTION) || key.equals(LinkFormat.LINK_CONTENT_TYPE)) {
+        if (key.equals(LinkFormat.LINK_RELATIONS) || key.equals(LinkFormat.LINK_REV) || key.equals(LinkFormat.LINK_RESOURCE_TYPE) || key.equals(LinkFormat.LINK_INTERFACE_DESCRIPTION) || key.equals(LinkFormat.LINK_CONTENT_TYPE)) {
             //for parameters with multiple values ('relation-types')
             String[] paramVals = lf.getParamRelationTypes(key);
             return hasMatch(val, paramVals);
@@ -159,7 +110,6 @@ public class LinkFormatBuilder {
                 }
             }
         }
-
         return false;
     }
 }

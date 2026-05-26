@@ -27,9 +27,13 @@ import java.util.Objects;
 public class SignallingHeaderOptions extends HeaderOptions {
 
     private static final byte SIGN_OPTION_2 = 2;
+
     private static final byte SIGN_OPTION_4 = 4;
+
     private final Code code;
+
     private Opaque signallingOption2;
+
     private Opaque signallingOption4;
 
     public SignallingHeaderOptions(Code code) {
@@ -39,98 +43,39 @@ public class SignallingHeaderOptions extends HeaderOptions {
 
     @Override
     public boolean parseOption(int type, Opaque data) {
-        switch (type) {
-            case SIGN_OPTION_2:
-                signallingOption2 = data;
-                break;
-            case SIGN_OPTION_4:
-                signallingOption4 = data;
-                break;
-            default:
-                return super.parseOption(type, data);
-
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     List<RawOption> getRawOptions() {
-        List<RawOption> l = super.getRawOptions();
-        if (signallingOption2 != null) {
-            l.add(new RawOption(SIGN_OPTION_2, signallingOption2));
-        }
-        if (signallingOption4 != null) {
-            l.add(new RawOption(SIGN_OPTION_4, signallingOption4));
-        }
-
-        return l;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void buildToString(StringBuilder sb) {
-        super.buildToString(sb);
-
-        if (signallingOption2 != null || signallingOption4 != null) {
-            SignalingOptions signOpt = new SignalingOptions();
-            if (signallingOption2 != null) {
-                signOpt.parse(2, signallingOption2, code);
-            }
-            if (signallingOption4 != null) {
-                signOpt.parse(4, signallingOption4, code);
-            }
-            sb.append(signOpt.toString());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SignalingOptions toSignallingOptions(Code code) {
-        if (signallingOption2 == null && signallingOption4 == null) {
-            return null;
-        } else {
-            SignalingOptions signalingOptions = new SignalingOptions();
-            if (signallingOption2 != null) {
-                signalingOptions.parse(SIGN_OPTION_2, signallingOption2, code);
-            }
-            if (signallingOption4 != null) {
-                signalingOptions.parse(SIGN_OPTION_4, signallingOption4, code);
-            }
-            return signalingOptions;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putSignallingOptions(SignalingOptions signalingOptions) {
-        this.signallingOption2 = signalingOptions.serializeOption2();
-        this.signallingOption4 = signalingOptions.serializeOption4();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HeaderOptions duplicate() {
-        SignallingHeaderOptions opts = new SignallingHeaderOptions(code);
-        super.duplicate(opts);
-
-        opts.signallingOption2 = signallingOption2;
-        opts.signallingOption4 = signallingOption4;
-
-        return opts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-
-        SignallingHeaderOptions that = (SignallingHeaderOptions) o;
-        return code == that.code && Objects.equals(signallingOption2, that.signallingOption2) && Objects.equals(signallingOption4, that.signallingOption4);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), code, signallingOption2, signallingOption4);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

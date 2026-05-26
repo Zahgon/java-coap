@@ -17,3 +17,8 @@ coap-cli/*.jks
 .gradle/
 out/
 *.session
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

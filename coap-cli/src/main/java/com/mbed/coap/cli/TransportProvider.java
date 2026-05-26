@@ -28,11 +28,10 @@ import java.security.KeyStore;
 public interface TransportProvider {
 
     default CoapTcpTransport createTCP(InetSocketAddress destAdr, KeyStore ks) throws GeneralSecurityException, IOException {
-        throw new IllegalArgumentException("Not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default CoapTransport createUDP(InetSocketAddress destAdr, KeyStore ks, Pair<String, Opaque> psk) throws GeneralSecurityException, IOException {
-        throw new IllegalArgumentException("Not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

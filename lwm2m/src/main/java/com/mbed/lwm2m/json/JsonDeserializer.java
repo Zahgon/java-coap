@@ -40,14 +40,11 @@ public class JsonDeserializer {
      * @return
      */
     public static JsonDeserializer create() {
-        return new JsonDeserializer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JsonDeserializer() {
-        gson = new GsonBuilder()
-                .registerTypeAdapter(Number.class, new NumberTypeAdapter())
-                .disableHtmlEscaping()
-                .create();
+        gson = new GsonBuilder().registerTypeAdapter(Number.class, new NumberTypeAdapter()).disableHtmlEscaping().create();
     }
 
     /**
@@ -57,7 +54,7 @@ public class JsonDeserializer {
      * @return A <code>JsonResourceArray</code> instance.
      */
     public JsonResourceArray asJsonResourceArray(String json) {
-        return gson.fromJson(json, JsonResourceArray.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,18 +64,7 @@ public class JsonDeserializer {
      * @return A list of resources.
      */
     public List<LWM2MResource> deserialize(String json) {
-        JsonResourceArray array = asJsonResourceArray(json);
-        List<LWM2MResource> resources = new ArrayList<>();
-        Map<String, LWM2MResource> multipleResources = new HashMap<>();
-
-        for (JsonResource jsonResource : array.getResources()) {
-            LWM2MResource lwm2mResource = toLWM2MResource(jsonResource, multipleResources);
-            if (lwm2mResource != null) {
-                resources.add(lwm2mResource);
-            }
-        }
-
-        return resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static LWM2MResource toLWM2MResource(JsonResource jsonResource, Map<String, LWM2MResource> multipleResources) {
@@ -90,56 +76,45 @@ public class JsonDeserializer {
             LWM2MResourceInstance instance = parseResourceInstance(name[1], jsonResource);
             resource = resolveResource(name[0], instance, multipleResources);
         }
-
         return resource;
     }
 
     private static LWM2MResource parseResource(String id, JsonResource jsonResource) {
         LWM2MResource resource;
-
-        switch (jsonResource.getType()) {
+        switch(jsonResource.getType()) {
             case STRING:
                 resource = new LWM2MResource(LWM2MID.from(id), jsonResource.getStringValue());
                 break;
-
             case INTEGER:
             case FLOAT:
                 resource = new LWM2MResource(LWM2MID.from(id), String.valueOf(jsonResource.getNumericalValue()));
                 break;
-
             case BOOLEAN:
                 resource = new LWM2MResource(LWM2MID.from(id), jsonResource.getBooleanValue() ? 1 : 0);
                 break;
-
             default:
                 throw new IllegalArgumentException("Invalid json resource");
         }
-
         resource.setType(jsonResource.getType());
         return resource;
     }
 
     private static LWM2MResourceInstance parseResourceInstance(String id, JsonResource jsonResource) {
         LWM2MResourceInstance instance;
-
-        switch (jsonResource.getType()) {
+        switch(jsonResource.getType()) {
             case STRING:
                 instance = new LWM2MResourceInstance(LWM2MID.from(id), jsonResource.getStringValue());
                 break;
-
             case INTEGER:
             case FLOAT:
                 instance = new LWM2MResourceInstance(LWM2MID.from(id), String.valueOf(jsonResource.getNumericalValue()));
                 break;
-
             case BOOLEAN:
                 instance = new LWM2MResourceInstance(LWM2MID.from(id), jsonResource.getBooleanValue() ? 1 : 0);
                 break;
-
             default:
                 throw new IllegalArgumentException("Invalid json resource");
         }
-
         instance.setType(jsonResource.getType());
         return instance;
     }
@@ -154,8 +129,6 @@ public class JsonDeserializer {
             multipleResource.addNestedInstance(instance);
             resource = null;
         }
-
         return resource;
     }
-
 }

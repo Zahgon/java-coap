@@ -27,15 +27,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 class RescueFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(RescueFilter.class);
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        try {
-            return service.apply(request).exceptionally(this::rescue);
-        } catch (Exception ex) {
-            return CompletableFuture.completedFuture(rescue(ex));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapResponse rescue(Throwable ex) {
@@ -45,9 +42,7 @@ class RescueFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
         if (ex instanceof CoapCodeException) {
             return ((CoapCodeException) ex).toResponse().build();
         }
-
         LOGGER.error("Unexpected exception: {}", ex.getMessage(), ex);
         return CoapResponse.of(Code.C500_INTERNAL_SERVER_ERROR);
     }
-
 }

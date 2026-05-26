@@ -30,7 +30,9 @@ import java.util.function.Supplier;
 public class RetransmissionFilter<REQ, RES> implements Filter.SimpleFilter<REQ, RES> {
 
     private final Timer timer;
+
     private final RetransmissionBackOff backoff;
+
     private final Predicate<REQ> doRetransmit;
 
     public RetransmissionFilter(Timer timer, RetransmissionBackOff backoff, Predicate<REQ> doRetransmit) {
@@ -41,16 +43,7 @@ public class RetransmissionFilter<REQ, RES> implements Filter.SimpleFilter<REQ, 
 
     @Override
     public CompletableFuture<RES> apply(REQ request, Service<REQ, RES> service) {
-        CompletableFuture<RES> promise = service.apply(request);
-
-        if (!doRetransmit.test(request)) {
-            return promise;
-        }
-
-        Runnable cancel = timer.schedule(backoff.next(1), () -> next(promise, 2, () -> service.apply(request)));
-        promise.whenComplete((__, ex) -> cancel.run());
-
-        return promise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void next(CompletableFuture<RES> promise, int attempt, Supplier<CompletableFuture<RES>> retryFunc) {
@@ -58,7 +51,6 @@ public class RetransmissionFilter<REQ, RES> implements Filter.SimpleFilter<REQ, 
         if (!delay.isZero()) {
             become(promise, retryFunc.get());
             Runnable cancel = timer.schedule(delay, () -> next(promise, attempt + 1, retryFunc));
-
             promise.whenComplete((__, err) -> cancel.run());
         } else {
             promise.completeExceptionally(new CoapTimeoutException());

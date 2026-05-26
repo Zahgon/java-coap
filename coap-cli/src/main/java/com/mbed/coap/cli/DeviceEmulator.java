@@ -48,57 +48,23 @@ public class DeviceEmulator implements Callable<Integer> {
     private TransportOptions transportOptions;
 
     protected CoapServer emulatorServer;
+
     private final ObserversManager obsManager = new ObserversManager();
+
     protected final ScheduledExecutorService scheduledExecutor = Executors.newSingleThreadScheduledExecutor();
+
     RegistrationManager registrationManager;
 
     @Override
     public Integer call() throws Exception {
-        emulatorServer = transportOptions.create(uri,
-                udpBuilder -> udpBuilder.route(createRouting()).build(),
-                tcpBuilder -> tcpBuilder.route(createRouting()).build()
-        );
-        obsManager.init(emulatorServer);
-        emulatorServer.start();
-
-        //registration
-        String links = "</3/0/1>,</3/0/2>,</3/0/3>,</delayed-10s>";
-        this.registrationManager = new RegistrationManager(emulatorServer, uri, links, scheduledExecutor);
-        LOGGER.info("Resources: {}", links);
-        registrationManager.register().join();
-
-        if (registrationManager.isRegistered()) {
-            Runtime.getRuntime().addShutdownHook(new Thread(this::stop));
-            return -1;
-        } else {
-            return 1;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Service<CoapRequest, CoapResponse> createRouting() {
-        Service<CoapRequest, CoapResponse> timeResource = __ -> CoapResponse.ok(Instant.now().toString()).toFuture();
-
-        scheduledExecutor.scheduleAtFixedRate(() ->
-                        obsManager.sendObservation("/time", timeResource),
-                30, 30, TimeUnit.SECONDS
-        );
-
-        return RouterService.builder()
-                .get("/3/0/1", __ -> CoapResponse.ok("Acme").toFuture())
-                .get("/3/0/2", __ -> CoapResponse.ok("Emulator").toFuture())
-                .get("/3/0/3", __ -> CoapResponse.ok("0.0.1").toFuture())
-                .get("/delayed-10s", __ -> {
-                    CompletableFuture<CoapResponse> promise = new CompletableFuture<>();
-                    scheduledExecutor.schedule(() -> promise.complete(CoapResponse.ok("OK").build()), 10, TimeUnit.SECONDS);
-                    return promise;
-                })
-                .get("/time", obsManager.then(timeResource))
-                .build();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void stop() {
-        registrationManager.removeRegistration();
-        emulatorServer.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -41,57 +41,43 @@ import org.slf4j.LoggerFactory;
 import picocli.CommandLine.Option;
 
 class TransportOptions {
+
     private Pair<String, Opaque> psk;
 
-    @Option(names = {"-s", "--ssl-provider"}, paramLabel = "<ssl-provider>", description = "jdk (default),\nmbedtls (default for DTLS),\nopenssl (requires installed openssl that supports dtls),\nstdio (standard IO)")
+    @Option(names = { "-s", "--ssl-provider" }, paramLabel = "<ssl-provider>", description = "jdk (default),\nmbedtls (default for DTLS),\nopenssl (requires installed openssl that supports dtls),\nstdio (standard IO)")
     private TransportProviderTypes transportProviderType;
 
-    @Option(names = {"-k", "--key-store"}, description = "KeyStore file (with empty passphrase)")
+    @Option(names = { "-k", "--key-store" }, description = "KeyStore file (with empty passphrase)")
     private String keystoreFile;
 
-    @Option(names = {"--cipher"}, paramLabel = "<name>", description = "Cipher suite")
+    @Option(names = { "--cipher" }, paramLabel = "<name>", description = "Cipher suite")
     private String cipherSuite;
 
-    @Option(names = {"-f", "--force-new-handshake"}, description = "Force new handshake, only applicable when using DTLS with CID")
+    @Option(names = { "-f", "--force-new-handshake" }, description = "Force new handshake, only applicable when using DTLS with CID")
     private boolean forceNewHandshake;
 
-    @Option(names = {"--port"}, paramLabel = "<port number>", defaultValue = "0", description = "UDP source port number, default: 0")
+    @Option(names = { "--port" }, paramLabel = "<port number>", defaultValue = "0", description = "UDP source port number, default: 0")
     private int sourcePort;
 
-    @Option(names = {"-q", "--quiet"}, paramLabel = "<name>", description = "Force new handshake, only applicable when using DTLS with CID")
+    @Option(names = { "-q", "--quiet" }, paramLabel = "<name>", description = "Force new handshake, only applicable when using DTLS with CID")
     void setQuite(boolean quiet) {
-        if (quiet) {
-            LoggerContext loggerContext = (LoggerContext) LoggerFactory.getILoggerFactory();
-            ch.qos.logback.classic.Logger logger = loggerContext.getLogger("root");
-            logger.setLevel(Level.WARN);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Option(names = {"--psk"}, paramLabel = "<id:hex-secret>", description = "Pre shared key pair")
+    @Option(names = { "--psk" }, paramLabel = "<id:hex-secret>", description = "Pre shared key pair")
     void setPsk(String pskPair) {
-        psk = Pair.split(pskPair, ':').mapValue(Opaque::decodeHex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final CoapServer create(URI uri, Function<CoapServerBuilder, CoapServer> configureUdp, Function<CoapServerBuilderForTcp, CoapServer> configureTcp) {
-        try {
-            CoapTransport transport = createTransport(uri);
-
-            if (transport instanceof CoapTcpTransport) {
-                return configureTcp.apply(TcpCoapServer.builder().transport((CoapTcpTransport) transport));
-            } else {
-                return configureUdp.apply(CoapServer.builder().transport(transport));
-            }
-        } catch (GeneralSecurityException | IOException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TransportProvider createTransportProvider(TransportProviderTypes defaultTpt) {
         if (transportProviderType == null) {
             transportProviderType = defaultTpt;
         }
-
-        switch (transportProviderType) {
+        switch(transportProviderType) {
             case jdk:
                 return new JdkProvider();
             case openssl:
@@ -107,49 +93,39 @@ class TransportOptions {
     private CoapTransport createTransport(URI uri) throws GeneralSecurityException, IOException {
         InetSocketAddress destAdr = addressFromUri(uri);
         KeyStore ks = loadKeystore(keystoreFile);
-
-        switch (uri.getScheme()) {
+        switch(uri.getScheme()) {
             case "coap":
                 return new PlainTextProvider(sourcePort).createUDP(destAdr, ks, psk);
-
             case "coap+tcp":
                 return new PlainTextProvider(sourcePort).createTCP(destAdr, ks);
-
             case "coaps":
-                return createTransportProvider(TransportProviderTypes.mbedtls)
-                        .createUDP(destAdr, ks, psk);
-
+                return createTransportProvider(TransportProviderTypes.mbedtls).createUDP(destAdr, ks, psk);
             case "coaps+tcp":
-                return createTransportProvider(TransportProviderTypes.jdk)
-                        .createTCP(destAdr, ks);
-
+                return createTransportProvider(TransportProviderTypes.jdk).createTCP(destAdr, ks);
             default:
                 throw new IllegalArgumentException("Scheme not supported: " + uri.getScheme());
         }
     }
 
     public static InetSocketAddress addressFromUri(URI uri) {
-        int port = (uri.getPort() == -1) ? defaultPort(uri.getScheme()) : uri.getPort();
-
-        return new InetSocketAddress(uri.getHost(), port);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int defaultPort(String scheme) {
-        switch (scheme) {
+        switch(scheme) {
             case "coap":
             case "coap+tcp":
                 return 5683;
-
             case "coaps":
             case "coaps+tcp":
                 return 5684;
-
             default:
                 throw new IllegalArgumentException("Scheme not supported: " + scheme);
         }
     }
 
     enum TransportProviderTypes {
+
         jdk, openssl, stdio, mbedtls
     }
 }

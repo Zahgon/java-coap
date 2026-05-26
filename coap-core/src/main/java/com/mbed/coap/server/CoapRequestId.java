@@ -22,7 +22,9 @@ import java.util.Objects;
 public class CoapRequestId {
 
     private final int mid;
+
     private final InetSocketAddress sourceAddress;
+
     private final transient long createdTimestampMillis;
 
     public CoapRequestId(int mid, InetSocketAddress sourceAddress) {
@@ -32,38 +34,24 @@ public class CoapRequestId {
     }
 
     public long getCreatedTimestampMillis() {
-        return createdTimestampMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMid() {
-        return mid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InetSocketAddress getSourceAddress() {
-        return sourceAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-
-        CoapRequestId objRequestId = (CoapRequestId) obj;
-
-        if (mid != objRequestId.mid) {
-            return false;
-        }
-        return Objects.equals(sourceAddress, objRequestId.sourceAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = mid;
-        result = 31 * result + (sourceAddress != null ? sourceAddress.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

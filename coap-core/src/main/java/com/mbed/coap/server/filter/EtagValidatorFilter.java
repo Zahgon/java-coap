@@ -28,15 +28,7 @@ public class EtagValidatorFilter implements Filter.SimpleFilter<CoapRequest, Coa
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        return service
-                .apply(request)
-                .thenApply(resp -> {
-                    if (request.getMethod() == Method.GET) {
-                        return validateEtag(request, resp);
-                    } else {
-                        return resp;
-                    }
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapResponse validateEtag(CoapRequest request, CoapResponse resp) {

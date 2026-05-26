@@ -25,52 +25,50 @@ public final class LWM2MResource extends LWM2MResourceInstance {
 
     private List<LWM2MResourceInstance> instances;
 
-    private LWM2MResource (LWM2MID id) {
-        super (id);
+    private LWM2MResource(LWM2MID id) {
+        super(id);
     }
 
-    public LWM2MResource (LWM2MID id, byte[] value) {
-        super (id, value);
+    public LWM2MResource(LWM2MID id, byte[] value) {
+        super(id, value);
         this.validate();
     }
 
-    public LWM2MResource (LWM2MID id, String value) {
-        super (id, value);
+    public LWM2MResource(LWM2MID id, String value) {
+        super(id, value);
         this.validate();
     }
 
-    public LWM2MResource (LWM2MID id, int value) {
-        super (id, value);
+    public LWM2MResource(LWM2MID id, int value) {
+        super(id, value);
         this.validate();
     }
 
-    public LWM2MResource (LWM2MID id, List<LWM2MResourceInstance> instances) {
-        this (id);
+    public LWM2MResource(LWM2MID id, List<LWM2MResourceInstance> instances) {
+        this(id);
         this.instances = new ArrayList<>(instances);
         this.validate();
     }
 
-    public LWM2MResource (LWM2MID id, LWM2MResourceInstance... instances) {
-        this (id, Arrays.asList(instances));
+    public LWM2MResource(LWM2MID id, LWM2MResourceInstance... instances) {
+        this(id, Arrays.asList(instances));
     }
 
     public boolean hasNestedInstances() {
-        return instances != null && !instances.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<LWM2MResourceInstance> getNestedInstances() {
-        return instances;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public boolean addNestedInstance (LWM2MResourceInstance instance) {
-        return instances.add(instance);
+    public boolean addNestedInstance(LWM2MResourceInstance instance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Resource [id:" + getId() + ", value: " + (hasNestedInstances()
-                ? instances.toString()
-                : HexArray.toHex(getValue())) + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validate() throws IllegalArgumentException {

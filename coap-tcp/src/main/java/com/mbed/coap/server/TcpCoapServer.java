@@ -18,7 +18,6 @@ package com.mbed.coap.server;
 public class TcpCoapServer {
 
     public static CoapServerBuilderForTcp builder() {
-        return new CoapServerBuilderForTcp();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

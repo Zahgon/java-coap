@@ -31,45 +31,18 @@ public class PiggybackedExchangeFilter implements Filter<CoapPacket, CoapPacket,
 
     @Override
     public CompletableFuture<CoapPacket> apply(CoapPacket packet, Service<CoapPacket, Boolean> service) {
-        if (packet.getMessageType() == MessageType.NonConfirmable) {
-            return service.apply(packet).thenCompose(__ -> new CompletableFuture<>());
-        }
-        require(packet.getMessageType() == MessageType.Confirmable);
-
-        PiggybackedCorrelation transactionId = new PiggybackedCorrelation(packet);
-        CompletableFuture<CoapPacket> newPromise = new CompletableFuture<>();
-        CompletableFuture<CoapPacket> prevPromise = promises.putIfAbsent(transactionId, newPromise);
-        final CompletableFuture<CoapPacket> promise = prevPromise != null ? prevPromise : newPromise;
-
-        CompletableFuture<CoapPacket> returningPromise = service.apply(packet)
-                .thenCompose(__ -> promise);
-        returningPromise.whenComplete((__, err) -> promises.remove(transactionId));
-
-        return returningPromise;
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean handleResponse(CoapPacket packet) {
-        switch (packet.getMessageType()) {
-            case Acknowledgement:
-            case Reset:
-                CompletableFuture<CoapPacket> promise = promises.remove(new PiggybackedCorrelation(packet));
-                if (promise == null) {
-                    return false;
-                }
-                return promise.complete(packet);
-
-            default:
-                return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void stop() {
-        promises.forEach((__, promise) -> promise.completeExceptionally(new IOException("Stopped")));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int transactions() {
-        return promises.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -26,7 +26,9 @@ import org.slf4j.event.Level;
 import org.slf4j.spi.LoggingEventBuilder;
 
 public class RequestLoggerFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private final LoggingEventBuilder loggingEventBuilder;
+
     private final Formatter msgFormatter;
 
     RequestLoggerFilter(LoggingEventBuilder loggingEventBuilder, Formatter msgFormatter) {
@@ -36,43 +38,39 @@ public class RequestLoggerFilter implements Filter.SimpleFilter<CoapRequest, Coa
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest req, Service<CoapRequest, CoapResponse> service) {
-        long startTime = System.currentTimeMillis();
-        return service.apply(req).thenApply((resp) -> {
-            long endTime = System.currentTimeMillis();
-            loggingEventBuilder.log(() -> msgFormatter.apply(req, resp, endTime - startTime));
-            return resp;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @FunctionalInterface
     public interface Formatter {
+
         String apply(CoapRequest req, CoapResponse resp, long duration);
     }
 
     public static class Builder {
+
         public final static Formatter DEFAULT_FORMATTER = (req, resp, duration) -> String.format("[%s] %s -> %s (%dms)", req.getPeerAddress(), req, resp, duration);
 
         private Logger logger = LoggerFactory.getLogger(RequestLoggerFilter.class);
+
         private Level logLevel = Level.INFO;
+
         private Formatter msgFormatter = DEFAULT_FORMATTER;
 
         public Builder logger(Logger logger) {
-            this.logger = logger;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder logLevel(Level logLevel) {
-            this.logLevel = logLevel;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder msgFormatter(Formatter msgFormatter) {
-            this.msgFormatter = msgFormatter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RequestLoggerFilter build() {
-            return new RequestLoggerFilter(logger.atLevel(logLevel), msgFormatter);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

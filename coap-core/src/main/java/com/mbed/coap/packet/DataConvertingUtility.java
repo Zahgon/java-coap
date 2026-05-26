@@ -40,81 +40,22 @@ public final class DataConvertingUtility {
      * @param ch splitting character
      */
     static String[] split(String val, char ch) {
-        int offset = 0;
-        ArrayList<String> list = new ArrayList<>();
-        int nextPos = val.indexOf(ch, offset);
-
-        while (nextPos != -1) {
-            list.add(val.substring(offset, nextPos));
-            offset = nextPos + 1;
-            nextPos = val.indexOf(ch, offset);
-        }
-        if (offset == 0) {
-            return new String[]{val};
-        }
-
-        list.add(val.substring(offset));
-        return list.toArray(new String[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, String> parseUriQuery(String uriQuery) {
-        if (uriQuery == null || uriQuery.length() == 0) {
-            return null;
-        }
-        Map<String, String> result = new LinkedHashMap<>();
-        String[] params = uriQuery.substring(uriQuery.indexOf('?') + 1).split("&");
-
-        for (String prm : params) {
-            String[] p = prm.split("=", 2);
-            if (p.length == 2) {
-                result.put(p[0], p[1]);
-            } else {
-                result.put(p[0], "");
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, List<String>> parseUriQueryMult(String uriQuery) throws ParseException {
-        if (uriQuery == null || uriQuery.length() == 0) {
-            return null;
-        }
-        Map<String, List<String>> result = new HashMap<>();
-        String[] params = uriQuery.substring(uriQuery.indexOf('?') + 1).split("&");
-
-        for (String prm : params) {
-            String[] p = prm.split("=", 2);
-            if (p.length != 2) {
-                throw new ParseException("", 0);
-            }
-            List<String> values = result.getOrDefault(p[0], new ArrayList<>(1));
-            values.add(p[1]);
-            result.put(p[0], values);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Opaque[] extendOption(Opaque[] orig, Opaque extend) {
-        if (orig == null || orig.length == 0) {
-            return new Opaque[]{extend};
-        } else {
-            Opaque[] arr = new Opaque[orig.length + 1];
-            System.arraycopy(orig, 0, arr, 0, orig.length);
-            arr[orig.length] = extend;
-            return arr;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String extendOption(String orig, Opaque extend, String delimiter, boolean startWithDelimiter) {
-        String extOption = orig;
-        if (extOption == null) {
-            extOption = "";
-        }
-        if (extOption.length() == 0 && !startWithDelimiter) {
-            return extOption + extend.toUtf8String();
-        } else {
-            return extOption + delimiter + extend.toUtf8String();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

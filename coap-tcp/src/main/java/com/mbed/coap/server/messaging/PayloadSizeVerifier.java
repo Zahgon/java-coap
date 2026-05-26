@@ -23,6 +23,7 @@ import com.mbed.coap.utils.Service;
 import java.util.concurrent.CompletableFuture;
 
 public class PayloadSizeVerifier<T> implements Filter.SimpleFilter<CoapPacket, T> {
+
     private final CapabilitiesResolver capabilitiesResolver;
 
     public PayloadSizeVerifier(CapabilitiesResolver capabilitiesResolver) {
@@ -31,17 +32,12 @@ public class PayloadSizeVerifier<T> implements Filter.SimpleFilter<CoapPacket, T
 
     @Override
     public CompletableFuture<T> apply(CoapPacket packet, Service<CoapPacket, T> service) {
-        if (verifyPayloadSize(packet)) {
-            return failedFuture(new CoapException("Request payload size is too big and no block transfer support is enabled for " + packet.getRemoteAddress() + ": " + packet.getPayload().size()));
-        }
-        return service.apply(packet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean verifyPayloadSize(CoapPacket packet) {
         int payloadLen = packet.getPayload().size();
         int maxMessageSize = capabilitiesResolver.getOrDefault(packet.getRemoteAddress()).getMaxMessageSizeInt();
-
         return payloadLen > maxMessageSize;
     }
-
 }

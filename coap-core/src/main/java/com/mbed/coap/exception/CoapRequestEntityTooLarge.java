@@ -23,6 +23,7 @@ import com.mbed.coap.packet.Code;
 public class CoapRequestEntityTooLarge extends CoapCodeException {
 
     private final int maxSize;
+
     private final BlockOption blockOptionHint;
 
     public CoapRequestEntityTooLarge(int maxSize, String message) {
@@ -39,14 +40,6 @@ public class CoapRequestEntityTooLarge extends CoapCodeException {
 
     @Override
     public CoapResponse.Builder toResponse() {
-        return super.toResponse()
-                .options(o -> {
-                    if (maxSize > 0) {
-                        o.size1(maxSize);
-                    }
-                    if (blockOptionHint != null) {
-                        o.block1Req(blockOptionHint);
-                    }
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

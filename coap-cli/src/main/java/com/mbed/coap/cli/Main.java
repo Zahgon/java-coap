@@ -19,19 +19,14 @@ import com.mbed.coap.packet.BlockSize;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-@Command(name = "coap", subcommands = {SendCommand.class, DeviceEmulator.class})
+@Command(name = "coap", subcommands = { SendCommand.class, DeviceEmulator.class })
 public class Main {
 
     public static void main(String[] args) {
-        int exitCode = createCommandLine().execute(args);
-        if (exitCode >= 0) {
-            System.exit(exitCode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CommandLine createCommandLine() {
-        return new CommandLine(new Main())
-                .registerConverter(BlockSize.class, s -> BlockSize.valueOf("S_" + s));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

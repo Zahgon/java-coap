@@ -25,12 +25,6 @@ class NotificationValidator implements Filter.SimpleFilter<SeparateResponse, Boo
 
     @Override
     public CompletableFuture<Boolean> apply(SeparateResponse obs, Service<SeparateResponse, Boolean> service) {
-        if (obs.options().getObserve() == null) {
-            throw new IllegalArgumentException("Notification packet should have observation header set");
-        }
-        if (obs.getToken().isEmpty()) {
-            throw new IllegalArgumentException("Notification packet should have non-empty token");
-        }
-        return service.apply(obs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,35 +21,35 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
- class StringResourceValidator {
+class StringResourceValidator {
 
-     private static class StringValidator implements ResourceValidator {
+    private static class StringValidator implements ResourceValidator {
 
         @Override
         public boolean isValid(byte[] value) {
-            return value != null && isValid(new String(value, Charset.defaultCharset() ) );
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isValid(int value) {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isValid(String value) {
-            return value != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+    }
 
-     }
-     
-     private static class StringLengthValidator extends StringValidator {
+    private static class StringLengthValidator extends StringValidator {
 
         private final int lengthMin;
+
         private final int lengthMax;
-         
-        public StringLengthValidator (String range) {
+
+        public StringLengthValidator(String range) {
             String[] length = range.split(",");
-            if ("".equals(range) ) {
+            if ("".equals(range)) {
                 lengthMin = 0;
                 lengthMax = Integer.MAX_VALUE;
             } else if (length.length == 1) {
@@ -61,37 +61,29 @@ import java.util.Set;
                 lengthMin = 0;
                 lengthMax = 0;
             }
-        } 
+        }
 
         @Override
         public boolean isValid(String value) {
-            return super.isValid(value) && value.length()>=lengthMin && value.length()<=lengthMax;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
-     }
-     
-     private static class StringOptionsValidator extends StringValidator {
-         
-         private final Set<String> options = new HashSet<>();
-         
-         public StringOptionsValidator (String range) {
-             options.addAll(Arrays.asList(range.split(",")) );
-         }
+    }
 
-         @Override
-         public boolean isValid(String value) {
-             return super.isValid(value) && options.contains(value);
-         }
-     }
-     
-     static ResourceValidator createResourceValidator (String range) {
-         if (!range.isEmpty() && range.charAt(0) == '{' && range.endsWith("}")) {
-             return new StringLengthValidator(range.substring(1, range.length()-1));
-         } else if (!range.isEmpty() && range.charAt(0) == '[' && range.endsWith("]")) {
-             return new StringOptionsValidator(range.substring(1, range.length()-1));
-         }
-         
-         return new StringValidator();
-     }
-     
+    private static class StringOptionsValidator extends StringValidator {
+
+        private final Set<String> options = new HashSet<>();
+
+        public StringOptionsValidator(String range) {
+            options.addAll(Arrays.asList(range.split(",")));
+        }
+
+        @Override
+        public boolean isValid(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static ResourceValidator createResourceValidator(String range) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

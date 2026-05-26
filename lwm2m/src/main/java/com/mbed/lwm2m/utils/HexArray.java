@@ -21,6 +21,7 @@ package com.mbed.lwm2m.utils;
 public final class HexArray {
 
     private final static String HEX_DIGIT_STRING = "0123456789abcdef";
+
     private final static char[] HEX_DIGITS = HEX_DIGIT_STRING.toCharArray();
 
     /**
@@ -30,7 +31,7 @@ public final class HexArray {
      * @return hex string
      */
     public static String toHex(final byte[] data) {
-        return data != null ? toHex(data, data.length) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,13 +42,7 @@ public final class HexArray {
      * @return hex string
      */
     public static String toHex(final byte[] data, final int len) {
-        final char[] retVal = new char[len * 2];
-        int k = 0;
-        for (int i = 0; i < len; i++) {
-            retVal[k++] = HEX_DIGITS[(data[i] & 0xf0) >>> 4];
-            retVal[k++] = HEX_DIGITS[data[i] & 0x0f];
-        }
-        return new String(retVal);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,12 +52,6 @@ public final class HexArray {
      * @return byte array
      */
     public static byte[] fromHex(String hex) {
-        byte[] b = new byte[hex.length() / 2];
-        for (int i = 0; i < hex.length(); i += 2) {
-            b[i / 2] = (byte) (HEX_DIGIT_STRING.indexOf(hex.charAt(i)) * 16 + HEX_DIGIT_STRING.indexOf(hex.charAt(i + 1)));
-        }
-
-        return b;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

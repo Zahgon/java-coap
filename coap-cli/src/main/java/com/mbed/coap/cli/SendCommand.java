@@ -37,12 +37,13 @@ import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 import picocli.CommandLine.Spec;
 
-
 @Command(name = "send", mixinStandardHelpOptions = true, description = "Send CoAP requests", usageHelpAutoWidth = true)
 public class SendCommand implements Callable<Integer> {
 
     CoapRequest request;
-    @Spec private CommandLine.Model.CommandSpec spec;
+
+    @Spec
+    private CommandLine.Model.CommandSpec spec;
 
     @Parameters(index = "0", description = "Method: GET | POST | PUT | DELETE")
     private Method method;
@@ -53,19 +54,19 @@ public class SendCommand implements Callable<Integer> {
     @Parameters(index = "2", defaultValue = "", description = "Payload")
     private String payload;
 
-    @Option(names = {"-b"}, description = "Block size, one of: 16, 32, 64, 128, 256, 512, 1024")
+    @Option(names = { "-b" }, description = "Block size, one of: 16, 32, 64, 128, 256, 512, 1024")
     private BlockSize blockSize;
 
-    @Option(names = {"--proxy-uri"}, paramLabel = "<uri>", description = "Proxy-Uri")
+    @Option(names = { "--proxy-uri" }, paramLabel = "<uri>", description = "Proxy-Uri")
     private String proxyUri;
 
-    @Option(names = {"--content-format", "-c"}, paramLabel = "<content-format>", description = "Content format, for example: 50 (json), 40 (link-format), 0 (text-plain)")
+    @Option(names = { "--content-format", "-c" }, paramLabel = "<content-format>", description = "Content format, for example: 50 (json), 40 (link-format), 0 (text-plain)")
     private Short contentFormat;
 
-    @Option(names = {"--accept", "-a"}, paramLabel = "<accept>", description = "Content format we want to receive, for example: 60 (cbor), 50 (json), 0 (text-plain)")
+    @Option(names = { "--accept", "-a" }, paramLabel = "<accept>", description = "Content format we want to receive, for example: 60 (cbor), 50 (json), 0 (text-plain)")
     private Short accept;
 
-    @Option(names = {"--hex-payload", "-x"}, description = "The payload is in HEX")
+    @Option(names = { "--hex-payload", "-x" }, description = "The payload is in HEX")
     private boolean hexPayload;
 
     @Mixin
@@ -73,37 +74,6 @@ public class SendCommand implements Callable<Integer> {
 
     @Override
     public Integer call() throws Exception {
-
-        CoapServer cliServer = transportOptions.create(uri,
-                udpBuilder -> udpBuilder.blockSize(blockSize).outboundFilter(TokenGeneratorFilter.RANDOM).build(),
-                tcpBuilder -> tcpBuilder.blockSize(blockSize).outboundFilter(TokenGeneratorFilter.RANDOM).build()
-        ).start();
-
-        try (CoapClient cli = CoapClient.create(addressFromUri(uri), cliServer)) {
-            Thread.sleep(200);
-
-            String uriPath = uri.getPath().isEmpty() ? CoapConstants.WELL_KNOWN_CORE : uri.getPath();
-            request = request(method, uriPath)
-                    .query(uri.getQuery() == null ? "" : uri.getQuery())
-                    .blockSize(blockSize)
-                    .payload(hexPayload ? Opaque.decodeHex(payload) : Opaque.of(payload))
-                    .contentFormat(contentFormat)
-                    .accept(accept)
-                    .options(o -> o
-                            .proxyUri(proxyUri)
-                    )
-                    .build();
-            CoapResponse resp = cli.sendSync(request);
-
-            if (resp.getPayload().nonEmpty()) {
-                spec.commandLine().getOut().println();
-                if (resp.options().getContentFormat() != null && (resp.options().getContentFormat() == MediaTypes.CT_APPLICATION_CBOR || resp.options().getContentFormat() == MediaTypes.CT_APPLICATION_OCTET__STREAM)) {
-                    spec.commandLine().getOut().println(resp.getPayload().toHex());
-                } else {
-                    spec.commandLine().getOut().println(resp.getPayloadString());
-                }
-            }
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

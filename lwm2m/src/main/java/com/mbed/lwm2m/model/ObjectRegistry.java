@@ -32,17 +32,15 @@ public class ObjectRegistry {
 
     @SerializedName("lwm2m-objects")
     private List<ObjectModel> objects;
+
     private Map<String, ObjectModel> objectMap;
 
     public static ObjectRegistry createObjectRegistry() {
-        InputStream input = ObjectRegistry.class.getResourceAsStream(LWM2M_OBJECTS_JSON);
-        Reader reader = new InputStreamReader(input);
-        return createObjectRegistry(reader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectRegistry createObjectRegistry(Reader reader) {
-        Gson gson = new Gson();
-        return gson.fromJson(reader, ObjectRegistry.class).buildObjectMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ObjectRegistry() {
@@ -56,17 +54,11 @@ public class ObjectRegistry {
     }
 
     public void addObjectModels(List<ObjectModel> models) {
-        for (ObjectModel object : models) {
-            if (objectMap.put(object.getObjectID(), object) == null) {
-                objects.add(object);
-            } else {
-                objects.set(indexOf(object), object);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ObjectModel> getObjectModels() {
-        return Collections.unmodifiableList(objects);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,37 +70,16 @@ public class ObjectRegistry {
      * @throws InvalidResourceURIException
      */
     public Type getOmaResourceType(String uriPath) throws InvalidResourceURIException {
-        try {
-            String[] path = uriPath.split("/");
-            if (path.length < 4) {
-                throw new InvalidResourceURIException(uriPath + " does not match /{object-id}/{object-instance-id}/{resource-id}");
-            }
-
-            ObjectModel object = getObjectModel(path[1]);
-            ResourceModel resource = object.getResourceModel(path[3]);
-
-            return resource.getType();
-        } catch (NotFoundException exception) {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectModel getObjectModel(String id) throws NotFoundException {
-        if (id.charAt(0) == '/') {
-            return getObjectModel(id.substring(1));
-        }
-        
-        ObjectModel result = objectMap.get(id);
-        if (result == null) {
-            throw new NotFoundException(id);
-        }
-
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Model [objects=" + objects + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int indexOf(ObjectModel object) {
@@ -125,8 +96,6 @@ public class ObjectRegistry {
             objectMap.put(object.getObjectID(), object);
             object.buildResourceMap();
         }
-
         return this;
     }
-
 }

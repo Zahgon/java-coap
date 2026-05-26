@@ -24,8 +24,11 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 
 class ObserveRequestFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private final AtomicLong nextToken = new AtomicLong(0);
+
     private final Consumer<CoapRequest> registerRelation;
+
     private final static Integer INIT_OBSERVE = 0;
 
     ObserveRequestFilter(Consumer<CoapRequest> registerRelation) {
@@ -34,25 +37,7 @@ class ObserveRequestFilter implements Filter.SimpleFilter<CoapRequest, CoapRespo
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest req, Service<CoapRequest, CoapResponse> service) {
-        if (!INIT_OBSERVE.equals(req.options().getObserve())) {
-            return service.apply(req);
-        }
-
-        CoapRequest obsReq;
-        if (req.getToken().isEmpty()) {
-            obsReq = req.modify().token(nextToken.incrementAndGet()).build();
-        } else {
-            obsReq = req;
-        }
-
-        return service.apply(obsReq)
-                .thenApply(resp -> {
-                            if (isSuccessfulObservationSubscription(resp)) {
-                                registerRelation.accept(obsReq);
-                            }
-                            return resp;
-                        }
-                );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isSuccessfulObservationSubscription(CoapResponse resp) {

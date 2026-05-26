@@ -20,14 +20,15 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class CoapOptionsBuilder {
+
     private final HeaderOptions options;
 
     public static CoapOptionsBuilder options() {
-        return new CoapOptionsBuilder(new HeaderOptions());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapOptionsBuilder from(HeaderOptions options) {
-        return new CoapOptionsBuilder(options.duplicate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapOptionsBuilder(HeaderOptions options) {
@@ -35,189 +36,142 @@ public class CoapOptionsBuilder {
     }
 
     public HeaderOptions build() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder observe(Integer observe) {
-        options.setObserve(observe);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder unsetObserve() {
-        options.setObserve(null);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder etag(Opaque etag) {
-        options.setEtag(etag);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder etag(Opaque... etag) {
-        options.setEtag(etag);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder contentFormat(Short contentFormat) {
-        options.setContentFormat(contentFormat);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder maxAge(int maxAge) {
-        options.setMaxAge((long) maxAge);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder block2Res(BlockOption block) {
-        options.setBlock2Res(block);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder block2Res(int blockNr, BlockSize blockSize, boolean more) {
-        return block2Res(new BlockOption(blockNr, blockSize, more));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder unsetBlock2Res() {
-        options.setBlock2Res(null);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder unsetBlock1Req() {
-        options.setBlock1Req(null);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder size2Res(int size) {
-        options.setSize2Res(size);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder unsetSize2Res() {
-        options.setSize2Res(null);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder unsetCorrelationTag() {
-        options.setCorrelationTag(null);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder unsetCustom(int optionNumber) {
-        options.put(optionNumber, null);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public CoapOptionsBuilder block1Req(BlockOption block) {
-        options.setBlock1Req(block);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder ifNull(Function<HeaderOptions, Object> predicate, Consumer<CoapOptionsBuilder> command) {
-        if (predicate.apply(options) == null) {
-            command.accept(this);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder block1Req(int blockNr, BlockSize blockSize, boolean more) {
-        return block1Req(new BlockOption(blockNr, blockSize, more));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder maxAge(Duration maxAge) {
-        options.setMaxAge(maxAge.getSeconds());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder locationPath(String locationPath) {
-        options.setLocationPath(locationPath);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder size1(int size) {
-        options.setSize1(size);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder uriPath(String uriPath) {
-        options.setUriPath(uriPath);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder accept(Short accept) {
-        if (accept != null) {
-            options.setAccept(accept);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder custom(int optionNumber, Opaque data) {
-        options.put(optionNumber, data);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder proxyUri(String proxyUri) {
-        options.setProxyUri(proxyUri);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder host(String uriHost) {
-        options.setUriHost(uriHost);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder query(String query) {
-        options.setUriQuery(query);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder query(String name, String val) {
-        if (name.isEmpty() || name.contains("=") || name.contains("&") || name.contains("?")
-                || val.isEmpty() || val.contains("=") || val.contains("&") || val.contains("?")) {
-            throw new IllegalArgumentException("Non valid characters provided in query");
-        }
-        final StringBuilder query = new StringBuilder();
-        if (options.getUriQuery() != null) {
-            query.append(options.getUriQuery());
-            query.append('&');
-        }
-        query.append(name).append('=').append(val);
-        return query(query.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder ifMatch(Opaque etag) {
-        options.setIfMatch(new Opaque[]{etag});
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder locationQuery(String query) {
-        options.setLocationQuery(query);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder ifNonMatch() {
-        options.setIfNonMatch(true);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder proxyScheme(String scheme) {
-        options.setProxyScheme(scheme);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder echo(Opaque echo) {
-        options.setEcho(echo);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder requestTag(Opaque requestTag) {
-        options.setRequestTag(requestTag);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapOptionsBuilder correlationTag(String correlationTag) {
-        options.setCorrelationTag(correlationTag);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

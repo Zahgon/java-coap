@@ -43,32 +43,7 @@ public interface NotificationsReceiver {
      */
     boolean onObservation(String resourceUriPath, SeparateResponse observation);
 
-    static CompletableFuture<Opaque> retrieveRemainingBlocks(String uriPath, SeparateResponse observation,
-            Service<CoapRequest, CoapResponse> outboundService) {
-
-        BlockOption requestBlock2Res = observation.asResponse().options().getBlock2Res();
-        if (requestBlock2Res == null || requestBlock2Res.getNr() != 0 || !requestBlock2Res.hasMore()) {
-            return completedFuture(observation.getPayload());
-        }
-
-        CoapRequest request = CoapRequest.get(uriPath)
-                .block2Res(1, observation.options().getBlock2Res().getBlockSize(), false)
-                .from(observation.getPeerAddress());
-
-        return outboundService
-                .apply(request)
-                .thenCompose(resp -> {
-                    // merge
-                    if (resp.getCode() != Code.C205_CONTENT) {
-                        return failedFuture(new CoapCodeException(resp.getCode(), "Unexpected response when retrieving full observation message"));
-                    }
-                    if (!Objects.equals(observation.options().getEtag(), resp.options().getEtag())) {
-                        return failedFuture(new CoapException("Could not retrieve full observation message, etag does not mach"));
-                    }
-
-                    Opaque newPayload = observation.getPayload().concat(resp.getPayload());
-                    return completedFuture(newPayload);
-                });
+    static CompletableFuture<Opaque> retrieveRemainingBlocks(String uriPath, SeparateResponse observation, Service<CoapRequest, CoapResponse> outboundService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

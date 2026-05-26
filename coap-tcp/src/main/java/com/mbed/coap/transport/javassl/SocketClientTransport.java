@@ -42,16 +42,25 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class SocketClientTransport extends BlockingCoapTransport implements CoapTcpTransport {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(SocketClientTransport.class);
 
     protected final InetSocketAddress destination;
+
     protected OutputStream outputStream;
+
     protected InputStream inputStream;
+
     protected Socket socket;
+
     protected CoapTcpListener listener;
+
     private final ExecutorService readingWorker;
+
     protected final SocketFactory socketFactory;
+
     private final boolean autoReconnect;
+
     private volatile boolean isRunning;
 
     public SocketClientTransport(InetSocketAddress destination, SocketFactory socketFactory, boolean autoReconnect) {
@@ -67,32 +76,22 @@ public class SocketClientTransport extends BlockingCoapTransport implements Coap
 
     @Override
     public void start() throws IOException {
-        isRunning = true;
-        connect();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setListener(CoapTcpListener listener) {
-        this.listener = listener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void connect() throws IOException {
-        socket = socketFactory.createSocket(destination.getAddress(), destination.getPort());
-
-        synchronized (this) {
-            outputStream = new BufferedOutputStream(socket.getOutputStream());
-        }
-        inputStream = new BufferedInputStream(socket.getInputStream(), 2048);
-
-        listener.onConnected((InetSocketAddress) socket.getRemoteSocketAddress());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<CoapPacket> receive() {
-        return supplyAsync(this::read, readingWorker)
-                .thenCompose(it -> (it == null) ? receive() : completedFuture(it));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private CoapPacket read() {
         try {
@@ -101,7 +100,6 @@ public class SocketClientTransport extends BlockingCoapTransport implements Coap
                 LOGGER.debug("reconnecting to " + destination);
                 connect();
             }
-
             if (!socket.isClosed()) {
                 try {
                     return CoapTcpPacketSerializer.deserialize((InetSocketAddress) socket.getRemoteSocketAddress(), inputStream);
@@ -125,7 +123,6 @@ public class SocketClientTransport extends BlockingCoapTransport implements Coap
         if (socket.isClosed()) {
             listener.onDisconnected(destination);
         }
-
         if (!autoReconnect && socket.isClosed()) {
             throw new CompletionException(new IOException("Socket closed"));
         } else {
@@ -134,36 +131,21 @@ public class SocketClientTransport extends BlockingCoapTransport implements Coap
     }
 
     protected void waitBeforeReconnection() throws InterruptedException {
-        Thread.sleep(100);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void sendPacket0(CoapPacket coapPacket) throws CoapException, IOException {
-        InetSocketAddress adr = coapPacket.getRemoteAddress();
-        if (!adr.equals(this.destination)) {
-            throw new IllegalStateException("No connection with: " + adr);
-        }
-        synchronized (this) {
-            CoapTcpPacketSerializer.writeTo(outputStream, coapPacket);
-            outputStream.flush();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getLocalSocketAddress() {
-        return (InetSocketAddress) socket.getLocalSocketAddress();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        isRunning = false;
-        try {
-            listener.onDisconnected(destination);
-            socket.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } finally {
-            readingWorker.shutdown();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

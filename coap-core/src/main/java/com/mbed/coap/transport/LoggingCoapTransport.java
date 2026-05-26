@@ -23,22 +23,17 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class LoggingCoapTransport implements CoapTransport {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(LoggingCoapTransport.class);
 
     private final CoapTransport transport;
 
     public static LoggingCoapTransport wrap(CoapTransport transport) {
-        if (transport instanceof LoggingCoapTransport) {
-            return (LoggingCoapTransport) transport;
-        }
-        return new LoggingCoapTransport(transport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapTransport unwrap(CoapTransport transport) {
-        if (transport instanceof LoggingCoapTransport) {
-            return ((LoggingCoapTransport) transport).getTransport();
-        }
-        return transport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private LoggingCoapTransport(CoapTransport transport) {
@@ -46,38 +41,32 @@ public class LoggingCoapTransport implements CoapTransport {
     }
 
     public CoapTransport getTransport() {
-        return transport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() throws IOException {
-        transport.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        transport.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Boolean> sendPacket(CoapPacket coapPacket) {
-        return transport.sendPacket(coapPacket).whenComplete((sent, error) -> {
-            logSent(coapPacket, error);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<CoapPacket> receive() {
-        return transport.receive().whenComplete((packet, __) -> {
-            if (packet != null) {
-                logReceived(packet);
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getLocalSocketAddress() {
-        return transport.getLocalSocketAddress();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void logSent(CoapPacket packet, Throwable maybeError) {
@@ -85,7 +74,6 @@ public class LoggingCoapTransport implements CoapTransport {
             LOGGER.warn("[{}] CoAP sent failed [{}] {}", packet.getRemoteAddrString(), packet.toString(false, false, false, true), maybeError.toString());
             return;
         }
-
         if (LOGGER.isTraceEnabled()) {
             LOGGER.trace("CoAP sent [{}]", packet.toString(true));
         } else if (LOGGER.isDebugEnabled()) {

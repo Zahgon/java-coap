@@ -41,10 +41,15 @@ import java.util.List;
 public class TLVDeserializer {
 
     private static class TypeIdLength {
+
         private byte[] tlv;
+
         private int offset;
+
         private int type;
+
         private int id;
+
         private int length;
 
         private static TypeIdLength createTypeIdLength(byte[] tlv, int offset) {
@@ -65,28 +70,25 @@ public class TLVDeserializer {
                     length = tlv[offset] & (byte) 0b00000_111;
                 }
                 offset++;
-
                 deserialiseID(idLength);
                 deserialiseLength(lengthType);
             } catch (IndexOutOfBoundsException exception) {
                 throw new IllegalArgumentException("Premature end of content...", exception);
             }
-
-//            if (length == 0) {
-//                throw new IllegalArgumentException("Length of value cannot be zero.");
-//            }
-
+            //            if (length == 0) {
+            //                throw new IllegalArgumentException("Length of value cannot be zero.");
+            //            }
             return this;
         }
 
-        private void deserialiseID (int idLength) {
+        private void deserialiseID(int idLength) {
             id = tlv[offset++] & 0xFF;
             if (idLength == ID16) {
                 id = (id << 8) + (tlv[offset++] & 0xFF);
             }
         }
 
-        private void deserialiseLength (int lengthType) {
+        private void deserialiseLength(int lengthType) {
             if (lengthType > 0) {
                 length = tlv[offset++] & 0xFF;
             }
@@ -97,7 +99,6 @@ public class TLVDeserializer {
                 length = (length << 8) + (tlv[offset++] & 0xFF);
             }
         }
-
     }
 
     /**
@@ -107,8 +108,8 @@ public class TLVDeserializer {
      * @param tlv Binary to be checked as LWM2M object instance
      * @return <code>true</code> or <code>false</code>.
      */
-    public static boolean isObjectInstance (byte[] tlv) {
-        return isObjectInstance(tlv, 0);
+    public static boolean isObjectInstance(byte[] tlv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,8 +119,8 @@ public class TLVDeserializer {
      * @param tlv Binary to be checked as LWM2M resource.
      * @return <code>true</code> or <code>false</code>.
      */
-    public static boolean isResource (byte[] tlv) {
-        return isResource(tlv, 0);
+    public static boolean isResource(byte[] tlv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,8 +130,8 @@ public class TLVDeserializer {
      * @param tlv Binary to be checked as LWM2M multiple resource.
      * @return <code>true</code> or <code>false</code>.
      */
-    public static boolean isMultipleResource (byte[] tlv) {
-        return isMultipleResource(tlv, 0);
+    public static boolean isMultipleResource(byte[] tlv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,8 +141,8 @@ public class TLVDeserializer {
      * @param tlv Binary to be checked as LWM2M resource instance.
      * @return <code>true</code> or <code>false</code>.
      */
-    public static boolean isResourceInstance (byte[] tlv) {
-        return isResourceInstance(tlv, 0);
+    public static boolean isResourceInstance(byte[] tlv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,12 +155,8 @@ public class TLVDeserializer {
      *         or it encodes a structure other than object instances.
      * @see #deserializeResources(byte[])
      */
-    public static List<LWM2MObjectInstance> deserialiseObjectInstances (byte[] tlv) {
-        if (!isObjectInstance(tlv) ) {
-            throw new IllegalArgumentException("Object instance not found.");
-        }
-
-        return deserializeObjectInstances (tlv, 0, new ArrayList<LWM2MObjectInstance>() );
+    public static List<LWM2MObjectInstance> deserialiseObjectInstances(byte[] tlv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -172,17 +169,12 @@ public class TLVDeserializer {
      * @see #deserializeResources(byte[])
      */
     public static List<LWM2MResource> deserializeResources(byte[] tlv) {
-        if (!isResource(tlv) && !isMultipleResource(tlv)) {
-            throw new IllegalArgumentException("Resource or multiple resource not found.");
-        }
-
-        return deserializeResources(tlv, 0, new ArrayList<LWM2MResource>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<LWM2MObjectInstance> deserializeObjectInstances(byte[] tlv, int givenOffset, List<LWM2MObjectInstance> list) {
         TypeIdLength til = TypeIdLength.createTypeIdLength(tlv, givenOffset).deserialize();
         int offset = til.offset;
-
         if (til.type == TYPE_OBJECT_INSTANCE) {
             List<LWM2MResource> instances = new ArrayList<>();
             byte[] nested = Arrays.copyOfRange(tlv, offset, offset + til.length);
@@ -191,16 +183,13 @@ public class TLVDeserializer {
         } else {
             throw new IllegalArgumentException("Object instance is expected at index:" + offset);
         }
-
         offset += til.length;
-
         return offset < tlv.length ? deserializeObjectInstances(tlv, offset, list) : list;
     }
 
     private static List<LWM2MResource> deserializeResources(byte[] tlv, int givenOffset, List<LWM2MResource> list) {
         TypeIdLength til = TypeIdLength.createTypeIdLength(tlv, givenOffset).deserialize();
         int offset = til.offset;
-
         if (til.type == TYPE_RESOURCE || til.type == TYPE_RESOURCE_INSTANCE) {
             byte[] value = til.length > 0 ? Arrays.copyOfRange(tlv, offset, offset + til.length) : new byte[0];
             list.add(new LWM2MResource(LWM2MID.from(til.id), value));
@@ -212,42 +201,36 @@ public class TLVDeserializer {
         } else {
             throw new IllegalArgumentException("Resource is expected at index:" + offset);
         }
-
         offset += til.length;
-
         return offset < tlv.length ? deserializeResources(tlv, offset, list) : list;
     }
 
     private static List<LWM2MResourceInstance> deserializeResourceInstances(byte[] tlv, int givenOffset, List<LWM2MResourceInstance> list) {
         TypeIdLength til = TypeIdLength.createTypeIdLength(tlv, givenOffset).deserialize();
         int offset = til.offset;
-
         if (til.type == TYPE_RESOURCE_INSTANCE) {
             byte[] value = til.length > 0 ? Arrays.copyOfRange(tlv, offset, offset + til.length) : new byte[0];
             list.add(new LWM2MResourceInstance(LWM2MID.from(til.id), value));
         } else {
             throw new IllegalArgumentException("Resource instance is expected at index:" + offset);
         }
-
         offset += til.length;
-
         return offset < tlv.length ? deserializeResourceInstances(tlv, offset, list) : list;
     }
 
-    private static boolean isObjectInstance (byte[] tlv, int offset) {
+    private static boolean isObjectInstance(byte[] tlv, int offset) {
         return (tlv[offset] & (byte) 0b11_000000) == TYPE_OBJECT_INSTANCE;
     }
 
-    private static boolean isResource (byte[] tlv, int offset) {
+    private static boolean isResource(byte[] tlv, int offset) {
         return (tlv[offset] & (byte) 0b11_000000) == TYPE_RESOURCE;
     }
 
-    private static boolean isMultipleResource (byte[] tlv, int offset) {
+    private static boolean isMultipleResource(byte[] tlv, int offset) {
         return (tlv[offset] & (byte) 0b11_000000) == TYPE_MULTIPLE_RESOURCE;
     }
 
-    private static boolean isResourceInstance (byte[] tlv, int offset) {
+    private static boolean isResourceInstance(byte[] tlv, int offset) {
         return (tlv[offset] & (byte) 0b11_000000) == TYPE_RESOURCE_INSTANCE;
     }
-
 }

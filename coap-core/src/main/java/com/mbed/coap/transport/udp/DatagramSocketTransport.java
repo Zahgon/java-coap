@@ -41,16 +41,19 @@ import org.slf4j.LoggerFactory;
 public class DatagramSocketTransport extends BlockingCoapTransport {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DatagramSocketTransport.class.getName());
+
     private final InetSocketAddress bindAddress;
+
     protected DatagramSocket socket;
+
     private final ExecutorService readingWorker;
 
     public static DatagramSocketTransport udp() {
-        return new DatagramSocketTransport(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DatagramSocketTransport udp(int localPort) {
-        return new DatagramSocketTransport(localPort);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DatagramSocketTransport(InetSocketAddress bindAddress) {
@@ -73,15 +76,12 @@ public class DatagramSocketTransport extends BlockingCoapTransport {
 
     @Override
     public void start() throws IOException {
-        if (!socketCreated()) {
-            createSocket();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<CoapPacket> receive() {
-        return supplyAsync(this::blockingReceive, readingWorker)
-                .thenCompose(it -> (it == null) ? receive() : completedFuture(it));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapPacket blockingReceive() {
@@ -102,40 +102,29 @@ public class DatagramSocketTransport extends BlockingCoapTransport {
     }
 
     protected void createSocket() throws SocketException {
-        socket = new DatagramSocket(bindAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        if (socket != null) {
-            socket.close();
-        }
-        readingWorker.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void sendPacket0(CoapPacket coapPacket) throws CoapException, IOException {
-        if (!socketCreated()) {
-            throw new IllegalStateException();
-        }
-        byte[] data = CoapSerializer.serialize(coapPacket);
-
-        DatagramPacket datagramPacket = new DatagramPacket(data, data.length, coapPacket.getRemoteAddress());
-
-        socket.send(datagramPacket);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected boolean socketCreated() {
-        return socket != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getLocalSocketAddress() {
-        return (InetSocketAddress) socket.getLocalSocketAddress();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DatagramSocket getSocket() {
-        return socket;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -20,12 +20,16 @@ import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Objects;
 
-
 public final class PToken implements CharSequence, Serializable {
 
-    private static final int validRangeStart = 33; //'!'
-    private static final int validRangeStop = 126; //'~'
-    private static final char[] nonValidInRange = {',', ';', '\\'};
+    //'!'
+    private static final int validRangeStart = 33;
+
+    //'~'
+    private static final int validRangeStop = 126;
+
+    private static final char[] nonValidInRange = { ',', ';', '\\' };
+
     private final String val;
 
     public PToken(String val) throws IllegalArgumentException {
@@ -47,41 +51,31 @@ public final class PToken implements CharSequence, Serializable {
 
     @Override
     public int length() {
-        return val.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public char charAt(int index) {
-        return val.charAt(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CharSequence subSequence(int start, int end) {
-        return val.subSequence(start, end);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 3;
-        hash = 37 * hash + (this.val != null ? this.val.hashCode() : 0);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final PToken other = (PToken) obj;
-        return Objects.equals(this.val, other.val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

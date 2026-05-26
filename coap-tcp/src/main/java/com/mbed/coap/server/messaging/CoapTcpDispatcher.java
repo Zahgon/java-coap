@@ -32,18 +32,22 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class CoapTcpDispatcher implements CoapTcpListener {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(CoapTcpDispatcher.class);
 
     private final CapabilitiesStorage csmStorage;
+
     private final Capabilities ownCapability;
+
     private final Service<CoapPacket, Boolean> sender;
+
     private final Service<CoapRequest, CoapResponse> inboundService;
+
     private final Function<SeparateResponse, Boolean> outboundHandler;
+
     private final Function<SeparateResponse, Boolean> observationHandler;
 
-    public CoapTcpDispatcher(Service<CoapPacket, Boolean> sender, CapabilitiesStorage csmStorage, Capabilities ownCapability,
-            Service<CoapRequest, CoapResponse> inboundService, Function<SeparateResponse, Boolean> outboundHandler,
-            Function<SeparateResponse, Boolean> observationHandler) {
+    public CoapTcpDispatcher(Service<CoapPacket, Boolean> sender, CapabilitiesStorage csmStorage, Capabilities ownCapability, Service<CoapRequest, CoapResponse> inboundService, Function<SeparateResponse, Boolean> outboundHandler, Function<SeparateResponse, Boolean> observationHandler) {
         this.csmStorage = csmStorage;
         this.ownCapability = ownCapability;
         this.sender = sender;
@@ -53,41 +57,7 @@ public class CoapTcpDispatcher implements CoapTcpListener {
     }
 
     public void handle(CoapPacket packet) {
-        // EMPTY (healthcheck)
-        if (packet.getCode() == null && packet.getMethod() == null) {
-            // ignore
-            return;
-        }
-
-        // SIGNAL
-        if (packet.getCode() != null && packet.getCode().isSignaling() && packet.getCode() != Code.C703_PONG) {
-            onSignal(packet);
-            return;
-        }
-
-        // REQUEST
-        if (packet.getMethod() != null) {
-            inboundService.apply(packet.toCoapRequest())
-                    .thenAccept(resp -> sender.apply(packet.createResponseFrom(resp)))
-                    .exceptionally(logError(LOGGER));
-            return;
-        }
-
-        // RESPONSE
-        if (packet.getCode() != null) {
-            SeparateResponse resp = packet.toCoapResponse().toSeparate(packet.getToken(), packet.getRemoteAddress());
-            if (outboundHandler.apply(resp)) {
-                return;
-            }
-
-            // OBSERVATION
-            if (packet.headers().getObserve() != null && observationHandler.apply(resp)) {
-                return;
-            }
-        }
-
-        //cannot process
-        LOGGER.warn("Can not process CoAP message [{}]", packet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void onSignal(CoapPacket packet) {
@@ -100,16 +70,13 @@ public class CoapTcpDispatcher implements CoapTcpListener {
                 remoteCapabilities = Capabilities.BASE.withNewOptions(maxMessageSize, blockWiseTransferBERT);
             }
             csmStorage.put(packet.getRemoteAddress(), Capabilities.min(ownCapability, remoteCapabilities));
-
         } else if (packet.getCode() == Code.C702_PING) {
             CoapPacket pongResp = new CoapPacket(packet.getRemoteAddress());
             pongResp.setCode(Code.C703_PONG);
             pongResp.setToken(packet.getToken());
             sender.apply(pongResp);
-
         } else if (packet.getCode() == Code.C705_ABORT) {
             removeConnection(packet.toCoapResponse().toSeparate(packet.getToken(), packet.getRemoteAddress()));
-
         } else {
             LOGGER.debug("[{}] Ignored signal message: {}", packet.getRemoteAddrString(), packet.getCode());
         }
@@ -117,29 +84,17 @@ public class CoapTcpDispatcher implements CoapTcpListener {
 
     @Override
     public void onConnected(InetSocketAddress remoteAddress) {
-        CoapPacket packet = new CoapPacket(remoteAddress);
-        packet.setMessageType(null);
-        packet.setCode(Code.C701_CSM);
-
-        SignallingHeaderOptions headers = new SignallingHeaderOptions(packet.getCode());
-        headers.putSignallingOptions(
-                SignalingOptions.capabilities(ownCapability.getMaxMessageSizeInt(), ownCapability.isBlockTransferEnabled())
-        );
-        packet.setHeaderOptions(headers);
-
-        sender.apply(packet); // .exceptionally(logError(LOGGER));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void onDisconnected(InetSocketAddress remoteAddress) {
-        removeConnection(CoapResponse.of(Code.C705_ABORT).toSeparate(Opaque.EMPTY, remoteAddress));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void removeConnection(SeparateResponse abortResp) {
         csmStorage.remove(abortResp.getPeerAddress());
-
         outboundHandler.apply(abortResp);
         LOGGER.debug("[{}] Disconnected", abortResp.getPeerAddress());
     }
-
 }

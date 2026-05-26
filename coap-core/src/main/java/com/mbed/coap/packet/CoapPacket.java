@@ -27,13 +27,21 @@ import java.util.Objects;
 public class CoapPacket {
 
     private MessageType messageType = MessageType.Confirmable;
+
     private int messageId;
+
     private Code code;
+
     private Method method;
+
     private Opaque payload = Opaque.EMPTY;
+
     private final InetSocketAddress remoteAddress;
+
     private HeaderOptions options = new HeaderOptions();
+
     private Opaque token = Opaque.EMPTY;
+
     private TransportContext transportContext = TransportContext.EMPTY;
 
     /**
@@ -74,47 +82,27 @@ public class CoapPacket {
     }
 
     public static CoapPacket from(CoapRequest req) {
-        CoapPacket packet = new CoapPacket(Objects.requireNonNull(req.getPeerAddress()));
-        packet.setMessageType(req.getTransContext(NON_CONFIRMABLE) ? MessageType.NonConfirmable : MessageType.Confirmable);
-        packet.setMethod(req.getMethod());
-        packet.setTransportContext(req.getTransContext());
-        packet.setToken(req.getToken());
-        packet.setHeaderOptions(req.options());
-        packet.setPayload(req.getPayload());
-
-        return packet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapPacket from(SeparateResponse resp) {
-        MessageType messageType = resp.getTransContext(NON_CONFIRMABLE) ? MessageType.NonConfirmable : MessageType.Confirmable;
-        CoapPacket packet = new CoapPacket(resp.getCode(), messageType, resp.getPeerAddress());
-        packet.setTransportContext(resp.getTransContext());
-        packet.setToken(resp.getToken());
-        packet.setHeaderOptions(resp.options().duplicate());
-        packet.setPayload(resp.getPayload());
-
-        return packet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse toCoapResponse() {
-        return CoapResponse.of(code, payload, options).withContext(this.transportContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SeparateResponse toSeparateResponse() {
-        return toCoapResponse().toSeparate(getToken(), getRemoteAddress());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InetSocketAddress getRemoteAddress() {
-        return remoteAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRemoteAddrString() {
-        if (remoteAddress != null) {
-            // to ignore scope_id in case of ipv6
-            return remoteAddress.getHostString().split("%")[0].concat(":" + remoteAddress.getPort());
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,11 +111,11 @@ public class CoapPacket {
      * @return header options instance
      */
     public final HeaderOptions headers() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeaderOptions(HeaderOptions options) {
-        this.options = options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -136,11 +124,7 @@ public class CoapPacket {
      * @return response CoapPacket object
      */
     public CoapPacket createResponse() {
-        if (this.getCode() == null) {
-            return createResponse(Code.C205_CONTENT);
-        } else {
-            return createResponse(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,58 +134,15 @@ public class CoapPacket {
      * @return response CoapPacket object
      */
     public CoapPacket createResponse(Code responseCode) {
-        if (messageType == MessageType.NonConfirmable) {
-            CoapPacket response = new CoapPacket(this.getRemoteAddress());
-            response.setMessageType(MessageType.NonConfirmable);
-            response.setCode(responseCode);
-            response.setToken(getToken());
-            return response;
-        }
-        if (messageType == MessageType.Confirmable) {
-            CoapPacket response = new CoapPacket(this.getRemoteAddress());
-            response.setMessageId(this.messageId);
-            response.setMessageType(MessageType.Acknowledgement);
-            response.setCode(responseCode);
-            if (responseCode != null) {
-                response.setToken(getToken());
-                //do not put token into empty-ack
-            }
-            return response;
-        }
-        if (messageType == null && method != null) {
-            CoapPacket response = new CoapPacket(this.getRemoteAddress());
-            response.setMessageId(this.messageId);
-            response.setToken(getToken());
-            response.setCode(responseCode);
-            return response;
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapPacket createResponseFrom(CoapResponse coapResponse) {
-        CoapPacket response = new CoapPacket(this.getRemoteAddress());
-        response.setTransportContext(coapResponse.getTransContext());
-        response.setCode(coapResponse.getCode());
-        response.setToken(getToken());
-        response.setPayload(coapResponse.getPayload());
-        response.setHeaderOptions(coapResponse.options().duplicate());
-
-        if (messageType == MessageType.NonConfirmable) {
-            response.setMessageType(MessageType.NonConfirmable);
-        } else if (messageType == MessageType.Confirmable) {
-            response.setMessageId(this.messageId);
-            response.setMessageType(MessageType.Acknowledgement);
-        } else if (messageType == null && method != null) {
-            response.setMessageId(this.messageId);
-        }
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapRequest toCoapRequest() {
-        TransportContext transCtx = (messageType == MessageType.NonConfirmable) ? transportContext.with(NON_CONFIRMABLE, true) : transportContext;
-
-        return new CoapRequest(method, token, options, payload, remoteAddress, transCtx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,7 +151,7 @@ public class CoapPacket {
      * @return message type
      */
     public MessageType getMessageType() {
-        return messageType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -219,7 +160,7 @@ public class CoapPacket {
      * @param messageType message type
      */
     public void setMessageType(MessageType messageType) {
-        this.messageType = messageType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,7 +169,7 @@ public class CoapPacket {
      * @return method
      */
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -237,7 +178,7 @@ public class CoapPacket {
      * @param method method
      */
     public void setMethod(Method method) {
-        this.method = method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,11 +187,7 @@ public class CoapPacket {
      * @param messageID message ID
      */
     public void setMessageId(int messageID) {
-        if (messageID > 65535 || messageID < 0) {
-            throw new IllegalArgumentException("invalid messageid, should be within range 0-65535: " + messageID);
-        }
-
-        this.messageId = messageID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -259,7 +196,7 @@ public class CoapPacket {
      * @return message ID
      */
     public int getMessageId() {
-        return messageId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,7 +205,7 @@ public class CoapPacket {
      * @return payload
      */
     public Opaque getPayload() {
-        return payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -277,10 +214,7 @@ public class CoapPacket {
      * @return payload as String or null if payload is empty
      */
     public String getPayloadString() {
-        if (payload.nonEmpty()) {
-            return payload.toUtf8String();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -289,7 +223,7 @@ public class CoapPacket {
      * @param payload payload
      */
     public void setPayload(String payload) {
-        setPayload(Opaque.of(payload));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -298,20 +232,15 @@ public class CoapPacket {
      * @param payload payload
      */
     public void setPayload(Opaque payload) {
-        Objects.requireNonNull(payload);
-        this.payload = payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setToken(Opaque token) {
-        Objects.requireNonNull(token);
-        if (token.size() > 8) {
-            throw new IllegalArgumentException("Wrong TOKEN value, size should be within range 0-8");
-        }
-        this.token = token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque getToken() {
-        return token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,7 +249,7 @@ public class CoapPacket {
      * @return code value or null
      */
     public Code getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -329,7 +258,7 @@ public class CoapPacket {
      * @param code CoAP code
      */
     public void setCode(Code code) {
-        this.code = code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,53 +267,24 @@ public class CoapPacket {
      * @return true if this message must be acknowledged
      */
     public boolean isConfirmable() {
-        return this.messageType == MessageType.Confirmable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toString(false, false, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString(boolean printFullPayload) {
-        return toString(printFullPayload, false, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString(boolean printFullPayload, boolean printPayloadOnlyAsHex, boolean printAddress) {
-        return toString(printFullPayload, printPayloadOnlyAsHex, printAddress, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString(boolean printFullPayload, boolean printPayloadOnlyAsHex, boolean printAddress, boolean doNotPrintPayload) {
-        StringBuilder sb = new StringBuilder();
-
-        if (printAddress && this.getRemoteAddrString() != null) {
-            sb.append(this.getRemoteAddrString()).append(' ');
-        }
-
-        if (messageType != null) {
-            sb.append(getMessageType().toString());
-        }
-        if (method != null) {
-            sb.append(' ').append(method);
-        }
-        if (code != null) {
-            if (sb.length() > 0) {
-                sb.append(' ');
-            }
-            sb.append(code.codeToString());
-        }
-
-        sb.append(" MID:").append(this.messageId);
-
-        if (this.token.nonEmpty()) {
-            sb.append(" Token:0x").append(this.token);
-        }
-
-        options.buildToString(sb);
-
-        payloadToString(printFullPayload, printPayloadOnlyAsHex, doNotPrintPayload, sb);
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.AvoidDuplicateLiterals")
@@ -419,90 +319,44 @@ public class CoapPacket {
         if (headers().getContentFormat() == null) {
             return false;
         }
-        return headers().getContentFormat() == MediaTypes.CT_TEXT_PLAIN
-                || headers().getContentFormat() == MediaTypes.CT_APPLICATION_JSON
-                || headers().getContentFormat() == MediaTypes.CT_APPLICATION_LINK__FORMAT
-                || headers().getContentFormat() == MediaTypes.CT_APPLICATION_XML
-                || headers().getContentFormat() == MediaTypes.CT_APPLICATION_LWM2M_JSON;
+        return headers().getContentFormat() == MediaTypes.CT_TEXT_PLAIN || headers().getContentFormat() == MediaTypes.CT_APPLICATION_JSON || headers().getContentFormat() == MediaTypes.CT_APPLICATION_LINK__FORMAT || headers().getContentFormat() == MediaTypes.CT_APPLICATION_XML || headers().getContentFormat() == MediaTypes.CT_APPLICATION_LWM2M_JSON;
     }
 
     public boolean isEmptyAck() {
-        return messageType == MessageType.Acknowledgement && method == null && code == null && payload.isEmpty() && token.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isRequest() {
-        return method != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isResponse() {
-        return code != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAck() {
-        return messageType == MessageType.Acknowledgement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSeparateResponse() {
-        return isResponse() && (messageType == null || messageType == MessageType.Confirmable || messageType == MessageType.NonConfirmable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTransportContext(TransportContext transportContext) {
-        this.transportContext = Objects.requireNonNull(transportContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TransportContext getTransportContext() {
-        return transportContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 41 * hash + Objects.hashCode(this.messageType);
-        hash = 41 * hash + this.messageId;
-        hash = 41 * hash + Objects.hashCode(this.code);
-        hash = 41 * hash + Objects.hashCode(this.method);
-        hash = 41 * hash + Objects.hashCode(this.payload);
-        hash = 41 * hash + Objects.hashCode(this.remoteAddress);
-        hash = 41 * hash + Objects.hashCode(this.options);
-        hash = 41 * hash + Objects.hashCode(this.token);
-        hash = 41 * hash + Objects.hashCode(this.transportContext);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final CoapPacket other = (CoapPacket) obj;
-        if (this.messageType != other.messageType) {
-            return false;
-        }
-        if (this.messageId != other.messageId) {
-            return false;
-        }
-        if (this.code != other.code) {
-            return false;
-        }
-        if (this.method != other.method) {
-            return false;
-        }
-        if (!Objects.equals(this.payload, other.payload)) {
-            return false;
-        }
-        if (!Objects.equals(this.remoteAddress, other.remoteAddress)) {
-            return false;
-        }
-        if (!Objects.equals(this.options, other.options)) {
-            return false;
-        }
-        if (!Objects.equals(this.token, other.token)) {
-            return false;
-        }
-        return Objects.equals(this.transportContext, other.transportContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

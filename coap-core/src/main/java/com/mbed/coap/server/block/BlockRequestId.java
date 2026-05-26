@@ -23,10 +23,11 @@ import java.util.Objects;
 class BlockRequestId {
 
     private final String uriPath;
+
     private final InetSocketAddress sourceAddress;
 
     static BlockRequestId from(CoapRequest request) {
-        return new BlockRequestId(request.options().getUriPath(), request.getPeerAddress());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private BlockRequestId(String uriPath, InetSocketAddress sourceAddress) {
@@ -36,25 +37,11 @@ class BlockRequestId {
 
     @Override
     public int hashCode() {
-        int hash = 3;
-        hash = 73 * hash + (this.uriPath != null ? this.uriPath.hashCode() : 0);
-        hash = 73 * hash + (this.sourceAddress != null ? this.sourceAddress.hashCode() : 0);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final BlockRequestId other = (BlockRequestId) obj;
-        if (!Objects.equals(this.uriPath, other.uriPath)) {
-            return false;
-        }
-        return Objects.equals(this.sourceAddress, other.sourceAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

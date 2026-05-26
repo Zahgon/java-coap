@@ -29,17 +29,18 @@ import org.slf4j.LoggerFactory;
 public final class CoapDispatcher {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CoapDispatcher.class);
+
     private final Service<CoapPacket, Boolean> sender;
 
     private final Service<CoapPacket, CoapPacket> observationHandler;
+
     private final Service<CoapPacket, CoapPacket> inboundService;
+
     private final Function<CoapPacket, Boolean> handleResponse;
+
     private final Function<SeparateResponse, Boolean> handleSeparateResponse;
 
-    public CoapDispatcher(Service<CoapPacket, Boolean> sender,
-            Service<CoapPacket, CoapPacket> observationHandler, Service<CoapPacket, CoapPacket> inboundService,
-            Function<CoapPacket, Boolean> handleResponse, Function<SeparateResponse, Boolean> handleSeparateResponse) {
-
+    public CoapDispatcher(Service<CoapPacket, Boolean> sender, Service<CoapPacket, CoapPacket> observationHandler, Service<CoapPacket, CoapPacket> inboundService, Function<CoapPacket, Boolean> handleResponse, Function<SeparateResponse, Boolean> handleSeparateResponse) {
         this.sender = sender;
         this.observationHandler = requireNonNull(observationHandler);
         this.inboundService = requireNonNull(inboundService);
@@ -48,25 +49,7 @@ public final class CoapDispatcher {
     }
 
     public void handle(CoapPacket packet) {
-        if (handlePing(packet)) {
-            return;
-        }
-
-        if (packet.getMethod() != null && packet.getMessageType() != MessageType.Acknowledgement) {
-            handleRequest(packet);
-            return;
-        } else {
-            if (handleResponse.apply(packet)) {
-                return;
-            } else if (packet.isSeparateResponse() && handleSeparateResponse(packet)) {
-                return;
-            } else if (packet.isSeparateResponse() && packet.headers().getObserve() != null) {
-                handleObservation(packet);
-                return;
-            }
-        }
-        //cannot process
-        handleNotProcessedMessage(packet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean handlePing(CoapPacket packet) {
@@ -90,21 +73,16 @@ public final class CoapDispatcher {
         return false;
     }
 
-
     private void handleRequest(CoapPacket packet) {
-        inboundService.apply(packet)
-                .thenAccept(sender::apply)
-                .exceptionally(logErrorIgnoreCancelled(LOGGER));
+        inboundService.apply(packet).thenAccept(sender::apply).exceptionally(logErrorIgnoreCancelled(LOGGER));
     }
 
     private void handleObservation(CoapPacket obsPacket) {
-        observationHandler.apply(obsPacket)
-                .thenAccept(sender::apply)
-                .exceptionally(logError(LOGGER));
+        observationHandler.apply(obsPacket).thenAccept(sender::apply).exceptionally(logError(LOGGER));
     }
 
     private void handleNotProcessedMessage(CoapPacket packet) {
-        switch (packet.getMessageType()) {
+        switch(packet.getMessageType()) {
             case Confirmable:
             case NonConfirmable:
                 CoapPacket resp = new CoapPacket(packet.getRemoteAddress());

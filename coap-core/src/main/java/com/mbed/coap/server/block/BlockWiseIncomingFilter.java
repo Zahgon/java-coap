@@ -36,9 +36,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class BlockWiseIncomingFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(BlockWiseIncomingFilter.class.getName());
+
     private final Map<BlockRequestId, BlockWiseIncomingTransaction> blockReqMap = new ConcurrentHashMap<>();
+
     private final CapabilitiesResolver capabilities;
+
     private final int maxIncomingBlockTransferSize;
 
     public BlockWiseIncomingFilter(CapabilitiesResolver capabilities, int maxIncomingBlockTransferSize) {
@@ -48,62 +52,7 @@ public class BlockWiseIncomingFilter implements Filter.SimpleFilter<CoapRequest,
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        BlockOption reqBlock = request.options().getBlock1Req();
-
-        if (reqBlock == null) {
-            final CoapRequest coapRequest = request;
-            return service.apply(request)
-                    .thenApply(resp -> adjustPayloadSize(coapRequest, resp));
-        }
-
-        //block wise transaction
-        BlockRequestId blockRequestId = BlockRequestId.from(request);
-        BlockWiseIncomingTransaction blockRequest = (reqBlock.getNr() == 0) ? null : blockReqMap.get(blockRequestId);
-
-        try {
-            if (blockRequest == null && reqBlock.getNr() != 0) {
-                //Could not find previous blocks
-                LOGGER.warn("Could not find previous blocks for {}", request);
-                throw new CoapCodeException(Code.C408_REQUEST_ENTITY_INCOMPLETE, "no prev blocks");
-            } else if (blockRequest != null && !blockRequest.validateRequestTag(request)) {
-                LOGGER.warn("[{}] Mismatch request-tag: {}", request.getPeerAddress(), request.options().getRequestTag());
-                throw new CoapCodeException(Code.C408_REQUEST_ENTITY_INCOMPLETE, "Mismatch request-tag");
-            } else if (blockRequest == null) {
-                //start new block-wise transaction
-                blockRequest = new BlockWiseIncomingTransaction(request, maxIncomingBlockTransferSize, capabilities.getOrDefault(request.getPeerAddress()));
-                blockReqMap.put(blockRequestId, blockRequest);
-            }
-            blockRequest.appendBlock(request);
-
-        } catch (CoapCodeException e) {
-            removeBlockRequest(blockRequestId);
-            return failedFuture(e);
-        }
-
-        if (!reqBlock.hasMore()) {
-            //remove from map
-            removeBlockRequest(blockRequestId);
-
-            //last block received
-            final CoapRequest coapRequest = request.modify().payload(blockRequest.getCombinedPayload()).build();
-            return service
-                    .apply(coapRequest)
-                    .thenApply(resp -> adjustPayloadSize(coapRequest, resp));
-        } else {
-            //more block available, send C231_CONTINUE
-            BlockSize localBlockSize = agreedBlockSize(request.getPeerAddress());
-
-            if (localBlockSize != null && reqBlock.getSize() > localBlockSize.getSize()) {
-                //to large block, change
-                LOGGER.trace("to large block (" + reqBlock.getSize() + "), changing to " + localBlockSize.getSize());
-                reqBlock = new BlockOption(reqBlock.getNr(), localBlockSize, reqBlock.hasMore());
-            }
-
-            final BlockOption finalReqBlock = reqBlock;
-            return coapResponse(Code.C231_CONTINUE)
-                    .options(o -> o.block1Req(finalReqBlock))
-                    .toFuture();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private BlockSize agreedBlockSize(InetSocketAddress address) {
@@ -115,43 +64,20 @@ public class BlockWiseIncomingFilter implements Filter.SimpleFilter<CoapRequest,
     }
 
     public CoapResponse adjustPayloadSize(CoapRequest req, CoapResponse resp) {
-        if (resp.getCode().isError()) {
-            return resp;
-        }
-
-        resp.options().setBlock1Req(req.options().getBlock1Req());
-        if (resp.options().getBlock2Res() == null) {
-
-            //check for blocking
-            BlockOption block2Res = req.options().getBlock2Res();
-
-            if (block2Res == null && capabilities.getOrDefault(req.getPeerAddress()).useBlockTransfer(resp.getPayload())) {
-                block2Res = new BlockOption(0, agreedBlockSize(req.getPeerAddress()), true);
-            }
-
-            if (block2Res != null && req.options().getObserve() == null) {
-                return updateBlockResponse(block2Res, req, resp);
-            }
-        }
-
-        return resp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapResponse updateBlockResponse(final BlockOption block2Response, final CoapRequest req, final CoapResponse resp) {
         BlockOption block2Res = block2Response;
         int blFrom = block2Res.getNr() * block2Res.getSize();
-
         int maxMessageSize = !block2Res.isBert() ? block2Res.getSize() : capabilities.getOrDefault(req.getPeerAddress()).getMaxOutboundPayloadSize();
-
         int blTo = blFrom + maxMessageSize;
-
         if (blTo + 1 >= resp.getPayload().size()) {
             blTo = resp.getPayload().size();
             block2Res = new BlockOption(block2Res.getNr(), block2Res.getBlockSize(), false);
         } else {
             block2Res = new BlockOption(block2Res.getNr(), block2Res.getBlockSize(), true);
         }
-
         int newLength = blTo - blFrom;
         if (newLength < 0) {
             newLength = 0;
@@ -165,5 +91,4 @@ public class BlockWiseIncomingFilter implements Filter.SimpleFilter<CoapRequest,
         resp.options().setBlock2Res(block2Res);
         return resp.withPayload(blockPayload);
     }
-
 }

@@ -40,18 +40,15 @@ public class JsonSerializer {
      * @return New serialiser instance.
      */
     public static JsonSerializer create() {
-        return new JsonSerializer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JsonSerializer() {
-        gson = new GsonBuilder()
-                .registerTypeAdapter(Number.class, new NumberTypeAdapter())
-                .disableHtmlEscaping()
-                .create();
+        gson = new GsonBuilder().registerTypeAdapter(Number.class, new NumberTypeAdapter()).disableHtmlEscaping().create();
     }
 
     public String serialize(JsonResourceArray array) {
-        return gson.toJson(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +59,7 @@ public class JsonSerializer {
      * @return JSON string containing a resource array
      */
     public String serialize(LWM2MResource... resources) {
-        return serialize("", Arrays.asList(resources));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +70,7 @@ public class JsonSerializer {
      * @return JSON string containing a resource array
      */
     public String serialize(List<LWM2MResource> resources) {
-        return serialize("", resources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,39 +82,34 @@ public class JsonSerializer {
      * @return JSON string containing a resource array
      */
     public String serialize(LWM2MObjectInstance object) {
-        String root = (object.getId().stringValue() == null ? "" : String.valueOf(object.getId())) + '/';
-        return serialize(root, object.getResources());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private String serialize(String root, List<LWM2MResource> resources) { // NOPMD This method is not unused!
+    private String serialize(String root, List<LWM2MResource> resources) {
+        // NOPMD This method is not unused!
         JsonResourceArray array = new JsonResourceArray();
         for (LWM2MResource resource : resources) {
             array.addResources(toJsonResource(root, resource));
         }
-
         return serialize(array);
     }
 
     private static List<JsonResource> toJsonResource(String root, LWM2MResource resource) {
         List<JsonResource> jsons = new ArrayList<>();
-
         if (resource.hasNestedInstances()) {
             jsons.addAll(multipleResource(root, resource));
         } else {
             jsons.add(singleResource(root, resource));
         }
-
         return jsons;
     }
 
     private static List<JsonResource> multipleResource(String root, LWM2MResource resource) {
         List<JsonResource> resources = new ArrayList<>();
         String rootName = root + resource.getId() + '/';
-
         for (LWM2MResourceInstance instance : resource.getNestedInstances()) {
             resources.add(createJsonResource(rootName + instance.getId(), instance));
         }
-
         return resources;
     }
 
@@ -128,25 +120,20 @@ public class JsonSerializer {
     private static JsonResource createJsonResource(String name, LWM2MResourceInstance resource) {
         JsonResource json;
         String stringValue = resource.getStringValue();
-
         if (resource.getType() != null) {
-            switch (resource.getType()) {
+            switch(resource.getType()) {
                 case INTEGER:
                     json = new JsonResource(name, Integer.parseInt(stringValue));
                     break;
-
                 case FLOAT:
                     json = new JsonResource(name, Double.parseDouble(stringValue));
                     break;
-
                 case BOOLEAN:
                     json = new JsonResource(name, resource.getValue()[0] != 0);
                     break;
-
                 case OPAQUE:
                     json = new JsonResource(name, Base64.getEncoder().encodeToString(resource.getValue()));
                     break;
-
                 case STRING:
                 default:
                     json = new JsonResource(name, stringValue);
@@ -155,7 +142,6 @@ public class JsonSerializer {
         } else {
             json = new JsonResource(name, stringValue);
         }
-
         return json;
     }
 }

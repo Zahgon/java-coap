@@ -45,30 +45,23 @@ public class OpensslProvider implements TransportProvider {
 
     @Override
     public CoapTcpTransport createTCP(InetSocketAddress destAdr, KeyStore ks) throws GeneralSecurityException, IOException {
-        return create(CoapSerializer.TCP, destAdr, ks, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CoapTransport createUDP(InetSocketAddress destAdr, KeyStore ks, Pair<String, Opaque> psk) throws GeneralSecurityException, IOException {
-        if (psk == null) {
-            return create(CoapSerializer.UDP, destAdr, ks, true);
-        } else {
-            return create(CoapSerializer.UDP, destAdr, psk, true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapTransport create(CoapSerializer coapSerializer, InetSocketAddress destAdr, Pair<String, Opaque> psk, Boolean isDtls) throws GeneralSecurityException, IOException {
         ProcessBuilder process = OpensslProcessTransport.createProcess(psk, destAdr, isDtls, cipherSuite);
-
         return new OpensslProcessTransport(process.start(), destAdr, coapSerializer);
     }
 
     private CoapTcpTransport create(CoapSerializer coapSerializer, InetSocketAddress destAdr, KeyStore ks, Boolean isDtls) throws GeneralSecurityException, IOException {
         String alias = findKeyAlias(ks);
         File temp = keyPairToTempFile(alias, ks);
-
         ProcessBuilder process = OpensslProcessTransport.createProcess(temp.getAbsolutePath(), destAdr, isDtls, cipherSuite);
-
         return new OpensslProcessTransport(process.start(), destAdr, coapSerializer);
     }
 
@@ -86,6 +79,4 @@ public class OpensslProvider implements TransportProvider {
         temp.deleteOnExit();
         return temp;
     }
-
-
 }

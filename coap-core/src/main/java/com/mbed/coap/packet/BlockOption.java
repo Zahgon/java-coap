@@ -25,7 +25,9 @@ import java.util.Objects;
 public final class BlockOption implements Serializable {
 
     private final int blockNr;
+
     private final boolean more;
+
     private final BlockSize blockSize;
 
     public BlockOption(int blockNr, BlockSize blockSize, boolean more) {
@@ -43,75 +45,47 @@ public final class BlockOption implements Serializable {
     }
 
     public Opaque toBytes() {
-        int block = blockNr << 4;
-        if (more) {
-            block |= 1 << 3;
-        }
-        block |= blockSize.toRawSzx();
-        return Opaque.variableUInt(block);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the blockNr
      */
     public int getNr() {
-        return blockNr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BlockSize getBlockSize() {
-        return blockSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBert() {
-        return blockSize.bert;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the size
      */
     public int getSize() {
-        return blockSize.getSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasMore() {
-        return more;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof BlockOption)) {
-            return false;
-        }
-        if (obj.hashCode() != this.hashCode()) {
-            return false;
-        }
-
-        return ((BlockOption) obj).blockSize == this.blockSize // enum value comparison
-                && ((BlockOption) obj).blockNr == this.blockNr
-                && ((BlockOption) obj).more == this.more;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 3;
-        hash = 67 * hash + this.blockNr;
-        hash = 67 * hash + this.blockSize.szx;
-        hash = 67 * hash + (this.blockSize.bert ? 1 : 0);
-        hash = 67 * hash + (this.more ? 1 : 0);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder()
-                .append(this.blockNr)
-                .append('|')
-                .append(more ? "more" : "last");
-        if (isBert()) {
-            sb.append("|BERT");
-        } else {
-            sb.append('|').append(getSize());
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

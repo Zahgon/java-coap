@@ -28,21 +28,24 @@ public interface ObservationsStore {
     void remove(SeparateResponse obs);
 
     static ObservationsStore inMemory() {
-        return new HashMapObservationsStore();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     ObservationsStore ALWAYS_EMPTY = new ObservationsStore() {
+
         @Override
         public void add(CoapRequest obsReq) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Optional<String> resolveUriPath(SeparateResponse obs) {
-            return Optional.empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void remove(SeparateResponse obs) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 }

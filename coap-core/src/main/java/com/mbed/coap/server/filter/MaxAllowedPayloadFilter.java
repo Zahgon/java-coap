@@ -24,7 +24,9 @@ import com.mbed.coap.utils.Service;
 import java.util.concurrent.CompletableFuture;
 
 public class MaxAllowedPayloadFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private final int max;
+
     private final String msg;
 
     public MaxAllowedPayloadFilter(int max, String msg) {
@@ -34,14 +36,6 @@ public class MaxAllowedPayloadFilter implements Filter.SimpleFilter<CoapRequest,
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-
-        if (request.getPayload().size() > max) {
-            return coapResponse(Code.C413_REQUEST_ENTITY_TOO_LARGE)
-                    .options(o -> o.size1(max))
-                    .payload(msg)
-                    .toFuture();
-        } else {
-            return service.apply(request);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

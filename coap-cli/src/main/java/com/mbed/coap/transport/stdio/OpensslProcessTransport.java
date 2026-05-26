@@ -26,10 +26,10 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-
 public class OpensslProcessTransport extends StreamBlockingTransport {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(OpensslProcessTransport.class);
+
     private final Process process;
 
     public OpensslProcessTransport(Process process, InetSocketAddress destination, CoapSerializer coapSerializer) {
@@ -39,34 +39,15 @@ public class OpensslProcessTransport extends StreamBlockingTransport {
 
     @Override
     public void stop() {
-        process.destroy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessBuilder createProcess(String certPemFile, InetSocketAddress destination, boolean isDtls, String cipherSuite) throws IOException {
-        String sessIn = new File("openssl-session.tmp").exists() ? "-sess_in openssl-session.tmp " : "";
-        String dtls = isDtls ? "-dtls " : "";
-
-        String cmd = String.format("%s s_client -crlf -ign_eof -connect %s -cert %s -cipher %s %s -sess_out openssl-session.tmp %s -quiet",
-                        getOpensslBinPath(), toString(destination), certPemFile, cipherSuite, sessIn, dtls)
-                .replace("  ", " ");
-
-        LOGGER.info("Running " + cmd);
-
-        return new ProcessBuilder(cmd.split(" "))
-                .redirectError(ProcessBuilder.Redirect.INHERIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ProcessBuilder createProcess(Pair<String, Opaque> psk, InetSocketAddress destination, boolean isDtls, String cipherSuite) throws IOException {
-        String dtls = isDtls ? "-dtls " : "";
-
-        String cmd = String.format("%s s_client -crlf -ign_eof -connect %s -psk_identity %s -psk %s -cipher %s %s -quiet",
-                        getOpensslBinPath(), toString(destination), psk.key, psk.value.toHex(), cipherSuite, dtls)
-                .replace("  ", " ");
-
-        LOGGER.info("Running " + cmd);
-
-        return new ProcessBuilder(cmd.split(" "))
-                .redirectError(ProcessBuilder.Redirect.INHERIT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getOpensslBinPath() {
@@ -76,5 +57,4 @@ public class OpensslProcessTransport extends StreamBlockingTransport {
     private static String toString(InetSocketAddress destination) {
         return destination.getHostString() + ":" + destination.getPort();
     }
-
 }

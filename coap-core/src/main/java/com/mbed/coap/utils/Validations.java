@@ -20,26 +20,20 @@ package com.mbed.coap.utils;
  * Minor utilities for Protocol CoAP servers
  */
 public class Validations {
+
     public static void assume(boolean assumeCondition, String errorMessage) {
-        if (!assumeCondition) {
-            throw new IllegalStateException(errorMessage);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void assume(boolean assumeCondition) {
-        if (!assumeCondition) {
-            throw new IllegalStateException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void require(boolean requireCondition, String errorMessage) {
-        if (!requireCondition) {
-            throw new IllegalArgumentException(errorMessage);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void require(boolean requireCondition) {
-        require(requireCondition, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

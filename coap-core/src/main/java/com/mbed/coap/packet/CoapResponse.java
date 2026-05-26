@@ -23,9 +23,13 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 public class CoapResponse {
+
     private final Code code;
+
     private final HeaderOptions options;
+
     private final Opaque payload;
+
     private final TransportContext transContext;
 
     private CoapResponse(Code code, Opaque payload, HeaderOptions options, TransportContext transContext) {
@@ -36,69 +40,66 @@ public class CoapResponse {
     }
 
     // --- STATIC CONSTRUCTORS ---
-
     public static CoapResponse of(Code code) {
-        return new CoapResponse(code, Opaque.EMPTY, new HeaderOptions(), TransportContext.EMPTY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse of(Code code, Opaque payload) {
-        return new CoapResponse(code, payload, new HeaderOptions(), TransportContext.EMPTY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse of(Code code, Opaque payload, HeaderOptions options) {
-        return new CoapResponse(code, payload, options, TransportContext.EMPTY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse of(Code code, String description) {
-        return of(code, Opaque.of(description));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // --- BUILDER CONSTRUCTORS ---
-
     public static CoapResponse.Builder coapResponse(Code code) {
-        return new CoapResponse.Builder(code);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse.Builder ok() {
-        return new CoapResponse.Builder(Code.C205_CONTENT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse.Builder ok(Opaque payload) {
-        return new CoapResponse.Builder(Code.C205_CONTENT).payload(payload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse.Builder ok(String payload) {
-        return new CoapResponse.Builder(Code.C205_CONTENT).payload(payload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse.Builder ok(String payload, short contentFormat) {
-        return new CoapResponse.Builder(Code.C205_CONTENT).payload(payload).contentFormat(contentFormat);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse.Builder notFound() {
-        return new CoapResponse.Builder(Code.C404_NOT_FOUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapResponse.Builder badRequest() {
-        return new CoapResponse.Builder(Code.C400_BAD_REQUEST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ---------------------
-
     public Code getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderOptions options() {
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque getPayload() {
-        return payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPayloadString() {
-        return payload.toUtf8String();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -107,69 +108,53 @@ public class CoapResponse {
     }
 
     public SeparateResponse toSeparate(Opaque token, InetSocketAddress peerAddress) {
-        return new SeparateResponse(this, token, peerAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TransportContext getTransContext() {
-        return transContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getTransContext(TransportContext.Key<T> key) {
-        return transContext.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        CoapResponse that = (CoapResponse) o;
-        return Objects.equals(code, that.code) && Objects.equals(options, that.options) && Objects.equals(payload, that.payload) && Objects.equals(transContext, that.transContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hash(code, options, transContext);
-        result = 31 * result + Objects.hashCode(payload);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        String codeString = code != null ? code.codeToString() : "na";
-        String optionsString = options.toString();
-        String optionsComma = optionsString.isEmpty() ? "" : ",";
-
-        if (payload.isEmpty()) {
-            return String.format("CoapResponse[%s%s%s]", codeString, optionsComma, optionsString);
-        } else {
-            return String.format("CoapResponse[%s%s%s, pl(%d):%s]", codeString, optionsComma, optionsString, payload.size(), payload.toHexShort(20));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ---  IMMUTABLE MODIFIERS ---
-
     public CoapResponse withPayload(Opaque newPayload) {
-        return new CoapResponse(code, newPayload, options, transContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse withOptions(Consumer<CoapOptionsBuilder> optionsFunc) {
-        CoapOptionsBuilder optionsBuilder = CoapOptionsBuilder.from(options);
-        optionsFunc.accept(optionsBuilder);
-        return new CoapResponse(code, payload, optionsBuilder.build(), transContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse withContext(TransportContext otherTransContext) {
-        return new CoapResponse(code, payload, options, transContext.with(otherTransContext));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Builder {
+
         private final Code code;
+
         private final CoapOptionsBuilder options = CoapOptionsBuilder.options();
+
         private Opaque payload = Opaque.EMPTY;
+
         private TransportContext transContext = TransportContext.EMPTY;
 
         private Builder(Code code) {
@@ -177,7 +162,7 @@ public class CoapResponse {
         }
 
         public CoapResponse build() {
-            return new CoapResponse(code, payload, options.build(), transContext);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Deprecated
@@ -186,90 +171,75 @@ public class CoapResponse {
         }
 
         public SeparateResponse toSeparate(Opaque token, InetSocketAddress peerAddress) {
-            return build().toSeparate(token, peerAddress);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CompletableFuture<CoapResponse> toFuture() {
-            return CompletableFuture.completedFuture(build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder payload(Opaque payload) {
-            this.payload = payload;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder payload(String payload) {
-            return payload(Opaque.of(payload));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder payload(String payload, short contentFormat) {
-            options.contentFormat(contentFormat);
-            return payload(Opaque.of(payload));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder context(TransportContext newTransportContext) {
-            this.transContext = newTransportContext;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public <T> Builder addContext(TransportContext.Key<T> key, T value) {
-            transContext = transContext.with(key, value);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public <T> Builder addContext(TransportContext context) {
-            transContext = transContext.with(context);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder options(Consumer<CoapOptionsBuilder> builder) {
-            builder.accept(options);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder locationPath(String locationPath) {
-            options.locationPath(locationPath);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder etag(Opaque etag) {
-            options.etag(etag);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder block1Req(int blockNr, BlockSize blockSize, boolean more) {
-            options.block1Req(blockNr, blockSize, more);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder block2Res(int blockNr, BlockSize blockSize, boolean more) {
-            options.block2Res(blockNr, blockSize, more);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder maxAge(int maxAge) {
-            options.maxAge(maxAge);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder maxAge(Duration maxAge) {
-            options.maxAge(maxAge);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder observe(int observe) {
-            options.observe(observe);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder contentFormat(short contentFormat) {
-            options.contentFormat(contentFormat);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder size2Res(int size) {
-            options.size2Res(size);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

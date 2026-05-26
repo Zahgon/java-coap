@@ -25,9 +25,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 public final class Opaque {
+
     private final static String HEX_DIGIT_STRING = "0123456789abcdef";
+
     private final static char[] HEX_DIGITS = HEX_DIGIT_STRING.toCharArray();
+
     private final byte[] data;
+
     public static final Opaque EMPTY = new Opaque(new byte[0]);
 
     public Opaque(byte[] data) {
@@ -35,56 +39,23 @@ public final class Opaque {
     }
 
     public static Opaque of(byte... data) {
-        return new Opaque(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Opaque ofBytes(int... unsignedBytes) {
-        byte[] data = new byte[unsignedBytes.length];
-        for (int i = 0; i < unsignedBytes.length; i++) {
-            if (unsignedBytes[i] < 0 || unsignedBytes[i] > 255) {
-                throw new IllegalArgumentException("Not a byte: " + unsignedBytes[i]);
-            }
-            data[i] = (byte) unsignedBytes[i];
-        }
-        return new Opaque(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Opaque of(String text) {
-        return new Opaque(text.getBytes(StandardCharsets.UTF_8));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Opaque variableUInt(long num) {
-        int len = 8;
-
-        if (num <= 0xffL) {
-            len = 1;
-        } else if (num <= 0xffffL) {
-            len = 2;
-        } else if (num <= 0xffffffL) {
-            len = 3;
-        } else if (num <= 0xffffffffL) {
-            len = 4;
-        } else if (num <= 0xffffffffffL) {
-            len = 5;
-        } else if (num <= 0xffffffffffffL) {
-            len = 6;
-        } else if (num <= 0xffffffffffffffL) {
-            len = 7;
-        }
-
-        byte[] data = new byte[len];
-        for (int i = 0; i < len; i++) {
-            data[i] = (byte) (0xFF & (num >> 8 * (len - (i + 1))));
-        }
-        return new Opaque(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Opaque decodeHex(String hex) {
-        byte[] b = new byte[hex.length() / 2];
-        for (int i = 0; i < hex.length(); i += 2) {
-            b[i / 2] = (byte) (hexIndex(hex.charAt(i)) * 16 + hexIndex(hex.charAt(i + 1)));
-        }
-        return new Opaque(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int hexIndex(char ch) {
@@ -96,49 +67,32 @@ public final class Opaque {
     }
 
     public static Opaque read(InputStream inputStream, int len) throws IOException {
-        if (len == 0) {
-            return Opaque.EMPTY;
-        }
-        byte[] data = new byte[len];
-        int totalRead = 0;
-        while (totalRead < len) {
-            int r = inputStream.read(data, totalRead, len - totalRead);
-            if (r == -1) {
-                throw new EOFException();
-            }
-            totalRead += r;
-        }
-
-        return new Opaque(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int size() {
-        return data.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeTo(OutputStream outputStream) throws IOException {
-        outputStream.write(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toHex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toHex() {
-        return toHex(data.length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toHex(int maxLen) {
-        return toHexShort(maxLen);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String toHexShort(final int maxLen) {
-        if (data.length <= maxLen) {
-            return encodeToHex(data.length);
-        } else {
-            return encodeToHex(maxLen) + "..";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String encodeToHex(final int len) {
@@ -152,86 +106,52 @@ public final class Opaque {
     }
 
     public long toLong() {
-        if (data.length > 8) {
-            throw new IllegalArgumentException();
-        }
-        long val = 0L;
-        for (byte b : data) {
-            val <<= 8;
-            val += b & 0xFF;
-        }
-        return val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int toInt() {
-        if (data.length > 4) {
-            throw new IllegalArgumentException();
-        }
-        return (int) toLong();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toUtf8String() {
-        return new String(data, CoapConstants.DEFAULT_CHARSET);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEmpty() {
-        return data.length == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean nonEmpty() {
-        return data.length > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque concat(Opaque other) {
-        byte[] newArr = new byte[data.length + other.data.length];
-        System.arraycopy(data, 0, newArr, 0, data.length);
-        System.arraycopy(other.data, 0, newArr, data.length, other.data.length);
-        return new Opaque(newArr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque slice(int indexFrom, int len) {
-        int indexTo = indexFrom + len;
-        if (indexTo > data.length) {
-            indexTo = data.length;
-        }
-        if (indexFrom > indexTo) {
-            return Opaque.EMPTY;
-        }
-        if (indexFrom == 0 && indexTo == data.length) {
-            return this;
-        }
-        return new Opaque(
-                Arrays.copyOfRange(data, indexFrom, indexTo)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque fragment(int num, int fragmentLen, int maxNumOfFragments) {
-        return slice(num * fragmentLen, fragmentLen * maxNumOfFragments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque fragment(int num, int fragmentLen) {
-        return fragment(num, fragmentLen, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getBytes() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Opaque opaque = (Opaque) o;
-        return Arrays.equals(data, opaque.data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Arrays.hashCode(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

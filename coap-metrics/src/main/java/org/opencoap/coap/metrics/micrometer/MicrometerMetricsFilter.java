@@ -32,101 +32,78 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 
 public class MicrometerMetricsFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private final MeterRegistry registry;
+
     private final String metricName;
+
     private final Function<String, String> resolveRoute;
 
     public static MicrometerMetricsFilterBuilder builder() {
-        return new MicrometerMetricsFilterBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     MicrometerMetricsFilter(MeterRegistry registry, String metricName, DistributionStatisticConfig distributionStatisticConfig, Function<String, String> resolveRoute) {
         this.registry = registry;
         this.metricName = metricName;
         this.resolveRoute = resolveRoute;
-
         registry.config().meterFilter(new MeterFilter() {
+
             @Override
             public DistributionStatisticConfig configure(Meter.Id id, DistributionStatisticConfig config) {
-                if (id.getName().equals(metricName)) {
-                    return distributionStatisticConfig.merge(config);
-                }
-
-                return config;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         });
     }
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest req, Service<CoapRequest, CoapResponse> service) {
-        Timer.Sample timer = Timer.start();
-
-        return service.apply(req).whenComplete((resp, err) -> {
-            Timer metric = registry.timer(metricName, requestTags(req, resp, err));
-            timer.stop(metric);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<Tag> requestTags(CoapRequest req, CoapResponse resp, Throwable err) {
-        return Arrays.asList(
-                Tag.of("method", req.getMethod().name()),
-                Tag.of("status", resp != null ? resp.getCode().codeToString() : "n/a"),
-                Tag.of("route", getRoute(req)),
-                Tag.of("throwable", err != null ? err.getClass().getCanonicalName() : "n/a")
-        );
+        return Arrays.asList(Tag.of("method", req.getMethod().name()), Tag.of("status", resp != null ? resp.getCode().codeToString() : "n/a"), Tag.of("route", getRoute(req)), Tag.of("throwable", err != null ? err.getClass().getCanonicalName() : "n/a"));
     }
 
     private String getRoute(CoapRequest req) {
         String uriPath = req.options().getUriPath();
         uriPath = uriPath != null ? uriPath : "/";
-
         return resolveRoute.apply(uriPath);
     }
 
     public static class MicrometerMetricsFilterBuilder {
+
         public String DEFAULT_METRIC_NAME = "coap.server.requests";
+
         private MeterRegistry registry;
+
         private String metricName;
+
         private DistributionStatisticConfig distributionStatisticConfig;
+
         private Function<String, String> resolveRoute = Function.identity();
 
         MicrometerMetricsFilterBuilder() {
         }
 
         public MicrometerMetricsFilterBuilder registry(MeterRegistry registry) {
-            this.registry = registry;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MicrometerMetricsFilterBuilder metricName(String metricName) {
-            this.metricName = metricName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MicrometerMetricsFilterBuilder distributionStatisticConfig(DistributionStatisticConfig distributionStatisticConfig) {
-            this.distributionStatisticConfig = distributionStatisticConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MicrometerMetricsFilterBuilder resolveRoute(Function<String, String> resolveRoute) {
-            this.resolveRoute = resolveRoute;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MicrometerMetricsFilter build() {
-            if (this.registry == null) {
-                this.registry = new LoggingMeterRegistry();
-            }
-
-            if (this.metricName == null) {
-                this.metricName = DEFAULT_METRIC_NAME;
-            }
-
-            if (this.distributionStatisticConfig == null) {
-                this.distributionStatisticConfig = DistributionStatisticConfig.builder().percentiles(0.5, 0.9, 0.95, 0.99).build();
-            }
-
-            return new MicrometerMetricsFilter(this.registry, this.metricName, this.distributionStatisticConfig, resolveRoute);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

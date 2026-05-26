@@ -34,13 +34,18 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutorService;
 
-
 public class StreamBlockingTransport extends BlockingCoapTransport implements CoapTcpTransport {
+
     private final OutputStream outputStream;
+
     private final InputStream inputStream;
+
     protected final InetSocketAddress destination;
+
     private final ExecutorService readingWorker = ExecutorHelpers.newSingleThreadExecutor("stream-reader");
+
     private volatile Boolean isRunning = false;
+
     private final CoapSerializer serializer;
 
     /**
@@ -49,7 +54,7 @@ public class StreamBlockingTransport extends BlockingCoapTransport implements Co
      * Important! Logs must be written to std-err.
      */
     public static StreamBlockingTransport forStandardIO(InetSocketAddress destination, CoapSerializer serializer) {
-        return new StreamBlockingTransport(System.out, System.in, destination, serializer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StreamBlockingTransport(OutputStream outputStream, InputStream inputStream, InetSocketAddress destination, CoapSerializer serializer) {
@@ -61,31 +66,27 @@ public class StreamBlockingTransport extends BlockingCoapTransport implements Co
 
     @Override
     public void sendPacket0(CoapPacket coapPacket) throws IOException, CoapException {
-        serializer.serialize(outputStream, coapPacket);
-        outputStream.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        isRunning = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        isRunning = false;
-        readingWorker.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<CoapPacket> receive() {
-        return supplyAsync(this::read, readingWorker)
-                .thenCompose(it -> (it == null) ? receive() : completedFuture(it));
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public InetSocketAddress getLocalSocketAddress() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapPacket read() {
@@ -98,11 +99,11 @@ public class StreamBlockingTransport extends BlockingCoapTransport implements Co
     }
 
     boolean isRunning() {
-        return isRunning;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setListener(CoapTcpListener listener) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

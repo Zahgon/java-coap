@@ -65,95 +65,103 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public final class CoapServerBuilder {
-    private static final long DELAYED_TRANSACTION_TIMEOUT_MS = 120000; //2 minutes
+
+    //2 minutes
+    private static final long DELAYED_TRANSACTION_TIMEOUT_MS = 120000;
 
     private Supplier<CoapTransport> coapTransport;
+
     private int duplicationMaxSize = 10000;
+
     private PutOnlyMap<CoapRequestId, CoapPacket> duplicateDetectionCache;
+
     private ScheduledExecutorService scheduledExecutorService;
+
     private MessageIdSupplier midSupplier = new MessageIdSupplierImpl();
+
     private Duration responseTimeout = Duration.ofMillis(DELAYED_TRANSACTION_TIMEOUT_MS);
+
     private DuplicatedCoapMessageCallback duplicatedCoapMessageCallback = DuplicatedCoapMessageCallback.NULL;
+
     private RetransmissionBackOff retransmissionBackOff = RetransmissionBackOff.ofDefault();
-    private int maxIncomingBlockTransferSize = 10_000_000; //default to 10 MB
+
+    //default to 10 MB
+    private int maxIncomingBlockTransferSize = 10_000_000;
+
     private BlockSize blockSize;
-    private int maxMessageSize = 1152; //default
+
+    //default
+    private int maxMessageSize = 1152;
+
     private Service<CoapRequest, CoapResponse> route = RouterService.NOT_FOUND_SERVICE;
+
     private int maxQueueSize = 100;
+
     private Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> outboundFilter = Filter.identity();
+
     private Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> routeFilter = Filter.identity();
+
     private Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> inboundRequestFilter = Filter.identity();
+
     private NotificationsReceiver notificationsReceiver = NotificationsReceiver.REJECT_ALL;
+
     private ObservationsStore observationStore = ObservationsStore.ALWAYS_EMPTY;
+
     private RequestTagSupplier requestTagSupplier = RequestTagSupplier.createSequential();
+
     private boolean isTransportLoggingEnabled = true;
+
     private Collection<Integer> recognizedCustomOptions = Collections.emptySet();
 
     CoapServerBuilder() {
     }
 
     public CoapServerBuilder blockSize(BlockSize blockSize) {
-        require(blockSize == null || !blockSize.isBert(), "BlockSize with BERT support is defined only for CoAP over TCP");
-
-        this.blockSize = blockSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder transport(CoapTransport coapTransport) {
-        requireNonNull(coapTransport);
-        return transport(() -> coapTransport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder transport(Supplier<CoapTransport> coapTransport) {
-        this.coapTransport = requireNonNull(coapTransport);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder route(Service<CoapRequest, CoapResponse> route) {
-        this.route = requireNonNull(route);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder route(RouterService.RouteBuilder routeBuilder) {
-        return route(routeBuilder.build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder routeFilter(Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> routeFilter) {
-        this.routeFilter = requireNonNull(routeFilter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder inboundRequestFilter(Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> inboundRequestFilter) {
-        this.inboundRequestFilter = requireNonNull(inboundRequestFilter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder outboundFilter(Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> outboundFilter) {
-        this.outboundFilter = requireNonNull(outboundFilter);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder notificationsReceiver(NotificationsReceiver notificationsReceiver) {
-        this.notificationsReceiver = requireNonNull(notificationsReceiver);
-        if (observationStore.equals(ObservationsStore.ALWAYS_EMPTY)) {
-            return observationsStore(ObservationsStore.inMemory());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder observationsStore(ObservationsStore observationsStore) {
-        this.observationStore = requireNonNull(observationsStore);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder maxMessageSize(int maxMessageSize) {
-        this.maxMessageSize = maxMessageSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder maxIncomingBlockTransferSize(int size) {
-        this.maxIncomingBlockTransferSize = size;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PutOnlyMap<CoapRequestId, CoapPacket> getOrCreateDuplicateDetectorCache(ScheduledExecutorService scheduledExecutorService) {
@@ -170,65 +178,51 @@ public final class CoapServerBuilder {
         } else {
             defaultCapability = new Capabilities(maxMessageSize, false, requestTagSupplier);
         }
-
         return __ -> defaultCapability;
     }
 
     public CoapServerBuilder executor(ScheduledExecutorService scheduledExecutorService) {
-        this.scheduledExecutorService = scheduledExecutorService;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder midSupplier(MessageIdSupplier midSupplier) {
-        this.midSupplier = midSupplier;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder retransmission(RetransmissionBackOff retransmissionBackOff) {
-        this.retransmissionBackOff = retransmissionBackOff;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder responseTimeout(Duration timeout) {
-        require(timeout.toMillis() > 0);
-        this.responseTimeout = timeout;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder duplicatedCoapMessageCallback(DuplicatedCoapMessageCallback duplicatedCallback) {
-        this.duplicatedCoapMessageCallback = requireNonNull(duplicatedCallback);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder queueMaxSize(int maxQueueSize) {
-        this.maxQueueSize = maxQueueSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder duplicateMsgCacheSize(int duplicationMaxSize) {
-        require(duplicationMaxSize > 0);
-        this.duplicationMaxSize = duplicationMaxSize;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder duplicateMessageDetectorCache(PutOnlyMap<CoapRequestId, CoapPacket> duplicateDetectionCache) {
-        this.duplicateDetectionCache = duplicateDetectionCache;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder noDuplicateCheck() {
-        this.duplicationMaxSize = -1;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder requestTagSupplier(RequestTagSupplier requestTagSupplier) {
-        this.requestTagSupplier = requireNonNull(requestTagSupplier);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerBuilder transportLogging(boolean isTransportLoggingEnabled) {
-        this.isTransportLoggingEnabled = isTransportLoggingEnabled;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -238,88 +232,18 @@ public final class CoapServerBuilder {
      * @return this builder instance for method chaining
      */
     public CoapServerBuilder recognizedCustomOptions(Collection<Integer> recognizedCustomOptions) {
-        this.recognizedCustomOptions = requireNonNull(recognizedCustomOptions);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServer build() {
-        CoapTransport realTransport = requireNonNull(this.coapTransport.get(), "Missing transport");
-        CoapTransport coapTransport = isTransportLoggingEnabled ? LoggingCoapTransport.wrap(realTransport) : realTransport;
-        final boolean stopExecutor = scheduledExecutorService == null;
-        final ScheduledExecutorService effectiveExecutorService = scheduledExecutorService != null ? scheduledExecutorService : Executors.newSingleThreadScheduledExecutor();
-        Timer timer = toTimer(effectiveExecutorService);
-
-        Service<CoapPacket, Boolean> sender = coapTransport::sendPacket;
-
-        // OUTBOUND
-        ExchangeFilter exchangeFilter = new ExchangeFilter();
-        RetransmissionFilter<CoapPacket, CoapPacket> retransmissionFilter = new RetransmissionFilter<>(timer, retransmissionBackOff, CoapPacket::isConfirmable);
-        PiggybackedExchangeFilter piggybackedExchangeFilter = new PiggybackedExchangeFilter();
-
-        Service<CoapRequest, CoapResponse> outboundService = outboundFilter
-                .andThen(new ObserveRequestFilter(observationStore::add))
-                .andThen(new CongestionControlFilter<>(maxQueueSize, CoapRequest::getPeerAddress))
-                .andThen(new BlockWiseOutgoingFilter(capabilities(), maxIncomingBlockTransferSize))
-                .andThen(new EchoFilter())
-                .andThen(new ResponseTimeoutFilter<>(timer, req -> req.getTransContext(RESPONSE_TIMEOUT, responseTimeout)))
-                .andThen(exchangeFilter)
-                .andThen(Filter.of(CoapPacket::from, CoapPacket::toCoapResponse)) // convert coap packet
-                .andThenMap(midSupplier::update)
-                .andThen(retransmissionFilter)
-                .andThen(piggybackedExchangeFilter)
-                .then(sender);
-
-
-        // OBSERVATION
-        Service<SeparateResponse, Boolean> sendNotification = new NotificationValidator()
-                .andThen(new BlockWiseNotificationFilter(capabilities()))
-                .andThen(new ResponseTimeoutFilter<>(timer, req -> req.getTransContext(RESPONSE_TIMEOUT, responseTimeout)))
-                .andThen(Filter.of(CoapPacket::from, CoapPacket::isAck))
-                .andThenMap(midSupplier::update)
-                .andThen(retransmissionFilter)
-                .andThen(piggybackedExchangeFilter)
-                .then(sender);
-
-        // INBOUND
-        PutOnlyMap<CoapRequestId, CoapPacket> duplicateDetectorCache = getOrCreateDuplicateDetectorCache(effectiveExecutorService);
-        DuplicateDetector duplicateDetector = new DuplicateDetector(duplicateDetectorCache, duplicatedCoapMessageCallback);
-        Service<CoapPacket, CoapPacket> inboundService = duplicateDetector
-                .andThen(new CoapRequestConverter(midSupplier))
-                .andThen(inboundRequestFilter)
-                .andThen(new RescueFilter())
-                .andThen(new CriticalOptionVerifier(recognizedCustomOptions))
-                .andThen(new BlockWiseIncomingFilter(capabilities(), maxIncomingBlockTransferSize))
-                .andThen(routeFilter)
-                .then(route);
-
-
-        Service<CoapPacket, CoapPacket> inboundObservation = duplicateDetector
-                .andThen(new ObservationMapper())
-                .then(new ObservationHandler(notificationsReceiver, observationStore));
-
-        CoapDispatcher dispatcher = new CoapDispatcher(sender, inboundObservation, inboundService,
-                piggybackedExchangeFilter::handleResponse, exchangeFilter::handleResponse
-        );
-
-        return new CoapServer(coapTransport, dispatcher::handle, outboundService, sendNotification, () -> {
-            piggybackedExchangeFilter.stop();
-            duplicateDetectorCache.stop();
-            if (stopExecutor) {
-                effectiveExecutorService.shutdown();
-            }
-        });
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapClient buildClient(InetSocketAddress target) throws IOException {
-        return CoapClient.create(target, build().start());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapServerGroup buildGroup(int size) {
-        List<CoapServer> servers = Stream.generate(this::build)
-                .limit(size)
-                .collect(toList());
-
-        return new CoapServerGroup(servers);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

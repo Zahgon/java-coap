@@ -22,26 +22,24 @@ public class OpaqueResourceValidator {
 
         @Override
         public boolean isValid(byte[] value) {
-            return value != null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isValid(int value) {
-            int size = 32 - Integer.numberOfLeadingZeros(value);
-            size = size % 8 == 0 ? size / 8 : size / 8 + 1;
-            return isValid(new byte[size]);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isValid(String value) {
-            return value != null && isValid(value.getBytes());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     private static class OpaqueLengthValidator extends OpaqueValidator {
 
         private final int lengthMin;
+
         private final int lengthMax;
 
         public OpaqueLengthValidator(String range) {
@@ -62,18 +60,11 @@ public class OpaqueResourceValidator {
 
         @Override
         public boolean isValid(byte[] value) {
-            return super.isValid(value) && value.length >= lengthMin && value.length <= lengthMax;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     static ResourceValidator createResourceValidator(String range) {
-        if (!range.isEmpty() && range.charAt(0) == '{' && range.endsWith("}")) {
-            return new OpaqueLengthValidator(range.substring(1, range.length() - 1));
-        }
-
-        return new OpaqueValidator();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

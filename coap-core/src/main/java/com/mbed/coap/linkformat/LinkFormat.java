@@ -32,55 +32,50 @@ import java.util.Objects;
 public class LinkFormat implements Serializable {
 
     private static final long serialVersionUID = 100003L;
+
     private String uri;
+
     private final Map<String, Object> params = new HashMap<>();
+
     //
     //--- RFC 6690 ---
     static final String LINK_RESOURCE_TYPE = "rt";
+
     static final String LINK_INTERFACE_DESCRIPTION = "if";
+
     static final String LINK_MAXIMUM_SIZE = "sz";
+
     static final String LINK_RELATIONS = "rel";
+
     static final String LINK_ANCHOR = "anchor";
+
     static final String LINK_REV = "rev";
+
     static final String LINK_HREFLANG = "hreflang";
+
     static final String LINK_MEDIA = "media";
+
     static final String LINK_TITLE = "title";
+
     static final String LINK_TYPE = "type";
+
     //
     //--- RFC 7252 ---
     static final String LINK_CONTENT_TYPE = "ct";
+
     //--- draft-ietf-core-observe-08 ---
     static final String LINK_OBSERVABLE = "obs";
+
     //no ietf spec
     static final String LINK_AUTO_OBSERVABLE = "aobs";
+
     //draft-shelby-core-resource-directory-04
     static final String LINK_RESOURCE_INSTANCE = "ins";
+
     static final String LINK_EXPORT = "exp";
 
     static void parseParam(LinkFormat lf, String paramName, String paramValue) throws ParseException {
-        if (paramName.isEmpty()) {
-            throw new ParseException("Parameter name is empty", 0);
-        }
-        try {
-            CharSequence val = null;
-            if (paramValue != null) {
-                if (paramValue.startsWith("\"") && paramValue.endsWith("\"")) {
-                    val = paramValue.substring(1, paramValue.length() - 1);
-                    if (val.toString().indexOf('"') >= 0) {
-                        throw new ParseException("Unexpected character: '\"' in parameter value: " + paramValue, 0);
-                    }
-                } else {
-                    val = new PToken(paramValue);
-                }
-            }
-            parse(paramName, lf, val);
-        } catch (ClassCastException ex) {
-            throw new ParseException("Expected ptoken value (without quotes)", 0);
-        } catch (NullPointerException ex) {     //NOPMD
-            throw new ParseException("Expected value for parameter", 0);
-        } catch (Exception ex) {
-            throw new ParseException(ex.getMessage(), 0);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void parse(String paramName, LinkFormat lf, CharSequence val) throws ParseException, NumberFormatException {
@@ -111,9 +106,11 @@ public class LinkFormat implements Serializable {
             require(val == null);
             lf.setObservable(Boolean.TRUE);
         } else if (LINK_MEDIA.equals(paramName)) {
-            lf.setMedia(val.toString()); //expects quoted or ptoken
+            //expects quoted or ptoken
+            lf.setMedia(val.toString());
         } else if (LINK_TYPE.equals(paramName)) {
-            lf.setType(val.toString()); //expects quoted or ptoken
+            //expects quoted or ptoken
+            lf.setType(val.toString());
         } else if (LINK_RESOURCE_INSTANCE.equals(paramName)) {
             require(val instanceof String);
             lf.setResourceInstance(val.toString());
@@ -149,10 +146,7 @@ public class LinkFormat implements Serializable {
      * @param parameterValue parameter value
      */
     public void set(String parameterName, String parameterValue) {
-        if (parameterName == null) {
-            return;
-        }
-        params.put(parameterName, parameterValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,10 +156,7 @@ public class LinkFormat implements Serializable {
      * @param parameterValue value as ptoken
      */
     public void set(String parameterName, PToken parameterValue) {
-        if (parameterName == null) {
-            return;
-        }
-        params.put(parameterName, parameterValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,10 +166,7 @@ public class LinkFormat implements Serializable {
      * @param parameterValue value
      */
     public void set(String parameterName, Integer parameterValue) {
-        if (parameterName == null || parameterValue == null) {
-            return;
-        }
-        params.put(parameterName, parameterValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -188,10 +176,7 @@ public class LinkFormat implements Serializable {
      * @param parameterValue value
      */
     public void set(String parameterName, Boolean parameterValue) {
-        if (parameterName == null || parameterValue == null) {
-            return;
-        }
-        params.put(parameterName, parameterValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -202,24 +187,7 @@ public class LinkFormat implements Serializable {
      * @throws IllegalArgumentException when contains illegal characters
      */
     public void set(String parameterName, String... parameterValue) throws IllegalArgumentException {
-        if (parameterName == null) {
-            return;
-        }
-        if (parameterValue == null || parameterValue.length == 0 || parameterValue[0] == null) {
-            params.put(parameterName, null);
-            return;
-        }
-        StringBuilder relValue = new StringBuilder();
-        for (String rel : parameterValue) {
-            if (relValue.length() > 0) {
-                relValue.append(' ');
-            }
-            if (rel.contains(" ")) {
-                throw new IllegalArgumentException("Space character is illegal in Relation link");
-            }
-            relValue.append(rel);
-        }
-        params.put(parameterName, relValue.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -229,19 +197,19 @@ public class LinkFormat implements Serializable {
      * @throws IllegalArgumentException when contains illegal characters
      */
     public void setResourceType(String... resourceTypes) throws IllegalArgumentException {
-        this.set(LINK_RESOURCE_TYPE, resourceTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaximumSize(Integer val) {
-        params.put(LINK_MAXIMUM_SIZE, val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaximumSize() {
-        return getParamInt(LINK_MAXIMUM_SIZE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContentType(Short val) {
-        params.put(LINK_CONTENT_TYPE, val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -251,27 +219,27 @@ public class LinkFormat implements Serializable {
      * @throws IllegalArgumentException when contains illegal characters
      */
     public void setInterfaceDescription(String... ifArr) throws IllegalArgumentException {
-        this.set(LINK_INTERFACE_DESCRIPTION, ifArr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setObservable(Boolean val) {
-        params.put(LINK_OBSERVABLE, val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOAutobservable(Boolean val) {
-        params.put(LINK_AUTO_OBSERVABLE, val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getObservable() {
-        return getParamBoolean(LINK_OBSERVABLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResourceInstance(String val) {
-        params.put(LINK_RESOURCE_INSTANCE, val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExport(Boolean val) {
-        params.put(LINK_EXPORT, val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,7 +249,7 @@ public class LinkFormat implements Serializable {
      * @throws IllegalArgumentException when contains illegal characters
      */
     public void setRelations(String... relations) throws IllegalArgumentException {
-        this.set(LINK_RELATIONS, relations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,7 +258,7 @@ public class LinkFormat implements Serializable {
      * @return array with link relations or null if does not exist
      */
     public String[] getRelations() {
-        return this.getParamRelationTypes(LINK_RELATIONS);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,7 +268,7 @@ public class LinkFormat implements Serializable {
      * @param anchor anchor parameter value
      */
     public void setAnchor(String anchor) {
-        this.set(LINK_ANCHOR, anchor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,7 +277,7 @@ public class LinkFormat implements Serializable {
      * @return anchor parameter value or null if does not exist
      */
     public String getAnchor() {
-        return this.getParam(LINK_ANCHOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,78 +287,56 @@ public class LinkFormat implements Serializable {
      * @throws IllegalArgumentException when contains illegal characters
      */
     public void setRev(String... revArr) throws IllegalArgumentException {
-        this.set(LINK_REV, revArr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String[] getRev() {
-        return this.getParamRelationTypes(LINK_REV);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHRefLang(String hreflangValue) {
-        this.set(LINK_HREFLANG, new PToken(hreflangValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getHRefLang() {
-        return this.getParam(LINK_HREFLANG);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMedia(String media) {
-        this.set(LINK_MEDIA, media);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMedia() {
-        return this.getParam(LINK_MEDIA);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTitle(String title) {
-        this.set(LINK_TITLE, title);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return this.getParam(LINK_TITLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String type) {
-        this.set(LINK_TYPE, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return this.getParam(LINK_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        buildToString(sb);
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void buildToString(StringBuilder sb) {
-        sb.append('<').append(uri).append('>');
-        for (Map.Entry<String, Object> entry : params.entrySet()) {
-            Object val = entry.getValue();
-            if (val == null) {
-                continue;
-            }
-            sb.append(';').append(entry.getKey());
-            if (val instanceof Integer) {
-                sb.append('=').append(val);
-            } else if (val instanceof PToken) {
-                sb.append('=').append(val);
-            } else if (!(val instanceof Boolean)) {
-                sb.append("=\"").append(val).append('\"');
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getParam(String name) {
-        if (params.get(name) != null) {
-            return params.get(name).toString();
-        }
-        if ("href".equals(name)) {
-            return uri;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Short getParamShort(String name) {
@@ -421,27 +367,18 @@ public class LinkFormat implements Serializable {
     }
 
     public String[] getParamRelationTypes(String paramName) {
-        if (params.get(paramName) == null) {
-            return null;
-        }
-        String rel = params.get(paramName).toString();
-        return rel.split(" ");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the uri
      */
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isObservable() {
-        return getParamBoolean(LINK_OBSERVABLE);
-        //        Object val = params.get(LINK_OBSERVABLE);
-        //        if (val != null && val instanceof Boolean) {
-        //            return (Boolean) val;
-        //        }
-        //        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,7 +395,7 @@ public class LinkFormat implements Serializable {
      * @return array with interface description
      */
     public String[] getInterfaceDescriptionArray() {
-        return getParamRelationTypes(LINK_INTERFACE_DESCRIPTION);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -467,8 +404,7 @@ public class LinkFormat implements Serializable {
      * @return interface description or null if does not exist
      */
     public String getInterfaceDescription() {
-        String[] ifArr = getInterfaceDescriptionArray();
-        return ifArr != null && ifArr.length > 0 ? ifArr[0] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -484,7 +420,7 @@ public class LinkFormat implements Serializable {
      * @return array with resource types
      */
     public String[] getResourceTypeArray() {
-        return getParamRelationTypes(LINK_RESOURCE_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -493,8 +429,7 @@ public class LinkFormat implements Serializable {
      * @return resource type or null if does not exist
      */
     public String getResourceType() {
-        String[] rtArr = getResourceTypeArray();
-        return rtArr != null && rtArr.length > 0 ? rtArr[0] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -518,7 +453,7 @@ public class LinkFormat implements Serializable {
      * @return Content type
      */
     public Short getContentType() {
-        return getParamShort(LINK_CONTENT_TYPE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -535,41 +470,28 @@ public class LinkFormat implements Serializable {
      * @return Maximum size estimate
      */
     public Integer getMaxSize() {
-        return getParamInt(LINK_MAXIMUM_SIZE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResourceInstance() {
-        return getParam(LINK_RESOURCE_INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getExport() {
-        return getParam(LINK_EXPORT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUri(String uri) {
-        this.uri = uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 97 * hash + (this.uri != null ? this.uri.hashCode() : 0);
-        hash = 97 * hash + (this.params != null ? this.params.hashCode() : 0);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final LinkFormat other = (LinkFormat) obj;
-        if (!Objects.equals(this.uri, other.uri)) {
-            return false;
-        }
-        return this.params == other.params || this.params != null && this.params.equals(other.params);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

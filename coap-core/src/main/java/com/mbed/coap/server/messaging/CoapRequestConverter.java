@@ -33,16 +33,6 @@ public class CoapRequestConverter implements Filter<CoapPacket, CoapPacket, Coap
 
     @Override
     public CompletableFuture<CoapPacket> apply(CoapPacket packet, Service<CoapRequest, CoapResponse> service) {
-        return service
-                .apply(packet.toCoapRequest())
-                .thenApply(coapResponse -> {
-                    CoapPacket responsePacket = packet.createResponseFrom(coapResponse);
-
-                    if (responsePacket.getMessageType() == MessageType.NonConfirmable) {
-                        //Non-confirmable messages must also use mid for deduplication purpose
-                        midSupplier.update(responsePacket);
-                    }
-                    return responsePacket;
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -27,6 +27,7 @@ import java.security.KeyStore;
 import javax.net.SocketFactory;
 
 public class PlainTextProvider implements TransportProvider {
+
     private final int bindPort;
 
     public PlainTextProvider(int bindPort) {
@@ -35,11 +36,11 @@ public class PlainTextProvider implements TransportProvider {
 
     @Override
     public CoapTransport createUDP(InetSocketAddress destAdr, KeyStore ks, Pair<String, Opaque> psk) {
-        return new DatagramSocketTransport(bindPort);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CoapTcpTransport createTCP(InetSocketAddress destAdr, KeyStore ks) {
-        return new SocketClientTransport(destAdr, SocketFactory.getDefault(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

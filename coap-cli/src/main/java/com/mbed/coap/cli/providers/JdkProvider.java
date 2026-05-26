@@ -37,35 +37,10 @@ public class JdkProvider implements TransportProvider {
 
     @Override
     public CoapTcpTransport createTCP(InetSocketAddress destAdr, KeyStore ks) throws GeneralSecurityException {
-        SSLContext sslContext = sslContextFromKeystore(ks);
-
-        return new SSLSocketClientTransport(destAdr, sslContext.getSocketFactory(), true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static SSLContext sslContextFromKeystore(KeyStore ks) throws GeneralSecurityException {
-            final KeyManagerFactory kmf;
-            kmf = KeyManagerFactory.getInstance("SunX509");
-            kmf.init(ks, secret());
-            TrustManagerFactory tmf = TrustManagerFactory.getInstance("SunX509");
-            tmf.init(ks);
-
-            SSLContext sslContext = SSLContext.getInstance("TLSv1.2");
-            sslContext.init(kmf.getKeyManagers(), tmf.getTrustManagers(), null);
-
-            //print all certificates subject
-            Enumeration<String> aliases = ks.aliases();
-            while (aliases.hasMoreElements()) {
-                String alias = aliases.nextElement();
-                String certCN = ((X509Certificate) ks.getCertificate(alias)).getSubjectDN().toString();
-
-                if (ks.isKeyEntry(alias)) {
-                    LOGGER.info("Using certificate: " + certCN);
-                } else {
-                    LOGGER.info("Using trusted certificate: " + certCN);
-                }
-            }
-
-            return sslContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -44,7 +44,7 @@ public final class CoapTcpPacketSerializer {
      * @throws CoapException - and subclasses in case of CoAP parsing failed.
      */
     public static CoapPacket deserialize(InetSocketAddress remoteAddress, InputStream inputStream) throws IOException, CoapException {
-        return deserialize0(remoteAddress, EofInputStream.wrap(inputStream));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,19 +57,13 @@ public final class CoapTcpPacketSerializer {
      * @throws IOException   - in case of closed stream or other low-level errors
      * @throws CoapException - and subclasses in case of CoAP parsing failed.
      */
-
     public static Optional<CoapPacket> deserializeIfEnoughData(InetSocketAddress remoteAddress, InputStream inputStream) throws IOException, CoapException {
-        try {
-            return Optional.of(deserialize0(remoteAddress, EofInputStream.wrap(inputStream)));
-        } catch (EOFException ex) {
-            return Optional.empty();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static CoapPacket deserialize0(InetSocketAddress remoteAddress, EofInputStream is) throws IOException, CoapException {
         CoapPacketParsingContext pktContext = deserializeHeader(remoteAddress, is);
         CoapPacket pkt = pktContext.getCoapPacket();
-
         HeaderOptions options;
         if (pkt.getCode() != null && pkt.getCode().isSignaling()) {
             options = new SignallingHeaderOptions(pkt.getCode());
@@ -78,7 +72,6 @@ public final class CoapTcpPacketSerializer {
         }
         int leftPayloadLen = options.deserialize(is, (int) pktContext.getLength());
         pkt.setHeaderOptions(options);
-
         if (leftPayloadLen > 0) {
             pkt.setPayload(Opaque.read(is, leftPayloadLen));
         }
@@ -86,24 +79,17 @@ public final class CoapTcpPacketSerializer {
     }
 
     private static CoapPacketParsingContext deserializeHeader(InetSocketAddress remoteAddress, EofInputStream is) throws IOException, CoapException {
-
         int len1AndTKL = read8(is);
-
         int len1 = (len1AndTKL >> 4) & 0x0F;
         int tokenLength = len1AndTKL & 0x0F;
-
         long len = readPacketLen(len1, is);
-
         int codeOrMethod = read8(is);
-
         Opaque token = readToken(is, tokenLength);
-
         CoapPacket coapPacket = new CoapPacket(remoteAddress);
-
         parseAndSetCodeOrMethod(coapPacket, codeOrMethod);
-        coapPacket.setMessageType(null); //override default
+        //override default
+        coapPacket.setMessageType(null);
         coapPacket.setToken(token);
-
         return new CoapPacketParsingContext(coapPacket, len);
     }
 
@@ -117,14 +103,13 @@ public final class CoapTcpPacketSerializer {
     }
 
     private static long readPacketLen(int len1, EofInputStream is) throws IOException {
-        switch (len1) {
+        switch(len1) {
             case 15:
                 return read32(is) + 65805;
             case 14:
                 return read16(is) + 269;
             case 13:
                 return read8(is) + 13;
-
             default:
                 return len1;
         }
@@ -135,9 +120,10 @@ public final class CoapTcpPacketSerializer {
         return Opaque.read(is, tokenLength);
     }
 
-
     private static class CoapPacketParsingContext {
+
         private final CoapPacket coapPacket;
+
         private final long packetLength;
 
         public CoapPacketParsingContext(CoapPacket coapPacket, long packetLength) {
@@ -146,13 +132,12 @@ public final class CoapTcpPacketSerializer {
         }
 
         public CoapPacket getCoapPacket() {
-            return coapPacket;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getLength() {
-            return packetLength;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -163,13 +148,8 @@ public final class CoapTcpPacketSerializer {
      * @throws CoapException exception if coap packet can not be serialized
      */
     public static byte[] serialize(CoapPacket coapPacket) throws CoapException, IOException {
-        ByteArrayOutputStream os = new ByteArrayOutputStream();
-
-        writeTo(os, coapPacket);
-
-        return os.toByteArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private static int packetLenCode(int packetLen) {
         if (packetLen < 13) {
@@ -181,15 +161,13 @@ public final class CoapTcpPacketSerializer {
         } else {
             return 15;
         }
-
     }
 
     private static void writeExtendedPacketLength(OutputStream os, int packetLenCode, int fullPacketLength) throws IOException {
         if (packetLenCode < 13) {
             return;
         }
-
-        switch (packetLenCode) {
+        switch(packetLenCode) {
             case 13:
                 write8(os, fullPacketLength - 13);
                 break;
@@ -205,7 +183,6 @@ public final class CoapTcpPacketSerializer {
         }
     }
 
-
     /**
      * Writes serialized CoAP packet to given OutputStream.
      *
@@ -214,72 +191,22 @@ public final class CoapTcpPacketSerializer {
      * @throws CoapException serialization exception
      */
     public static void writeTo(OutputStream os, CoapPacket coapPacket) throws CoapException, IOException {
-
-        // we have to serialize options to byteArray to claculate their size
-        // because options size included into packet length field together with
-        // payload marker and payload size
-        ByteArrayOutputStream headerOptionsStream = new ByteArrayOutputStream();
-        coapPacket.headers().serialize(headerOptionsStream);
-
-        // token length
-        int tokenLen = coapPacket.getToken().size();
-
-        assume(tokenLen <= 8, "Token length should not exceed 8 bytes");
-
-        // packet length or extended length code
-        int optionsLength = headerOptionsStream.size();
-        int payloadLen = coapPacket.getPayload().size();
-        int payloadMarkerLen = payloadLen > 0 ? 1 : 0;
-
-        int packetLength = optionsLength + payloadMarkerLen + payloadLen;
-
-        int packetLen1Code = packetLenCode(packetLength);
-
-        //first header byte
-        write8(os, (packetLen1Code << 4) | tokenLen);
-
-        //Extended Length
-        writeExtendedPacketLength(os, packetLen1Code, packetLength);
-
-        // Code
-        CoapSerializer.writeCode(os, coapPacket);
-
-        //TKL Bytes
-        coapPacket.getToken().writeTo(os);
-
-        //Options
-        os.write(headerOptionsStream.toByteArray());
-
-        //Payload
-        if (coapPacket.getPayload().size() > 0) {
-            os.write(CoapSerializer.PAYLOAD_MARKER);
-            coapPacket.getPayload().writeTo(os);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static long read32(InputStream is) throws IOException {
-        long ret = is.read() << 24;
-        ret |= is.read() << 16;
-        ret |= is.read() << 8;
-        ret |= is.read();
-
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void write8(OutputStream os, int data) throws IOException {
-        os.write(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void write16(OutputStream os, int data) throws IOException {
-        os.write((data >> 8) & 0xFF);
-        os.write((data >> 0) & 0xFF);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void write32(OutputStream os, long data) throws IOException {
-        os.write((int) ((data >> 24) & 0xFF));
-        os.write((int) ((data >> 16) & 0xFF));
-        os.write((int) ((data >> 8) & 0xFF));
-        os.write((int) ((data >> 0) & 0xFF));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

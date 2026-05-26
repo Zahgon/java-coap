@@ -25,13 +25,10 @@ import java.io.InputStream;
 class PacketUtils {
 
     static int read16(InputStream is) throws IOException {
-        int ret = is.read() << 8;
-        ret |= is.read();
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int read8(InputStream is) throws IOException {
-        return is.read();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

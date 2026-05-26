@@ -26,69 +26,22 @@ import com.mbed.coap.server.messaging.Capabilities;
 class BlockWiseTransfer {
 
     static Opaque updateWithFirstBlock(SeparateResponse resp, Capabilities csm) {
-        BlockOption blockOption = new BlockOption(0, csm.getBlockSize(), true);
-
-        resp.options().setBlock1Req(null);
-        resp.options().setBlock2Res(blockOption);
-        resp.options().setSize1(null);
-        resp.options().setSize2Res(resp.getPayload().size());
-
-        int maxBlockPayload = csm.getMaxOutboundPayloadSize();
-        return createBlockPart(blockOption, resp.getPayload(), maxBlockPayload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static CoapRequest createFirstBlock(CoapRequest request, Capabilities csm) {
-        int payloadSize = request.getPayload().size();
-        BlockOption blockOption = new BlockOption(0, csm.getBlockSize(), true);
-        int maxBlockPayload = csm.getMaxOutboundPayloadSize();
-
-        return request.modify()
-                .options(o -> o
-                        .block1Req(blockOption)
-                        .unsetBlock2Res()
-                        .size1(payloadSize)
-                        .unsetSize2Res()
-                        .ifNull(HeaderOptions::getRequestTag, __ ->
-                                o.requestTag(csm.nextRequestTag())
-                        )
-                )
-                .payload(
-                        createBlockPart(blockOption, request.getPayload(), maxBlockPayload)
-                )
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Opaque createBlockPart(BlockOption blockOption, Opaque fullPayload, int maxPayloadSizePerBlock) {
-        int numOfBlockPerMessage = blockOption.getBlockSize().numberOfBlocksPerMessage(maxPayloadSizePerBlock);
-        return fullPayload.fragment(blockOption.getNr(), blockOption.getSize(), numOfBlockPerMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     static boolean isBlockPacketValid(Opaque payload, BlockOption blockOpt) {
-        if (!blockOpt.hasMore()) {
-            return true;
-        }
-
-        int payloadSize = payload.size();
-        int blockSize = blockOpt.getSize();
-
-        if (blockOpt.isBert()) {
-            return payloadSize > 0 && payloadSize % blockSize == 0;
-        } else {
-            return payloadSize == blockSize;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static boolean isLastBlockPacketValid(Opaque payload, BlockOption blockOpt) {
-        if (blockOpt.hasMore()) {
-            return true;
-        }
-
-        int payloadSize = payload.size();
-        if (!blockOpt.isBert()) {
-            return payloadSize <= blockOpt.getSize();
-        }
-        return true; // BERT last block size is always valid within max message size
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

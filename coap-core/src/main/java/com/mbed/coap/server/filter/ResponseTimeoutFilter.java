@@ -26,6 +26,7 @@ import java.util.function.Function;
 public class ResponseTimeoutFilter<REQ, RES> implements SimpleFilter<REQ, RES> {
 
     private final Timer timer;
+
     private final Function<REQ, Duration> timeoutResolver;
 
     public ResponseTimeoutFilter(Timer timer, Function<REQ, Duration> timeoutResolver) {
@@ -35,13 +36,6 @@ public class ResponseTimeoutFilter<REQ, RES> implements SimpleFilter<REQ, RES> {
 
     @Override
     public CompletableFuture<RES> apply(REQ request, Service<REQ, RES> service) {
-        CompletableFuture<RES> promise = service.apply(request);
-
-        Runnable cancel = timer.schedule(timeoutResolver.apply(request), () ->
-                promise.completeExceptionally(new CoapTimeoutException())
-        );
-
-        promise.whenComplete((__, err) -> cancel.run());
-        return promise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

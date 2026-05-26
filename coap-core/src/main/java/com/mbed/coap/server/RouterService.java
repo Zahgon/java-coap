@@ -33,49 +33,34 @@ import java.util.stream.Collectors;
 public class RouterService implements Service<CoapRequest, CoapResponse> {
 
     private final Map<RequestMatcher, Service<CoapRequest, CoapResponse>> handlers;
+
     private final List<Entry<RequestMatcher, Service<CoapRequest, CoapResponse>>> prefixedHandlers;
+
     public final Service<CoapRequest, CoapResponse> defaultHandler;
 
     public final static Service<CoapRequest, CoapResponse> NOT_FOUND_SERVICE = request -> CoapResponse.notFound().toFuture();
 
     public static RouteBuilder builder() {
-        return new RouteBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private RouterService(Map<RequestMatcher, Service<CoapRequest, CoapResponse>> handlers, Service<CoapRequest, CoapResponse> defaultHandler) {
-
-        this.handlers = unmodifiableMap(
-                handlers.entrySet().stream()
-                        .filter(entry -> !entry.getKey().isPrefixed())
-                        .collect(Collectors.toMap(Entry::getKey, Entry::getValue))
-        );
-
-        this.prefixedHandlers = unmodifiableList(
-                handlers.entrySet().stream()
-                        .filter(entry -> entry.getKey().isPrefixed())
-                        .collect(Collectors.toList())
-        );
-
+        this.handlers = unmodifiableMap(handlers.entrySet().stream().filter(entry -> !entry.getKey().isPrefixed()).collect(Collectors.toMap(Entry::getKey, Entry::getValue)));
+        this.prefixedHandlers = unmodifiableList(handlers.entrySet().stream().filter(entry -> entry.getKey().isPrefixed()).collect(Collectors.toList()));
         this.defaultHandler = defaultHandler;
     }
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request) {
-        RequestMatcher requestMatcher = new RequestMatcher(request.getMethod(), request.options().getUriPath());
-
-        return handlers
-                .getOrDefault(requestMatcher, findHandler(requestMatcher))
-                .apply(request);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Service<CoapRequest, CoapResponse> findHandler(RequestMatcher requestMatcher) {
         Service<CoapRequest, CoapResponse> nextService;
-
         nextService = handlers.get(requestMatcher.withAnyMethod());
         if (nextService != null) {
             return nextService;
         }
-
         for (Entry<RequestMatcher, Service<CoapRequest, CoapResponse>> e : prefixedHandlers) {
             if (e.getKey().matches(requestMatcher)) {
                 return e.getValue();
@@ -85,40 +70,43 @@ public class RouterService implements Service<CoapRequest, CoapResponse> {
     }
 
     public static class RouteBuilder {
+
         private final Map<RequestMatcher, Service<CoapRequest, CoapResponse>> handlers = new HashMap<>();
+
         public Service<CoapRequest, CoapResponse> defaultHandler = NOT_FOUND_SERVICE;
+
         private Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> filter = Filter.identity();
 
         public RouteBuilder get(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(Method.GET, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder post(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(Method.POST, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder put(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(Method.PUT, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder delete(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(Method.DELETE, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder fetch(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(Method.FETCH, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder patch(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(Method.PATCH, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder iPatch(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(Method.iPATCH, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder any(String uriPath, Service<CoapRequest, CoapResponse> service) {
-            return add(null, uriPath, service);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private RouteBuilder add(Method method, String uriPath, Service<CoapRequest, CoapResponse> service) {
@@ -127,30 +115,28 @@ public class RouterService implements Service<CoapRequest, CoapResponse> {
         }
 
         public RouteBuilder defaultHandler(Service<CoapRequest, CoapResponse> defaultHandler) {
-            this.defaultHandler = defaultHandler;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder mergeRoutes(RouteBuilder otherBuilder) {
-            this.handlers.putAll(otherBuilder.handlers);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RouteBuilder filter(Filter<CoapRequest, CoapResponse, CoapRequest, CoapResponse> wrapperFilterProducer) {
-            this.filter = this.filter.andThen(wrapperFilterProducer);
-
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Service<CoapRequest, CoapResponse> build() {
-            return new RouterService(handlers, defaultHandler);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class RequestMatcher {
+
         final Method method;
+
         final String uriPath;
+
         private transient final boolean isPrefixed;
 
         RequestMatcher(Method method, String uriPath) {
@@ -169,35 +155,25 @@ public class RouterService implements Service<CoapRequest, CoapResponse> {
         }
 
         public boolean isPrefixed() {
-            return isPrefixed;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean matches(RequestMatcher other) {
-            if (method == null) {
-                return other.uriPath.startsWith(uriPath);
-            }
-            return other.method == method && other.uriPath.startsWith(uriPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RequestMatcher withAnyMethod() {
-            return new RequestMatcher(null, uriPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            RequestMatcher that = (RequestMatcher) o;
-            return method == that.method && Objects.equals(uriPath, that.uriPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(method, uriPath);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

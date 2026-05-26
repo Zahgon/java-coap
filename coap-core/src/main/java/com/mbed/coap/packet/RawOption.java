@@ -18,37 +18,26 @@ package com.mbed.coap.packet;
 
 import java.util.Arrays;
 
-
 final class RawOption implements Comparable<RawOption> {
 
     final int optNumber;
+
     final Opaque[] optValues;
 
     static RawOption fromString(int num, String[] strArray) {
-        Opaque[] bt;
-        int skip = 0;
-        if (strArray.length > 0 && strArray[0].length() == 0) {
-            bt = new Opaque[strArray.length - 1];
-            skip = 1;
-        } else {
-            bt = new Opaque[strArray.length];
-        }
-        for (int i = 0; i < bt.length; i++) {
-            bt[i] = Opaque.of(strArray[i + skip]);
-        }
-        return new RawOption(num, bt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RawOption fromUint(int num, long uintVal) {
-        return new RawOption(num, new Opaque[]{Opaque.variableUInt(uintVal)});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RawOption fromString(int num, String stringVal) {
-        return new RawOption(num, new Opaque[]{Opaque.of(stringVal)});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static RawOption fromEmpty(int num) {
-        return new RawOption(num, new Opaque[]{Opaque.EMPTY});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     RawOption(int optNumber, Opaque[] optValues) {
@@ -63,34 +52,21 @@ final class RawOption implements Comparable<RawOption> {
     }
 
     Opaque getFirstValue() {
-        return optValues.length > 0 ? optValues[0] : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(RawOption o) {
-        return Integer.compare(optNumber, o.optNumber);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 3;
-        hash = 47 * hash + this.optNumber;
-        hash = 47 * hash + Arrays.deepHashCode(this.optValues);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final RawOption other = (RawOption) obj;
-        if (this.optNumber != other.optNumber) {
-            return false;
-        }
-        return Arrays.equals(this.optValues, other.optValues);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

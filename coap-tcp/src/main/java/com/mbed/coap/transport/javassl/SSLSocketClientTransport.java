@@ -28,6 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class SSLSocketClientTransport extends SocketClientTransport {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(SSLSocketClientTransport.class);
 
     public SSLSocketClientTransport(InetSocketAddress destination, SSLSocketFactory socketFactory, boolean autoReconnect) {
@@ -36,29 +37,10 @@ public class SSLSocketClientTransport extends SocketClientTransport {
 
     @Override
     protected void connect() throws IOException {
-        SSLSocket sslSocket = (SSLSocket) socketFactory.createSocket(destination.getAddress(), destination.getPort());
-
-        sslSocket.addHandshakeCompletedListener(handshakeCompletedEvent -> {
-            try {
-                LOGGER.debug("Connected [{}, {}]", handshakeCompletedEvent.getSource(), ((X509Certificate) sslSocket.getSession().getPeerCertificates()[0]).getSubjectX500Principal());
-            } catch (SSLPeerUnverifiedException e) {
-                        LOGGER.warn(e.getMessage(), e);
-                    }
-                    listener.onConnected((InetSocketAddress) socket.getRemoteSocketAddress());
-                }
-        );
-        sslSocket.startHandshake();
-
-        this.socket = sslSocket;
-
-        synchronized (this) {
-            outputStream = new BufferedOutputStream(socket.getOutputStream());
-        }
-        inputStream = new BufferedInputStream(socket.getInputStream(), 1024);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SSLSocket getSslSocket() {
-        return (SSLSocket) socket;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

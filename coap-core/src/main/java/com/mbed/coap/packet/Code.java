@@ -16,16 +16,16 @@
  */
 package com.mbed.coap.packet;
 
-
 public enum Code {
+
     //RFC 7252
     //RFC 8075
-
     C201_CREATED(2, 01, 201),
     C202_DELETED(2, 02, 200),
     C203_VALID(2, 03, 200),
     C204_CHANGED(2, 04, 200),
-    C205_CONTENT(2, 05, 200), // No direct CoAP equivalent
+    // No direct CoAP equivalent
+    C205_CONTENT(2, 05, 200),
     C400_BAD_REQUEST(4, 00, 400),
     C401_UNAUTHORIZED(4, 01, 403),
     C402_BAD_OPTION(4, 02, 400),
@@ -33,7 +33,8 @@ public enum Code {
     C404_NOT_FOUND(4, 04, 404),
     C405_METHOD_NOT_ALLOWED(4, 05, 405),
     C406_NOT_ACCEPTABLE(4, 06, 406),
-    C429_TOO_MANY_REQUESTS(4, 29, 429), // RFC 8516
+    // RFC 8516
+    C429_TOO_MANY_REQUESTS(4, 29, 429),
     C412_PRECONDITION_FAILED(4, 12, 412),
     C415_UNSUPPORTED_MEDIA_TYPE(4, 15, 415),
     C500_INTERNAL_SERVER_ERROR(5, 00, 500),
@@ -51,7 +52,6 @@ public enum Code {
     //RFC 8132 (FETCH & PATCH)
     C409_CONFLICT(4, 9, 409),
     C422_UNPROCESSABLE_ENTITY(4, 22, 422),
-
     //
     //draft-ietf-core-coap-tcp-tls-09
     C701_CSM(7, 01, 500),
@@ -61,6 +61,7 @@ public enum Code {
     C705_ABORT(7, 05, 500);
 
     private final int coapCode;
+
     private final int httpStatus;
 
     Code(int codeClass, int codeDetail, int httpStatus) {
@@ -69,120 +70,40 @@ public enum Code {
     }
 
     public int getHttpCode() {
-        return httpStatus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String codeToString() {
-        return name().substring(1, 4);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCoapCode() {
-        return coapCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Code valueOf(int code) {
-        for (Code c : Code.values()) {
-            if (c.getCoapCode() == code) {
-                return c;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Code valueOf(int codeClass, int codeDetail) {
-        int coapCode = (codeClass << 5) + codeDetail;
-        return valueOf(coapCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSignaling() {
-        return coapCode >>> 5 == 7;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isError() {
-        return coapCode >>> 5 == 4 || coapCode >>> 5 == 5;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSuccess() {
-        return coapCode >>> 5 == 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.NcssCount")
     public static Code fromHttp(int httpStatus, Method method) {
-
-        switch (httpStatus) {
-            // SUCCESS (2.xx)
-            case 200:
-            case 202: // Closest semantic match is to use same code as 200
-                switch (method) {
-                    case POST:
-                        return C201_CREATED;
-                    case PUT:
-                    case PATCH:
-                    case iPATCH:
-                        return C204_CHANGED;
-                    case DELETE:
-                        return C202_DELETED;
-                    default:
-                        return C205_CONTENT;
-                }
-            case 201:
-                return C201_CREATED;
-            case 204:
-                switch (method) {
-                    case GET:
-                    case FETCH:
-                        return C205_CONTENT;
-                    case DELETE:
-                        return C202_DELETED;
-                    default:
-                        return C204_CHANGED;
-                }
-
-            // REDIRECT (3.xx)
-            case 304:
-                return C203_VALID;
-
-            // CLIENT ERRORS (4.xx)
-            case 400:
-                return C400_BAD_REQUEST;
-            case 401:
-                return C401_UNAUTHORIZED;
-            case 403:
-                return C403_FORBIDDEN;
-            case 404:
-                return C404_NOT_FOUND;
-            case 405:
-                return C405_METHOD_NOT_ALLOWED;
-            case 406:
-                return C406_NOT_ACCEPTABLE;
-            case 408:
-                return C408_REQUEST_ENTITY_INCOMPLETE; // Closest semantic match
-            case 409:
-                return C409_CONFLICT;
-            case 412:
-                return C412_PRECONDITION_FAILED;
-            case 413:
-                return C413_REQUEST_ENTITY_TOO_LARGE;
-            case 415:
-                return C415_UNSUPPORTED_MEDIA_TYPE;
-            case 429:
-                return C429_TOO_MANY_REQUESTS;
-
-            // SERVER ERRORS (5.xx)
-            case 500:
-                return C500_INTERNAL_SERVER_ERROR;
-            case 501:
-                return C501_NOT_IMPLEMENTED;
-            case 502:
-                return C502_BAD_GATEWAY;
-            case 503:
-                return C503_SERVICE_UNAVAILABLE;
-            case 504:
-                return C504_GATEWAY_TIMEOUT;
-
-            default:
-                return mapUnhandledHttpStatusToDefault(httpStatus);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Code mapUnhandledHttpStatusToDefault(int httpStatus) {

@@ -34,45 +34,16 @@ public class TcpExchangeFilter implements Filter<CoapRequest, CoapResponse, Coap
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, Boolean> service) {
-        TransactionId tid = new TransactionId(request.getToken(), request.getPeerAddress());
-
-        CompletableFuture<CoapResponse> promise = new CompletableFuture<>();
-        transactions.put(tid, promise);
-
-        CompletableFuture<Boolean> servicePromise = service.apply(request);
-        servicePromise.whenComplete((resp, ex) -> {
-            if (ex != null) {
-                promise.completeExceptionally(ex);
-            }
-        });
-
-        promise.whenComplete((__, ex) -> {
-            servicePromise.cancel(false);
-            transactions.remove(tid, promise);
-        });
-
-        return promise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean handleResponse(SeparateResponse resp) {
-        if (resp.getCode() == Code.C705_ABORT) {
-            removeTransactions(resp.getPeerAddress());
-            return true;
-        }
-
-        TransactionId tid = new TransactionId(resp.getToken(), resp.getPeerAddress());
-        CompletableFuture<CoapResponse> promise = transactions.remove(tid);
-        if (promise != null) {
-            return promise.complete(resp.asResponse());
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void removeTransactions(InetSocketAddress remoteAddress) {
         for (TransactionId transId : transactions.keySet()) {
             if (transId.hasRemoteAddress(remoteAddress)) {
-
                 CompletableFuture<CoapResponse> promise = transactions.remove(transId);
                 if (promise != null) {
                     promise.completeExceptionally(new IOException("Socket closed"));
@@ -82,7 +53,6 @@ public class TcpExchangeFilter implements Filter<CoapRequest, CoapResponse, Coap
     }
 
     public int transactions() {
-        return transactions.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

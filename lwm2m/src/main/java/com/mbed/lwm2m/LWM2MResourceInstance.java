@@ -27,8 +27,11 @@ public class LWM2MResourceInstance {
     private static Charset defaultCharset = Charset.defaultCharset();
 
     private final LWM2MID id;
+
     private byte[] value;
+
     private LWM2MResourceType type;
+
     private LWM2MResourceType repType;
 
     protected LWM2MResourceInstance(LWM2MID id) {
@@ -38,7 +41,6 @@ public class LWM2MResourceInstance {
     public LWM2MResourceInstance(LWM2MID id, byte[] value) {
         this(id);
         this.value = value;
-
         if (value == null) {
             throw new IllegalArgumentException("Missing value from resource instance.");
         }
@@ -63,46 +65,36 @@ public class LWM2MResourceInstance {
             stream.write((value & 0x0000FF00) >> 8);
         }
         stream.write(value & 0x000000FF);
-
         this.value = stream.toByteArray();
         this.repType = LWM2MResourceType.INTEGER;
     }
 
     public LWM2MID getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStringValue() {
-        if (repType == LWM2MResourceType.INTEGER) {
-            long longValue = 0L;
-            for (byte b : value) {
-                longValue = (longValue << 8) + (b & 0xFF);
-            }
-            return String.valueOf(longValue);
-        } else {
-            return new String(value, defaultCharset);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasValue() {
-        return value != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LWM2MResourceType getType() {
-        return type != null ? type : repType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(LWM2MResourceType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Resource instance [id:" + id + ", value: " + HexArray.toHex(value) + "]";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

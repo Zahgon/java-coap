@@ -24,18 +24,8 @@ public abstract class BlockingCoapTransport implements CoapTransport {
 
     @Override
     public final CompletableFuture<Boolean> sendPacket(CoapPacket coapPacket) {
-        CompletableFuture<Boolean> objectCompletableFuture = new CompletableFuture<>();
-
-        try {
-            sendPacket0(coapPacket);
-            objectCompletableFuture.complete(true);
-        } catch (Exception ex) {
-            objectCompletableFuture.completeExceptionally(ex);
-        }
-
-        return objectCompletableFuture;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract void sendPacket0(CoapPacket coapPacket) throws CoapException, IOException;
-
 }

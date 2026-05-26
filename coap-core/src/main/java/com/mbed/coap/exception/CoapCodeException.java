@@ -20,7 +20,6 @@ import static com.mbed.coap.packet.CoapResponse.coapResponse;
 import com.mbed.coap.packet.CoapResponse;
 import com.mbed.coap.packet.Code;
 
-
 public class CoapCodeException extends CoapException {
 
     private final Code code;
@@ -44,10 +43,10 @@ public class CoapCodeException extends CoapException {
      * @return the code
      */
     public Code getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse.Builder toResponse() {
-        return coapResponse(code).payload(getMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

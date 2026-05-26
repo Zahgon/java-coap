@@ -29,62 +29,32 @@ public interface Filter<REQ, RES, IN_REQ, IN_RES> extends BiFunction<REQ, Servic
     CompletableFuture<RES> apply(REQ request, Service<IN_REQ, IN_RES> service);
 
     default <REQ2, RES2> Filter<REQ, RES, REQ2, RES2> andThen(Filter<IN_REQ, IN_RES, REQ2, RES2> next) {
-        return (request, service) -> {
-            Service<IN_REQ, IN_RES> nextService = request2 -> next.apply(request2, service);
-            return apply(request, nextService);
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Filter<REQ, RES, IN_REQ, IN_RES> andThenIf(boolean condition, Filter<IN_REQ, IN_RES, IN_REQ, IN_RES> next) {
-        if (condition) {
-            return andThen(next);
-        } else {
-            return this;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <REQ2> Filter<REQ, RES, REQ2, IN_RES> andThenMap(Function<IN_REQ, REQ2> nextFunc) {
-        return this.andThen((request, service) ->
-                service.apply(nextFunc.apply(request))
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default Service<REQ, RES> then(Service<IN_REQ, IN_RES> function) {
-        return request -> apply(request, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     interface SimpleFilter<REQ, RES> extends Filter<REQ, RES, REQ, RES> {
-
     }
 
     interface UnaryFilter<T> extends Filter<T, T, T, T> {
-
     }
 
     static <REQ, RES> SimpleFilter<REQ, RES> identity() {
-        return new SimpleFilter<REQ, RES>() {
-            @Override
-            public CompletableFuture<RES> apply(REQ request, Service<REQ, RES> service) {
-                return service.apply(request);
-            }
-
-            @Override
-            public <REQ2, RES2> Filter<REQ, RES, REQ2, RES2> andThen(Filter<REQ, RES, REQ2, RES2> next) {
-                return next;
-            }
-
-            @Override
-            public Service<REQ, RES> then(Service<REQ, RES> service) {
-                return service;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <REQ, RES, IN_REQ, IN_RES> Filter<REQ, RES, IN_REQ, IN_RES> of(Function<REQ, IN_REQ> nextFunc, Function<IN_RES, RES> respMapFunc) {
-        return (request, service) -> service
-                .apply(nextFunc.apply(request))
-                .thenApply(respMapFunc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -24,25 +24,11 @@ class NumberTypeAdapter extends TypeAdapter<Number> {
 
     @Override
     public void write(JsonWriter writer, Number value) throws IOException {
-        if (value != null) {
-            writer.value(value.toString() );
-        } else {
-            writer.nullValue();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Number read(JsonReader reader) throws IOException {
-        String string = reader.nextString();
-        Number number;
-        
-        if (string.indexOf('.') == -1) {
-            number = Integer.parseInt(string);
-        } else {
-            number = Double.parseDouble(string);
-        }
-        
-        return number;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

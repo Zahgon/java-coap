@@ -39,45 +39,35 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class ObserversManager implements Filter.SimpleFilter<CoapRequest, CoapResponse> {
+
     private final static Logger LOGGER = LoggerFactory.getLogger(ObserversManager.class);
+
     private volatile Service<SeparateResponse, Boolean> outboundObservation;
+
     //               uri-path,    address,           subscribing request
     private final Map<String, Map<InetSocketAddress, CoapRequest>> obsRelations = new ConcurrentHashMap<>();
+
     private final AtomicInteger observeSeq = new AtomicInteger(0);
 
     public void init(Service<SeparateResponse, Boolean> outboundObservation) {
-        obsRelations.clear();
-        this.outboundObservation = requireNonNull(outboundObservation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void init(CoapServer server) {
-        require(!server.isRunning(), "SubscriptionManager should be initialized with non yet running server");
-        init(server.outboundResponseService());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        return service.apply(request)
-                .thenApply(resp -> subscribe(request, resp));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse subscribe(CoapRequest req, CoapResponse.Builder resp) {
-        return subscribe(req, resp.build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse subscribe(CoapRequest req, CoapResponse resp) {
-        if (req.getMethod() != Method.GET && req.getMethod() != Method.FETCH) {
-            return resp;
-        }
-
-        if (resp.getCode() == Code.C205_CONTENT && Objects.equals(0, req.options().getObserve())) {
-            putFrom(req);
-            return updateObserve(resp);
-        } else if (Objects.equals(1, req.options().getObserve())) {
-            remove(req.options().getUriPath(), req.getPeerAddress());
-        }
-
-        return resp.withOptions(CoapOptionsBuilder::unsetObserve);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapResponse updateObserve(CoapResponse resp) {
@@ -88,35 +78,15 @@ public class ObserversManager implements Filter.SimpleFilter<CoapRequest, CoapRe
     }
 
     public void sendObservation(String uriPath, Service<CoapRequest, CoapResponse> service) {
-        Map<InetSocketAddress, CoapRequest> subscriptions = obsRelations.getOrDefault(uriPath, Collections.emptyMap());
-        if (subscriptions.isEmpty()) {
-            return;
-        }
-
-        int currentObserveSequence = observeSeq.incrementAndGet();
-        for (InetSocketAddress peerAddress : subscriptions.keySet()) {
-            CoapRequest subscribeRequest = subscriptions.get(peerAddress);
-
-            service.apply(subscribeRequest)
-                    .thenApply(obsResponse ->
-                            toSeparateResponse(obsResponse, currentObserveSequence, subscribeRequest)
-                    )
-                    .thenAccept(separateResponse ->
-                            sendObservation(uriPath, separateResponse)
-                    );
-
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void sendObservation(Predicate<String> uriPathFilter, Service<CoapRequest, CoapResponse> service) {
-        obsRelations.keySet().stream()
-                .filter(uriPathFilter)
-                .forEach(uriPath -> sendObservation(uriPath, service));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void sendObservation(String uriPath, SeparateResponse separateResponse) {
         InetSocketAddress peerAddress = separateResponse.getPeerAddress();
-
         outboundObservation.apply(separateResponse).whenComplete((result, exception) -> {
             if (exception != null) {
                 remove(uriPath, peerAddress);
@@ -132,22 +102,19 @@ public class ObserversManager implements Filter.SimpleFilter<CoapRequest, CoapRe
     }
 
     private static SeparateResponse toSeparateResponse(CoapResponse obsResponse, int currentObserveSequence, CoapRequest subscribeRequest) {
-        return obsResponse.withOptions(o -> o.observe(currentObserveSequence))
-                .toSeparate(subscribeRequest.getToken(), subscribeRequest.getPeerAddress());
+        return obsResponse.withOptions(o -> o.observe(currentObserveSequence)).toSeparate(subscribeRequest.getToken(), subscribeRequest.getPeerAddress());
     }
 
     private void putFrom(CoapRequest coapRequest) {
         String uriPath = coapRequest.options().getUriPath();
         InetSocketAddress peerAddress = coapRequest.getPeerAddress();
-
         obsRelations.compute(uriPath, (__, relations) -> {
-                    if (relations == null) {
-                        relations = new HashMap<>();
-                    }
-                    relations.put(peerAddress, coapRequest);
-                    return relations;
-                }
-        );
+            if (relations == null) {
+                relations = new HashMap<>();
+            }
+            relations.put(peerAddress, coapRequest);
+            return relations;
+        });
     }
 
     private void remove(String uriPath, InetSocketAddress peerAddress) {
@@ -161,9 +128,6 @@ public class ObserversManager implements Filter.SimpleFilter<CoapRequest, CoapRe
     }
 
     public int size() {
-        return obsRelations.values().stream()
-                .mapToInt(Map::size)
-                .sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -25,6 +25,7 @@ import com.mbed.coap.utils.Service;
 import java.util.concurrent.CompletableFuture;
 
 public class BlockWiseNotificationFilter implements Filter.SimpleFilter<SeparateResponse, Boolean> {
+
     private final CapabilitiesResolver capabilities;
 
     public BlockWiseNotificationFilter(CapabilitiesResolver capabilities) {
@@ -33,15 +34,6 @@ public class BlockWiseNotificationFilter implements Filter.SimpleFilter<Separate
 
     @Override
     public CompletableFuture<Boolean> apply(SeparateResponse blockObs, Service<SeparateResponse, Boolean> service) {
-        SeparateResponse obs = blockObs;
-        Capabilities csm = capabilities.getOrDefault(obs.getPeerAddress());
-        if (csm.useBlockTransfer(obs.getPayload())) {
-            //request that needs to use blocks
-            obs = obs.duplicate();
-            Opaque newPayload = BlockWiseTransfer.updateWithFirstBlock(obs, csm);
-            obs = obs.withPayload(newPayload);
-        }
-        return service.apply(obs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

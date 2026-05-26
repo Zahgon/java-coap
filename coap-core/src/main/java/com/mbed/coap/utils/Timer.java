@@ -25,12 +25,10 @@ Simple timer interface, helps with testing
  */
 @FunctionalInterface
 public interface Timer {
+
     Runnable schedule(Duration delay, Runnable task);
 
     static Timer toTimer(ScheduledExecutorService executorService) {
-        return (delay, task) -> {
-            ScheduledFuture<?> scheduled = executorService.schedule(task, delay.toMillis(), TimeUnit.MILLISECONDS);
-            return () -> scheduled.cancel(true);
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

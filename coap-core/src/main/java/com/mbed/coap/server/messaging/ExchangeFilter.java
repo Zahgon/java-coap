@@ -30,45 +30,14 @@ public class ExchangeFilter implements Filter.SimpleFilter<CoapRequest, CoapResp
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        if (request.isPing()) {
-            return service.apply(request);
-        }
-
-        TransactionId tid = new TransactionId(request.getToken(), request.getPeerAddress());
-        CompletableFuture<CoapResponse> promise = new CompletableFuture<>();
-        transactions.put(tid, promise);
-
-        CompletableFuture<CoapResponse> servicePromise = service.apply(request);
-        servicePromise
-                .whenComplete((resp, ex) -> {
-                    if (ex != null) {
-                        promise.completeExceptionally(ex);
-                    } else {
-                        if (resp.getCode() != null) {
-                            promise.complete(resp);
-                        }
-                    }
-                });
-
-        promise.whenComplete((__, ex) -> {
-            servicePromise.cancel(false);
-            transactions.remove(tid, promise);
-        });
-
-        return promise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int transactions() {
-        return transactions.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean handleResponse(SeparateResponse resp) {
-        TransactionId tid = new TransactionId(resp.getToken(), resp.getPeerAddress());
-        CompletableFuture<CoapResponse> promise = transactions.remove(tid);
-        if (promise != null) {
-            return promise.complete(resp.asResponse());
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

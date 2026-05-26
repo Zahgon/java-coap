@@ -16,15 +16,10 @@
  */
 package com.mbed.coap.exception;
 
-
 public class CoapException extends Exception {
 
     public static CoapException wrap(Exception ex) {
-        if (ex.getCause() instanceof CoapException) {
-            return (CoapException) ex.getCause();
-        } else {
-            return new CoapException(ex.getCause());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapException(Throwable cause) {

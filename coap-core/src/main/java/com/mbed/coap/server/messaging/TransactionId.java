@@ -20,9 +20,10 @@ import com.mbed.coap.packet.Opaque;
 import java.net.InetSocketAddress;
 import java.util.Objects;
 
-
 public class TransactionId {
+
     private final Opaque token;
+
     private final InetSocketAddress source;
 
     public TransactionId(Opaque token, InetSocketAddress source) {
@@ -31,35 +32,21 @@ public class TransactionId {
     }
 
     public boolean hasRemoteAddress(InetSocketAddress adr) {
-        return source.equals(adr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final TransactionId other = (TransactionId) obj;
-        if (!Objects.equals(this.token, other.token)) {
-            return false;
-        }
-        return Objects.equals(this.source, other.source);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        hash = 41 * hash + Objects.hashCode(this.token);
-        hash = 41 * hash + (this.source != null ? this.source.hashCode() : 0);
-        return hash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return token + "#" + source.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

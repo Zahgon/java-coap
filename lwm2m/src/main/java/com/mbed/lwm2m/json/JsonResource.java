@@ -38,78 +38,58 @@ public class JsonResource {
     @SerializedName("ov")
     private String objectLinkValue;
 
-    private JsonResource (String name) {
+    private JsonResource(String name) {
         this.name = name;
     }
 
-    public JsonResource (String name, String stringValue) {
+    public JsonResource(String name, String stringValue) {
         this(name);
         this.stringValue = stringValue;
     }
 
-    public JsonResource (String name, Number numericalValue) {
+    public JsonResource(String name, Number numericalValue) {
         this(name);
         this.numericalValue = numericalValue;
     }
 
-    public JsonResource (String name, Boolean booleanValue) {
+    public JsonResource(String name, Boolean booleanValue) {
         this(name);
         this.booleanValue = booleanValue;
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValue() {
-        if (stringValue != null) {
-            return stringValue;
-        } else if (numericalValue != null) {
-            return numericalValue.toString();
-        } else if (booleanValue != null) {
-            return booleanValue ? "1" : "0";
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStringValue() {
-        return stringValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Number getNumericalValue() {
-        return numericalValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getBooleanValue() {
-        return booleanValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getObjectLinkValue() {
-        return objectLinkValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getTime() {
-        return time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTime(Integer time) {
-        this.time = time;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LWM2MResourceType getType() {
-        if (stringValue != null) {
-            return LWM2MResourceType.STRING;
-        } else if (numericalValue != null) {
-            return numericalValue instanceof Byte ||
-                   numericalValue instanceof Short ||
-                   numericalValue instanceof Integer ||
-                   numericalValue instanceof Long ? LWM2MResourceType.INTEGER : LWM2MResourceType.FLOAT;
-        } else if (booleanValue != null) {
-            return LWM2MResourceType.BOOLEAN;
-        } else if (objectLinkValue != null) {
-            return LWM2MResourceType.OBJECTLINK;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

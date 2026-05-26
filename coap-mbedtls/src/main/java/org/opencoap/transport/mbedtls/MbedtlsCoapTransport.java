@@ -34,7 +34,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class MbedtlsCoapTransport implements CoapTransport {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(MbedtlsCoapTransport.class);
+
     private final Transport<Packet<ByteBuffer>> dtlsTransport;
 
     public MbedtlsCoapTransport(Transport<Packet<ByteBuffer>> dtlsTransport) {
@@ -42,44 +44,31 @@ public class MbedtlsCoapTransport implements CoapTransport {
     }
 
     public static MbedtlsCoapTransport of(DtlsTransmitter dtlsTransmitter) {
-        InetSocketAddress adr = dtlsTransmitter.getRemoteAddress();
-
-        return new MbedtlsCoapTransport(dtlsTransmitter.map(
-                bytes -> new Packet<>(bytes, adr),
-                Packet<ByteBuffer>::getBuffer
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MbedtlsCoapTransport of(Transport<ByteBuffer> transport, InetSocketAddress adr) {
-        return new MbedtlsCoapTransport(transport.map(
-                bytes -> new Packet<>(bytes, adr),
-                Packet<ByteBuffer>::getBuffer
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        try {
-            dtlsTransport.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Boolean> sendPacket(CoapPacket coapPacket) {
-        ByteBuffer buf = ByteBuffer.wrap(CoapSerializer.serialize(coapPacket));
-        return dtlsTransport.send(new Packet<>(buf, coapPacket.getRemoteAddress(), DtlsTransportContext.toDtlsSessionContext(coapPacket.getTransportContext())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<CoapPacket> receive() {
-        return dtlsTransport.receive(Duration.ofSeconds(1)).thenCompose(this::deserialize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CompletableFuture<CoapPacket> deserialize(Packet<ByteBuffer> packet) {
@@ -87,23 +76,12 @@ public class MbedtlsCoapTransport implements CoapTransport {
         if (coapPacket != null) {
             return completedFuture(coapPacket);
         }
-
         // keep waiting
         return receive();
     }
 
     static CoapPacket deserializeCoap(Packet<ByteBuffer> packet) {
-        if (packet.getBuffer().remaining() > 0) {
-            try {
-                ByteArrayInputStream bufInput = toInputStream(packet.getBuffer());
-                CoapPacket coapPacket = CoapSerializer.deserialize(packet.getPeerAddress(), bufInput);
-                coapPacket.setTransportContext(toTransportContext(packet.getSessionContext()));
-                return coapPacket;
-            } catch (CoapException e) {
-                LOGGER.warn("[{}] Received malformed coap. {}", packet.getPeerAddress(), e.toString());
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ByteArrayInputStream toInputStream(ByteBuffer byteBuffer) {
@@ -112,6 +90,6 @@ public class MbedtlsCoapTransport implements CoapTransport {
 
     @Override
     public InetSocketAddress getLocalSocketAddress() {
-        return new InetSocketAddress("0.0." + "0.0", dtlsTransport.localPort());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

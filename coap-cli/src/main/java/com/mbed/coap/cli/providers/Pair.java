@@ -20,7 +20,9 @@ import java.util.Objects;
 import java.util.function.Function;
 
 public class Pair<K, V> {
+
     public final K key;
+
     public final V value;
 
     private Pair(K key, V value) {
@@ -29,41 +31,29 @@ public class Pair<K, V> {
     }
 
     public static <K, V> Pair<K, V> of(K key, V value) {
-        return new Pair<>(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pair<String, String> split(String text, char delimiter) {
-        int splitIndex = text.lastIndexOf(delimiter);
-
-        return new Pair<>(text.substring(0, splitIndex), text.substring(splitIndex + 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <V2> Pair<K, V2> mapValue(Function<V, V2> f) {
-        return new Pair<>(key, f.apply(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Pair<?, ?> pair = (Pair<?, ?>) o;
-        return Objects.equals(key, pair.key) && Objects.equals(value, pair.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "Pair{" +
-                "key=" + key +
-                ", value=" + value +
-                '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

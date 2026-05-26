@@ -38,116 +38,54 @@ import java.util.Objects;
 public class HeaderOptions extends BasicHeaderOptions {
 
     private static final byte OBSERVE = 6;
+
     private static final byte BLOCK_1_REQ = 27;
+
     private static final byte BLOCK_2_RES = 23;
+
     private static final byte SIZE_2_RES = 28;
+
     private static final int ECHO = 252;
+
     private static final int REQUEST_TAG = 292;
-    public static final int OPEN_COAP_CORRELATION_TAG = 29644; // open-coap specific option for request tracing
+
+    // open-coap specific option for request tracing
+    public static final int OPEN_COAP_CORRELATION_TAG = 29644;
+
     private Integer observe;
+
     private BlockOption block1Req;
+
     private BlockOption block2Res;
+
     private Integer size2Res;
+
     private Opaque echo;
+
     private Opaque requestTag;
+
     private String correlationTag;
 
     @Override
     public boolean parseOption(int type, Opaque data) {
-        switch (type) {
-            case OBSERVE:
-                setObserve(data.toInt());
-                break;
-            case BLOCK_2_RES:
-                setBlock2Res(new BlockOption(data));
-                break;
-            case BLOCK_1_REQ:
-                setBlock1Req(new BlockOption(data));
-                break;
-            case SIZE_2_RES:
-                setSize2Res(data.toInt());
-                break;
-            case ECHO:
-                setEcho(data);
-                break;
-            case REQUEST_TAG:
-                setRequestTag(data);
-                break;
-            case OPEN_COAP_CORRELATION_TAG:
-                setCorrelationTag(data.toUtf8String());
-                break;
-            default:
-                return super.parseOption(type, data);
-
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     List<RawOption> getRawOptions() {
-        List<RawOption> l = super.getRawOptions();
-        if (observe != null) {
-            if (observe == 0) {
-                l.add(RawOption.fromEmpty(OBSERVE));
-            } else {
-                l.add(RawOption.fromUint(OBSERVE, observe.longValue()));
-            }
-        }
-        if (block1Req != null) {
-            l.add(new RawOption(BLOCK_1_REQ, new Opaque[]{getBlock1Req().toBytes()}));
-        }
-        if (block2Res != null) {
-            l.add(new RawOption(BLOCK_2_RES, new Opaque[]{getBlock2Res().toBytes()}));
-        }
-        if (size2Res != null) {
-            l.add(RawOption.fromUint(SIZE_2_RES, size2Res.longValue()));
-        }
-        if (echo != null) {
-            l.add(new RawOption(ECHO, echo));
-        }
-        if (requestTag != null) {
-            l.add(new RawOption(REQUEST_TAG, requestTag));
-        }
-        if (correlationTag != null) {
-            l.add(new RawOption(OPEN_COAP_CORRELATION_TAG, Opaque.of(correlationTag)));
-        }
-
-        return l;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void buildToString(StringBuilder sb) {
-        super.buildToString(sb);
-
-        if (block1Req != null) {
-            sb.append(" block1:").append(block1Req);
-        }
-        if (block2Res != null) {
-            sb.append(" block2:").append(block2Res);
-        }
-        if (observe != null) {
-            sb.append(" obs:").append(observe);
-        }
-        if (size2Res != null) {
-            sb.append(" sz2:").append(size2Res);
-        }
-        if (echo != null) {
-            sb.append(" Echo:").append(echo.toHex());
-        }
-        if (requestTag != null) {
-            sb.append(" Req-tag:").append(requestTag.toHex());
-        }
-        if (correlationTag != null) {
-            sb.append(" Corr-tag:").append(correlationTag);
-        }
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the subsLifetime
      */
     public Integer getObserve() {
-        return observe;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,130 +94,74 @@ public class HeaderOptions extends BasicHeaderOptions {
      * @param observe the subsLifetime to set
      */
     public void setObserve(Integer observe) {
-        if (observe != null && (observe < 0 || observe > 0xFFFFFF)) {
-            throw new IllegalArgumentException("Illegal observe argument: " + observe);
-        }
-        this.observe = observe;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the request block
      */
     public BlockOption getBlock1Req() {
-        return block1Req;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BlockOption getBlock2Res() {
-        return block2Res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getSize2Res() {
-        return size2Res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param block the block to set
      */
     public void setBlock1Req(BlockOption block) {
-        this.block1Req = block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBlock2Res(BlockOption block) {
-        this.block2Res = block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSize2Res(Integer size2Res) {
-        this.size2Res = size2Res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEcho(Opaque echo) {
-        require(echo == null || echo.size() <= 40);
-        this.echo = echo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque getEcho() {
-        return echo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestTag(Opaque requestTag) {
-        require(requestTag == null || requestTag.size() <= 8);
-        this.requestTag = requestTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque getRequestTag() {
-        return requestTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setCorrelationTag(String corrTag) {
-        require(corrTag == null || corrTag.length() <= 36);
-        this.correlationTag = corrTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCorrelationTag() {
-        return correlationTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderOptions duplicate() {
-        HeaderOptions opts = new HeaderOptions();
-        super.duplicate(opts);
-
-        opts.observe = observe;
-        opts.block1Req = block1Req;
-        opts.block2Res = block2Res;
-        opts.size2Res = size2Res;
-        opts.echo = echo;
-        opts.requestTag = requestTag;
-        opts.correlationTag = correlationTag;
-
-        return opts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.equals(o)) {
-            return false;
-        }
-
-        HeaderOptions that = (HeaderOptions) o;
-
-        if (!Objects.equals(correlationTag, that.correlationTag)) {
-            return false;
-        }
-        if (!Objects.equals(echo, that.echo)) {
-            return false;
-        }
-        if (!Objects.equals(requestTag, that.requestTag)) {
-            return false;
-        }
-        if (!Objects.equals(observe, that.observe)) {
-            return false;
-        }
-        if (!Objects.equals(block1Req, that.block1Req)) {
-            return false;
-        }
-        if (!Objects.equals(block2Res, that.block2Res)) {
-            return false;
-        }
-
-        return Objects.equals(size2Res, that.size2Res);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = super.hashCode();
-        result = 31 * result + (correlationTag != null ? correlationTag.hashCode() : 0);
-        result = 31 * result + (echo != null ? echo.hashCode() : 0);
-        result = 31 * result + (requestTag != null ? requestTag.hashCode() : 0);
-        result = 31 * result + (observe != null ? observe.hashCode() : 0);
-        result = 31 * result + (block1Req != null ? block1Req.hashCode() : 0);
-        result = 31 * result + (block2Res != null ? block2Res.hashCode() : 0);
-        result = 31 * result + (size2Res != null ? size2Res.hashCode() : 0);
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

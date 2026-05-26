@@ -32,11 +32,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 class BlockWiseIncomingTransaction {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(BlockWiseIncomingTransaction.class.getName());
 
     private final ByteArrayOutputStream payload;
+
     private final int maxIncomingBlockTransferSize;
+
     private final Capabilities csm;
+
     private final Opaque requestTag;
 
     BlockWiseIncomingTransaction(CoapRequest request, int maxIncomingBlockTransferSize, Capabilities csm) {
@@ -45,45 +49,24 @@ class BlockWiseIncomingTransaction {
         this.requestTag = request.options().getRequestTag();
         Integer expectedPayloadSize = request.options().getSize1();
         BlockOption blockOption = request.options().getBlock1Req();
-
         int allocationSize = expectedPayloadSize != null ? expectedPayloadSize : blockOption.getSize() * 4;
-
         this.payload = new ByteArrayOutputStream(allocationSize);
     }
 
     void appendBlock(CoapRequest request) throws CoapCodeException {
-        validateIncomingRequest(request);
-        validateAlreadyReceivedPayloadSize(request);
-
-        BlockOption reqBlock = request.options().getBlock1Req();
-
-        int assumedCollectedPayloadSize = reqBlock.getNr() * reqBlock.getSize();
-        if (payload.size() < assumedCollectedPayloadSize) {
-            throw new CoapRequestEntityIncomplete();
-        }
-
-        try {
-            // Don't append in case of resends.
-            if (payload.size() == assumedCollectedPayloadSize) {
-                request.getPayload().writeTo(payload);
-            }
-        } catch (IOException e) {
-            // should never happen
-            throw new CoapCodeException(Code.C500_INTERNAL_SERVER_ERROR, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean validateRequestTag(CoapRequest request) {
-        return Objects.equals(requestTag, request.options().getRequestTag());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Opaque getCombinedPayload() {
-        return Opaque.of(payload.toByteArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void validateAlreadyReceivedPayloadSize(CoapRequest request) throws CoapRequestEntityTooLarge {
         int requestPayloadLength = request.getPayload().size();
-
         if (isTooBigPayloadSize(requestPayloadLength + payload.size())) {
             LOGGER.warn("Assembled block-transfer payload is too large: " + request);
             throw new CoapRequestEntityTooLarge(maxIncomingBlockTransferSize, "");
@@ -97,14 +80,11 @@ class BlockWiseIncomingTransaction {
     private void validateIncomingRequest(CoapRequest request) throws CoapCodeException {
         BlockOption reqBlock = request.options().getBlock1Req();
         // BERT request, but BERT support is not enabled on our server
-
-
         BlockSize agreedBlockSize = csm.getBlockSize();
         if (reqBlock.isBert() && (agreedBlockSize == null || !agreedBlockSize.isBert())) {
             LOGGER.warn("BERT is not supported for {}", request);
             throw new CoapCodeException(Code.C402_BAD_OPTION, "BERT is not supported");
         }
-
         if (!BlockWiseTransfer.isBlockPacketValid(request.getPayload(), reqBlock)) {
             LOGGER.warn("Intermediate block size does not match payload size {}", request);
             if (request.getPayload().size() > 0 && request.getPayload().size() < reqBlock.getSize() && !reqBlock.isBert()) {
@@ -112,12 +92,10 @@ class BlockWiseIncomingTransaction {
             }
             throw new CoapCodeException(Code.C400_BAD_REQUEST, "block size mismatch");
         }
-
         if (!BlockWiseTransfer.isLastBlockPacketValid(request.getPayload(), reqBlock)) {
             LOGGER.warn("LAST block size does not match payload size {}", request);
             throw new CoapCodeException(Code.C400_BAD_REQUEST, "last block size mismatch");
         }
-
         if (request.options().getSize1() != null && isTooBigPayloadSize(request.options().getSize1())) {
             LOGGER.warn("Received request with too large size1 option: " + request);
             throw new CoapRequestEntityTooLarge(maxIncomingBlockTransferSize, "Entity too large");

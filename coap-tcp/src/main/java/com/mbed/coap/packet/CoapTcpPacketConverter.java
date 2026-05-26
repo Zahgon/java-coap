@@ -18,30 +18,10 @@ package com.mbed.coap.packet;
 public class CoapTcpPacketConverter {
 
     public static CoapPacket toCoapPacket(CoapRequest request) {
-        CoapPacket packet = new CoapPacket(request.getPeerAddress());
-        packet.setMessageType(null);
-
-        if (request.isPing()) {
-            packet.setCode(Code.C702_PING);
-        } else {
-            packet.setMethod(request.getMethod());
-            packet.setToken(request.getToken());
-            packet.setHeaderOptions(request.options());
-            packet.setPayload(request.getPayload());
-        }
-
-        return packet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static CoapPacket toCoapPacket(SeparateResponse resp) {
-        CoapPacket packet = new CoapPacket(resp.getPeerAddress());
-        packet.setMessageType(null);
-        packet.setCode(resp.getCode());
-        packet.setToken(resp.getToken());
-        packet.setHeaderOptions(resp.options().duplicate());
-        packet.setPayload(resp.getPayload());
-        return packet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

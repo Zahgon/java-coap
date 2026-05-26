@@ -23,8 +23,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * Per-connection CSM storage
  */
 public class CapabilitiesStorageImpl implements CapabilitiesStorage {
+
     //package local for tests
     final ConcurrentHashMap<InetSocketAddress, Capabilities> capabilitiesMap = new ConcurrentHashMap<>();
+
     private final Capabilities defaultCapability;
 
     public CapabilitiesStorageImpl(Capabilities defaultCapability) {
@@ -37,20 +39,16 @@ public class CapabilitiesStorageImpl implements CapabilitiesStorage {
 
     @Override
     public void put(InetSocketAddress address, Capabilities newCapabilities) {
-        if (Capabilities.BASE.equals(newCapabilities)) {
-            capabilitiesMap.remove(address);
-        } else {
-            capabilitiesMap.put(address, newCapabilities);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Capabilities getOrDefault(InetSocketAddress address) {
-        return capabilitiesMap.getOrDefault(address, defaultCapability);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void remove(InetSocketAddress address) {
-        capabilitiesMap.remove(address);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

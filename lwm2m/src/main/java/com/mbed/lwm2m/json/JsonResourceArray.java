@@ -30,8 +30,10 @@ public class JsonResourceArray {
 
     @SerializedName("e")
     private final List<JsonResource> resources;
+
     @SerializedName("bt")
     private Integer baseTime;
+
     @SerializedName("bn")
     private String baseName;
 
@@ -40,41 +42,31 @@ public class JsonResourceArray {
     }
 
     public List<JsonResource> getResources() {
-        return Collections.unmodifiableList(resources);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void addResources (List<JsonResource> resources) {
-        this.resources.addAll(resources);
+    public void addResources(List<JsonResource> resources) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getBaseTime() {
-        return baseTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBaseTime(Integer baseTime) {
-        this.baseTime = baseTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getBaseName() {
-        return baseName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBaseName(String baseName) {
-        this.baseName = baseName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        StringBuilder b = new StringBuilder();
-        for (JsonResource resource: resources) {
-            b.append(resource).append(",\n");
-        }
-        if (baseTime != null) {
-            b.append("bt:").append(baseTime).append(",\n");
-        }
-        if (baseName != null) {
-            b.append("bn:\"").append(baseName).append("\",\n");
-        }
-        return b.length()> 0 ? b.substring(0, b.length()-2) : "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

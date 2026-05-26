@@ -27,17 +27,6 @@ public class EchoFilter implements Filter.SimpleFilter<CoapRequest, CoapResponse
 
     @Override
     public CompletableFuture<CoapResponse> apply(CoapRequest request, Service<CoapRequest, CoapResponse> service) {
-        return service
-                .apply(request)
-                .thenCompose(resp -> {
-                    if (resp.getCode() == Code.C401_UNAUTHORIZED && resp.options().getEcho() != null) {
-                        // server required freshness verification, retry with echo
-
-                        CoapRequest requestWithEcho = request.modify().options(it -> it.echo(resp.options().getEcho())).build();
-                        return service.apply(requestWithEcho);
-                    } else {
-                        return completedFuture(resp);
-                    }
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

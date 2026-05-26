@@ -27,17 +27,6 @@ public class ObservationMapper implements Filter<CoapPacket, CoapPacket, Separat
 
     @Override
     public CompletableFuture<CoapPacket> apply(CoapPacket obsPacket, Service<SeparateResponse, Boolean> service) {
-        SeparateResponse obs = obsPacket.toSeparateResponse();
-
-        return service.apply(obs).thenApply(ack -> {
-            if (obsPacket.isConfirmable()) {
-                CoapPacket coapAck = new CoapPacket(obsPacket.getRemoteAddress());
-                coapAck.setMessageType(ack ? Acknowledgement : Reset);
-                coapAck.setMessageId(obsPacket.getMessageId());
-                return coapAck;
-            } else {
-                return null;
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

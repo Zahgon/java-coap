@@ -20,8 +20,11 @@ import java.net.InetSocketAddress;
 import java.util.Objects;
 
 public class SeparateResponse {
+
     private final CoapResponse response;
+
     private final Opaque token;
+
     private final InetSocketAddress peerAddress;
 
     public SeparateResponse(CoapResponse response, Opaque token, InetSocketAddress peerAddress) {
@@ -37,67 +40,60 @@ public class SeparateResponse {
 
     @Override
     public String toString() {
-        return String.format("SeparateResponse[token:%s, %s]", token, response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque getToken() {
-        return token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public InetSocketAddress getPeerAddress() {
-        return peerAddress;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TransportContext getTransContext() {
-        return response.getTransContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getTransContext(TransportContext.Key<T> key) {
-        return response.getTransContext().get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getTransContext(TransportContext.Key<T> key, T defaultValue) {
-        return response.getTransContext().getOrDefault(key, defaultValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Code getCode() {
-        return response.getCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderOptions options() {
-        return response.options();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque getPayload() {
-        return response.getPayload();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CoapResponse asResponse() {
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        SeparateResponse that = (SeparateResponse) o;
-        return Objects.equals(response, that.response) && Objects.equals(token, that.token) && Objects.equals(peerAddress, that.peerAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(response, token, peerAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SeparateResponse withPayload(Opaque newPayload) {
-        return new SeparateResponse(response.withPayload(newPayload), token, peerAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SeparateResponse duplicate() {
-        return new SeparateResponse(CoapResponse.of(response.getCode(), response.getPayload(), response.options().duplicate()).withContext(response.getTransContext()), token, peerAddress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

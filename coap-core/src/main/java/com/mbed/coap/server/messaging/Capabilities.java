@@ -24,21 +24,22 @@ import com.mbed.coap.packet.Opaque;
  * Capabilities And Settings POJO for CoAP over TCP https://tools.ietf.org/html/draft-ietf-core-coap-tcp-tls-09
  */
 public class Capabilities {
+
     // see https://tools.ietf.org/html/draft-ietf-core-coap-tcp-tls-09#section-5.3 for base values (5.3.1, 5.3.2)
     private static final int BASE_MAX_MESSAGE_SIZE = 1152;
+
     private static final boolean BASE_BLOCKWISE = false;
+
     public static final Capabilities BASE = new Capabilities(BASE_MAX_MESSAGE_SIZE, BASE_BLOCKWISE, RequestTagSupplier.NULL);
 
     private final boolean blockwiseTransfer;
+
     private final long maxMessageSize;
+
     private final transient RequestTagSupplier requestTagSupplier;
 
     public static Capabilities min(Capabilities cap1, Capabilities cap2) {
-        return new Capabilities(
-                Math.min(cap1.getMaxMessageSizeInt(), cap2.getMaxMessageSizeInt()),
-                cap1.blockwiseTransfer && cap2.blockwiseTransfer,
-                cap1.requestTagSupplier
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Capabilities(long maxMessageSize, boolean blockwiseTransfer, RequestTagSupplier requestTagSupplier) {
@@ -52,119 +53,53 @@ public class Capabilities {
     }
 
     public Capabilities withNewOptions(Long maxMessageSize, Boolean blockwiseTransfer) {
-        return new Capabilities(
-                maxMessageSize != null ? maxMessageSize : this.maxMessageSize,
-                blockwiseTransfer != null ? blockwiseTransfer : this.blockwiseTransfer,
-                requestTagSupplier
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBlockTransferEnabled() {
-        return blockwiseTransfer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean useBlockTransfer(Opaque payload) {
-        return blockwiseTransfer &&
-                payload != null &&
-                payload.size() > getMaxOutboundPayloadSize();
-
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getMaxMessageSize() {
-        return maxMessageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxMessageSizeInt() {
-        return (int) Math.min(maxMessageSize, Integer.MAX_VALUE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isBERTEnabled() {
-        return blockwiseTransfer && maxMessageSize > BASE_MAX_MESSAGE_SIZE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BlockSize getBlockSize() {
-        if (isBERTEnabled()) {
-            return BlockSize.S_1024_BERT;
-        }
-
-        if (isBlockTransferEnabled()) {
-
-            if (maxMessageSize >= 1024) {
-                return BlockSize.S_1024;
-            } else if (maxMessageSize >= 512) {
-                return BlockSize.S_512;
-            } else if (maxMessageSize >= 256) {
-                return BlockSize.S_256;
-            } else if (maxMessageSize >= 128) {
-                return BlockSize.S_128;
-            } else if (maxMessageSize >= 64) {
-                return BlockSize.S_64;
-            } else if (maxMessageSize >= 32) {
-                return BlockSize.S_32;
-            } else {
-                return BlockSize.S_16;
-            }
-
-        }
-        return null; // no block transfers enabled for connection
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxOutboundPayloadSize() {
-        BlockSize blockSize = getBlockSize();
-        if (blockSize == null) {
-            // no blocking, just maximum packet size
-            // constant for UDP based (independently of address)
-            // taken from CSMStorage for CoAP/TCP (TLS) based on endpoint address
-            return getMaxMessageSizeInt();
-        }
-
-        if (!blockSize.isBert()) {
-            // non-BERT blocking, return just block size
-            return blockSize.getSize();
-        }
-
-        // BERT, magic starts here
-        // block size always 1k in BERT, but take it from enum
-        int maxBertBlocksCount = blockSize.numberOfBlocksPerMessage(getMaxMessageSizeInt());
-        if (maxBertBlocksCount > 1) {
-            // leave minimum 1k room for options if maxMessageSize is in 1k blocks
-            return (maxBertBlocksCount - 1) * blockSize.getSize();
-        } else {
-            // block size is 1k, minimum BERT message size is 1152 so we have room for options
-            return blockSize.getSize();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        Capabilities that = (Capabilities) o;
-
-        if (blockwiseTransfer != that.blockwiseTransfer) {
-            return false;
-        }
-        return maxMessageSize == that.maxMessageSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = blockwiseTransfer ? 1 : 0;
-        result = 31 * result + (int) (maxMessageSize ^ (maxMessageSize >>> 32));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return "CoapTcpCSM{block=" + blockwiseTransfer + ", size=" + maxMessageSize + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Opaque nextRequestTag() {
-        return requestTagSupplier.next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

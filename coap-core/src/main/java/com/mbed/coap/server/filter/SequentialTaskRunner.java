@@ -23,8 +23,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 
 class SequentialTaskRunner<T> {
+
     private final int max;
+
     private final AtomicReference<CompletableFuture<T>> last = new AtomicReference<>();
+
     private final AtomicInteger counter = new AtomicInteger(0);
 
     public SequentialTaskRunner(int max) {
@@ -32,28 +35,10 @@ class SequentialTaskRunner<T> {
     }
 
     public CompletableFuture<T> add(Supplier<CompletableFuture<T>> task) {
-        if (counter.incrementAndGet() > max) {
-            counter.decrementAndGet();
-            return failedFuture(new TooManyRequestsForEndpointException(""));
-        }
-        CompletableFuture<T> promise = new CompletableFuture<>();
-
-        CompletableFuture<T> prev = last.getAndSet(promise);
-        if (prev == null) {
-            become(promise, task.get());
-        } else {
-            prev.whenComplete((__, err) ->
-                    become(promise, task.get())
-            );
-        }
-
-        promise.thenRun(counter::decrementAndGet)
-                .thenRun(() -> last.compareAndSet(promise, null));
-
-        return promise;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isEmpty() {
-        return last.get() == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

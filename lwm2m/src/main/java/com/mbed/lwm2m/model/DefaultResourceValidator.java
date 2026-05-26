@@ -18,24 +18,23 @@ package com.mbed.lwm2m.model;
 class DefaultResourceValidator implements ResourceValidator {
 
     private final boolean verdict;
-    
-    public DefaultResourceValidator (boolean verdict) {
+
+    public DefaultResourceValidator(boolean verdict) {
         this.verdict = verdict;
     }
-    
+
     @Override
     public boolean isValid(String value) {
-        return verdict;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean isValid(int value) {
-        return verdict;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isValid(byte[] value) {
-        return verdict;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

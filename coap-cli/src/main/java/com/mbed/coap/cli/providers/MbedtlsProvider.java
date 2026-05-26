@@ -41,6 +41,7 @@ public class MbedtlsProvider implements TransportProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(MbedtlsProvider.class);
 
     private final boolean forceNewHandshake;
+
     private final int bindPort;
 
     public MbedtlsProvider(Boolean forceNewHandshake, int bindPort) {
@@ -50,28 +51,7 @@ public class MbedtlsProvider implements TransportProvider {
 
     @Override
     public CoapTransport createUDP(InetSocketAddress destAdr, KeyStore ks, Pair<String, Opaque> psk) throws GeneralSecurityException, IOException {
-        SslConfig config;
-        if (psk != null) {
-            config = SslConfig.client(new PskAuth(psk.key, psk.value.getBytes()));
-        } else if (ks != null) {
-            config = SslConfig.client(CertificateAuth.trusted(readCAs(ks)));
-        } else {
-            config = SslConfig.client(CertificateAuth.trusted(), Collections.emptyList(), false);
-        }
-        File fileSession = new File(destAdr.getHostName() + "-" + destAdr.getPort() + ".session");
-
-        byte[] sessionBytes = readBytes(fileSession);
-
-        DtlsTransmitter transport;
-        if (!forceNewHandshake && sessionBytes.length > 0) {
-            SslSession session = config.loadSession(new byte[0], sessionBytes, destAdr);
-            transport = DtlsTransmitter.create(destAdr, session, bindPort);
-        } else {
-            transport = DtlsTransmitter.connect(destAdr, config, bindPort).join();
-        }
-        transport.storeOnClose((__, session) -> writeBytes(fileSession, session));
-
-        return MbedtlsCoapTransport.of(transport);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void writeBytes(File fileSession, byte[] bytes) {
@@ -87,7 +67,6 @@ public class MbedtlsProvider implements TransportProvider {
         if (!fileSession.exists() || fileSession.length() <= 0) {
             return new byte[0];
         }
-
         try (FileInputStream fileInputStream = new FileInputStream(fileSession)) {
             byte[] sessionBytes = new byte[(int) fileSession.length()];
             fileInputStream.read(sessionBytes);

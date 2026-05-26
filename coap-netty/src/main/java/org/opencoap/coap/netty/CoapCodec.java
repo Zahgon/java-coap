@@ -34,9 +34,11 @@ import java.util.function.Function;
 public class CoapCodec extends MessageToMessageCodec<DatagramPacket, CoapPacket> {
 
     private final Function<DatagramPacket, TransportContext> contextResolver;
+
     private final BiFunction<CoapPacket, ChannelHandlerContext, DatagramPacket> coapToDatagramConverter;
 
     public static final Function<DatagramPacket, TransportContext> EMPTY_RESOLVER = __ -> TransportContext.EMPTY;
+
     public static final BiFunction<CoapPacket, ChannelHandlerContext, DatagramPacket> DEFAULT_CONVERTER = (coapPacket, ctx) -> {
         ByteBuf buf = ctx.alloc().buffer(coapPacket.getPayload().size() + 128);
         CoapSerializer.serialize(coapPacket, new ByteBufOutputStream(buf));
@@ -54,14 +56,11 @@ public class CoapCodec extends MessageToMessageCodec<DatagramPacket, CoapPacket>
 
     @Override
     protected void decode(ChannelHandlerContext ctx, DatagramPacket msg, List<Object> out) throws Exception {
-        CoapPacket coap = CoapSerializer.deserialize(msg.sender(), new ByteBufInputStream(msg.content()));
-        coap.setTransportContext(contextResolver.apply(msg));
-
-        out.add(coap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void encode(ChannelHandlerContext ctx, CoapPacket msg, List<Object> out) throws Exception {
-        out.add(coapToDatagramConverter.apply(msg, ctx));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

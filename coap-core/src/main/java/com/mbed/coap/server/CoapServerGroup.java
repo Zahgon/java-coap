@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.List;
 
 public class CoapServerGroup {
+
     private final List<CoapServer> servers;
 
     CoapServerGroup(List<CoapServer> servers) {
@@ -30,27 +31,22 @@ public class CoapServerGroup {
     }
 
     public CoapServerGroup start() throws IOException {
-        for (CoapServer server : servers) {
-            server.start();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void stop() {
-        for (CoapServer server : servers) {
-            server.stop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRunning() {
-        return servers.stream().allMatch(CoapServer::isRunning);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Integer> getLocalPorts() {
-        return servers.stream().map(server -> server.getLocalSocketAddress().getPort()).collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<CoapTransport> getTransports() {
-        return servers.stream().map(CoapServer::getTransport).collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -28,16 +28,15 @@ public class StandardIoProvider implements TransportProvider {
 
     @Override
     public CoapTcpTransport createTCP(InetSocketAddress destAdr, KeyStore ks) {
-        return create(CoapSerializer.TCP, destAdr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CoapTransport createUDP(InetSocketAddress destAdr, KeyStore ks, Pair<String, Opaque> psk) {
-        return create(CoapSerializer.UDP, destAdr);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private CoapTcpTransport create(CoapSerializer coapSerializer, InetSocketAddress destAdr) {
         return StreamBlockingTransport.forStandardIO(destAdr, coapSerializer);
     }
-
 }
